@@ -173,7 +173,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
 
           {/* Die rechte Pille: Navigation (MegaMenu), Sprache, Thema, Telefon,
               Hauptknopf. */}
-          <div className="glass-pill h-14 flex items-center gap-1.5 md:gap-2 rounded-full pl-2 md:pl-3 pr-1.5 min-w-0">
+          <div className="glass-pill h-14 flex items-center gap-1.5 md:gap-2 rounded-full pl-2 md:pl-3 pr-1.5 min-w-0" style={{ contain: "layout" }}>
           {/* Desktop navigation: three panels and a link. See MegaMenu. */}
           {!compact && <MegaMenu open={panel} setOpen={setPanel} onAnchor={scrollTo} />}
 

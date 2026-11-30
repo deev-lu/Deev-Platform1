@@ -60,8 +60,9 @@ link to #projects, the Google rating; on the right a large real client
 project, Bureau Immobilier Feltes (`HERO_PROJECT`), in a browser frame,
 linking to its case study; on phones text and button come first) →
 `HomeWebsite.tsx`: HomeProjects (01, #projects and the old #portfolio:
-Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots, one
-benefit sentence each from `web.projects.items`, link to the case study)
+Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots without a
+browser frame, image left, one benefit sentence each from
+`web.projects.items`, the whole row links to the case study)
 → HomeClients (the logo coverflow; the list and each logo's filter live in
 `clients` in ClientLogos.tsx; since 30 Nov 2026 it keeps playing through
 hover and mouse clicks, and stops only for its own pause button, "Pause
@@ -107,9 +108,16 @@ lettering retouched out; kept, not used). They were sized and compressed at expo
 `main section[id]` that has an eyebrow, the current one long and in the
 gradient, its name on hover/focus; real links in a named nav.
 
-**Card hover:** service (02) and portfolio (04) cards fill with a blue flow on
-hover (`.m-flowcard`) and glow (`.card-glow`); other cards glow and draw the
-edge. Founders' cutouts stand in front of two blue/cyan rounded shapes.
+**Project cards (since 30 Nov 2026, the owner: "cleaner"):** one card
+everywhere a list of projects appears (`ProjectCard.tsx`: /work and its
+categories, /services/websites and the other service pages): the screenshot
+at 12:7 (the screenshots' own format, so nothing is cut at the sides) with
+round corners and no browser frame, then the name, one quiet line "sector ·
+year" and an arrow. No mono uppercase line, no scope line, no second link in
+the image; the whole card is one link to the case study. The homepage's three
+projects use the same image treatment, always image left, one link each.
+The hero keeps its browser frame. Other cards glow and draw the edge.
+Founders' cutouts stand in front of two blue/cyan rounded shapes.
 
 **Effects added 30 Oct 2026** (design.css, "More motion"; all off under
 reduced motion, "Pause motion" and Klar Access): a pointer light that follows
