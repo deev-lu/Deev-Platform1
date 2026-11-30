@@ -6,6 +6,7 @@ import { GOOGLE_REVIEWS } from "../../lib/reviews";
 import { getProject, sectorOf } from "../../lib/projects";
 import { mark } from "../../lib/i18nMark";
 import MotionToggle from "./MotionToggle";
+import MadeInLuxembourg from "./MadeInLuxembourg";
 
 /**
  * Der Hero, seit dem 25.11.2026 mit einer einzigen Aufgabe: ein Luxemburger
@@ -97,8 +98,20 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Google-Bewertung, dezent, direkt beim Hauptknopf. */}
-            <HeroReviews />
+            {/* Vertrauen, direkt beim Hauptknopf: die Google-Bewertung und
+                seit dem 30.11.2026 das Label "Made in Luxembourg" (Wunsch
+                des Inhabers: praesenter als nur im Footer). */}
+            <div className="m-fade-up mt-7 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: "0.4s" }}>
+              <HeroReviews />
+              <span className="hidden sm:block w-px h-10 bg-[var(--line-strong)]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-3 text-[var(--text)]">
+                <MadeInLuxembourg decorative className="h-11 w-[56px] shrink-0 text-[var(--text-hi)]" />
+                <span className="leading-tight" style={{ fontSize: "var(--t-small)" }}>
+                  <span className="block text-[var(--text-hi)] font-medium">Made in Luxembourg</span>
+                  <span className="block text-[var(--text-mid)]">{t.site.footer.certified}</span>
+                </span>
+              </span>
+            </div>
           </div>
 
           {project?.image && (
@@ -181,7 +194,7 @@ function HeroReviews() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="m-fade-up mt-6 inline-flex items-center gap-3 text-[var(--text)] hover:text-[var(--text-hi)] transition-colors duration-[var(--dur-1)]"
+      className="inline-flex items-center gap-3 text-[var(--text)] hover:text-[var(--text-hi)] transition-colors duration-[var(--dur-1)]"
       style={{ fontSize: "var(--t-small)", animationDelay: "0.45s" }}
     >
       <GoogleG />

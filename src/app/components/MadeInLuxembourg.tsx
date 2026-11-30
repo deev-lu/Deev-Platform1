@@ -7,13 +7,19 @@ import madeInLux from "../../assets/made-in-luxembourg.svg";
  */
 import { useT } from "../../lib/useT";
 
-export default function MadeInLuxembourg({ className = "" }: { className?: string }) {
+export default function MadeInLuxembourg({
+  className = "",
+  decorative = false,
+}: {
+  className?: string;
+  /** True where the label's name is already written next to it (hero). */
+  decorative?: boolean;
+}) {
   const t = useT();
 
   return (
     <div
-      role="img"
-      aria-label={t.site.madeInLabel}
+      {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": t.site.madeInLabel })}
       className={className}
       style={{
         backgroundColor: "currentColor",

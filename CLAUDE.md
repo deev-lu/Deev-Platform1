@@ -56,7 +56,9 @@ on scroll; Websites · Projects (panel) · More services (panel) · About,
 language, theme, phone and the main button "Request a project") →
 Hero (`Hero.tsx`: eyebrow "Web design from Luxembourg", a fixed <h1> "A
 website that turns visitors into customers.", lead, the main button, a text
-link to #projects, the Google rating; on the right a large real client
+link to #projects, then a trust row: the Google rating and the Made in
+Luxembourg label (since 30 Nov 2026, the owner: "more present"; the footer
+shows it larger too); on the right a large real client
 project, Bureau Immobilier Feltes (`HERO_PROJECT`), in a browser frame,
 linking to its case study; on phones text and button come first) →
 `HomeWebsite.tsx`: HomeProjects (01, #projects and the old #portfolio:
@@ -70,7 +72,8 @@ motion", Klar Access or keyboard focus inside it; under the system's
 reduced-motion setting it still advances, but the cards jump instead of
 sliding) → HomeMore (02, since 26 Nov 2026 right
 after the references, the owner's wish: "we also offer other things" —
-the five other services; old anchors #cybersecurity, #film, #services land
+the five other services, since 30 Nov 2026 a calm list between hairlines,
+one row per service with a round arrow, no tiles; old anchors #cybersecurity, #film, #services land
 here) → HomeProcess (03, four steps: first call, design, build and review on
 a test address, launch) → HomeBudget (04, #pricing / #project-builder: "What
 will my website cost?" to `/project?type=website`, the SME grant
@@ -286,6 +289,11 @@ that is the owner's call.
   and data), proportion (design), flow (delivery) — each with one point of
   light. They are drawn for a dark ground; keep the panel around them dark in
   both themes. Inlined, not `<img>`, so their mono labels use the site font.
+- **Homepage section headings (since 30 Nov 2026, inspired by ecomlux.lu):**
+  short Typold lines with one word or phrase outlined in the accent colour,
+  marked `((…))` in `web.ts` and rendered by `Outlined` in HomeWebsite.tsx
+  (`.outline-word` in design.css; solid colour under forced colours). Leads
+  are one sentence. Keep homepage copy that short.
 - Headlines of two sentences are two-tone (`TwoTone` in `Plate.tsx`): the
   claim in full white, the rest a step quieter. `h1`–`h3` use
   `text-wrap: balance`.
