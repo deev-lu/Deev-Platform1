@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useInView } from "motion/react";
 import { useT } from "../../lib/useT";
 import { clients } from "./ClientLogos";
-import { useReduceMotion } from "../../lib/motionPref";
+import { useMotionPaused, useReduceMotion } from "../../lib/motionPref";
 
 /**
  * Die Kunden direkt unter dem Hero, seit dem 30.10.2026 als 3D-Karussell im
@@ -17,10 +17,14 @@ import { useReduceMotion } from "../../lib/motionPref";
  *
  * Barrierefreiheit: ein Karussell nach dem APG-Muster (aria-roledescription,
  * Folien als benannte Gruppen), alle Logos bleiben fuer Screenreader in der
- * Liste. Eigene Pause-Taste (WCAG 2.2.2); haelt auch bei Hover und
- * Tastaturfokus an, bei "Bewegung anhalten", Klar Access und reduzierter
- * Bewegung laeuft es gar nicht von selbst. Wischen hat die Pfeile als
- * Alternative (2.5.7).
+ * Liste. Wischen hat die Pfeile als Alternative (2.5.7).
+ *
+ * Seit dem 30.11.2026 laeuft es wirklich von selbst (Wunsch des Inhabers):
+ * kein Halt mehr bei Hover und nach einem Mausklick auf Pfeil oder Punkt.
+ * Es haelt an mit der eigenen Pause-Taste (WCAG 2.2.2), bei "Bewegung
+ * anhalten" und Klar Access, und solange die Tastatur darin ist (damit
+ * niemandem die Folie unter dem Fokus wegrutscht). Bei reduzierter Bewegung
+ * im System blaettert es weiter, aber ohne Gleiten: die Karten springen.
  */
 
 type Client = (typeof clients)[number];
@@ -33,11 +37,13 @@ export default function HomeClients() {
   const n = clients.length;
   const [active, setActive] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  const [hold, setHold] = useState(false);
+  // Nur die Tastatur haelt an, nicht die Maus.
+  const [keyboardHold, setKeyboardHold] = useState(false);
+  const paused = useMotionPaused();
   const reduce = useReduceMotion();
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { amount: 0.4 });
-  const auto = !reduce && !userPaused && !hold && inView;
+  const inView = useInView(ref, { amount: 0.25 });
+  const auto = !paused && !userPaused && !keyboardHold && inView;
 
   const go = useCallback((d: number) => setActive((i) => (i + d + n) % n), [n]);
 
@@ -76,11 +82,13 @@ export default function HomeClients() {
       data-autoplay={auto ? "true" : "false"}
       className="relative overflow-hidden"
       style={{ paddingBlock: "calc(var(--section-pad) * 0.75)" }}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
+      onFocus={(e) => {
+        // :focus-visible is the keyboard (a mouse click on an arrow does not
+        // count), so clicking through the logos never stops the autoplay.
+        if ((e.target as HTMLElement).matches?.(":focus-visible")) setKeyboardHold(true);
+      }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHold(false);
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setKeyboardHold(false);
       }}
     >
       <div className="mx-auto" style={{ maxWidth: "var(--container)", paddingInline: "var(--gutter)" }}>
@@ -110,7 +118,7 @@ export default function HomeClients() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={a.slideOf(i + 1, n)}
-                className="absolute left-1/2 top-1/2 grid place-items-center w-[190px] h-[112px] md:w-[260px] md:h-[150px] rounded-[var(--radius-2)] border border-[var(--line)] bg-[var(--surface-1)] transition-[transform,opacity,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className={`absolute left-1/2 top-1/2 grid place-items-center w-[190px] h-[112px] md:w-[260px] md:h-[150px] rounded-[var(--radius-2)] border border-[var(--line)] bg-[var(--surface-1)] ${reduce ? "" : "transition-[transform,opacity,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"}`}
                 style={{
                   transform: `translate(-50%, -50%) translateX(${o * 62}%) translateZ(${-d * 90}px) rotateY(${o * -18}deg) scale(${1 - Math.min(d, 3) * 0.08})`,
                   zIndex: 50 - d,
@@ -160,7 +168,8 @@ export default function HomeClients() {
         <button type="button" onClick={() => go(1)} aria-label={a.nextLogo} className="card-arrow hover:bg-[var(--surface-2)]">
           <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
         </button>
-        {!reduce && (
+        {/* Die eigene Pause-Taste, solange es von selbst laufen kann. */}
+        {!paused && (
           <button
             type="button"
             onClick={() => setUserPaused((p) => !p)}
