@@ -14,8 +14,8 @@ export const web: typeof En = {
 
   projects: {
     eyebrow: "Projets",
-    title: "Trois sites web que nous avons réalisés. En ligne et utilisés.",
-    lead: "Chaque projet est en ligne, et chaque étude de cas montre ce que nous avons réellement livré.",
+    title: "Trois sites web. ((En ligne)) et utilisés.",
+    lead: "Chaque étude de cas montre ce que nous avons réellement livré.",
     items: {
       "bureau-immobilier-feltes":
         "Les biens sont gérés dans Apimo. Les annonces nouvelles ou modifiées apparaissent automatiquement sur le site multilingue.",
@@ -29,7 +29,7 @@ export const web: typeof En = {
 
   process: {
     eyebrow: "Déroulement",
-    title: "Du premier échange à la mise en ligne. À chaque étape, vous savez ce que vous obtenez.",
+    title: "Du premier échange à la ((mise en ligne.))",
     steps: [
       {
         title: "Premier échange gratuit",
@@ -52,25 +52,23 @@ export const web: typeof En = {
 
   budget: {
     eyebrow: "Budget",
-    title: "Une fourchette de prix en une minute environ.",
-    lead:
-      "Choisissez ce dont votre site web a besoin et voyez tout de suite une fourchette indicative, sans adresse e-mail. D'abord le prix normal du projet, puis une éventuelle aide, à part.",
+    title: "Votre fourchette de prix en ((une minute.))",
+    lead: "Sans adresse e-mail. D'abord le prix normal du projet, puis une éventuelle aide, à part.",
     cta: "Combien coûte mon site web ?",
   },
 
   contact: {
     eyebrow: "Contact",
-    title: "Parlez directement avec Sven et Fabio.",
-    lead:
-      "Pas de commerciaux : les deux fondateurs lisent votre demande eux-mêmes, et celui qui conçoit votre site web le réalise aussi.",
+    title: "Directement avec ((Sven et Fabio.))",
+    lead: "Pas de commerciaux : celui qui conçoit votre site web le réalise aussi.",
     call: "Vous préférez appeler ?",
     formTitle: "Votre projet",
   },
 
   more: {
     eyebrow: "Autres services",
-    title: "Pas seulement des sites web.",
-    lead: "En plus des sites web et des boutiques en ligne, nous développons des logiciels sur mesure et des solutions IA, animons des ateliers, gérons votre marketing et formons votre équipe à la cybersécurité.",
+    title: "Pas seulement des ((sites web.))",
+    lead: "Logiciels, IA, ateliers, marketing et cybersécurité, par la même équipe.",
     items: {
       software: { title: "Logiciels sur mesure", line: "Applications web, portails, systèmes internes" },
       ai: { title: "Solutions IA", line: "Agents et assistants sur vos données" },

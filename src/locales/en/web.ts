@@ -23,8 +23,8 @@ export const web = {
 
   projects: {
     eyebrow: "Projects",
-    title: "Three websites we built. Live and in use.",
-    lead: "Every one is online, and every case study shows what we actually delivered.",
+    title: "Three websites. ((Live)) and in use.",
+    lead: "Every case study shows what we actually delivered.",
     /** One sentence per project: what it does for the client. Keyed by slug. */
     items: {
       "bureau-immobilier-feltes":
@@ -39,7 +39,7 @@ export const web = {
 
   process: {
     eyebrow: "How it works",
-    title: "From the first call to launch. At every step you know what you get.",
+    title: "From the first call to ((launch.))",
     steps: [
       {
         title: "Free first call",
@@ -62,25 +62,23 @@ export const web = {
 
   budget: {
     eyebrow: "Budget",
-    title: "A price range in about a minute.",
-    lead:
-      "Choose what your website needs and see an indicative range straight away, without an email address. The regular project price comes first; a possible grant is shown separately.",
+    title: "Your price range in ((one minute.))",
+    lead: "No email address needed. The regular project price first, a possible grant shown separately below.",
     cta: "What will my website cost?",
   },
 
   contact: {
     eyebrow: "Contact",
-    title: "Talk to Sven and Fabio directly.",
-    lead:
-      "No sales layer: the two founders read your enquiry themselves, and whoever plans your website also builds it.",
+    title: "Straight to ((Sven and Fabio.))",
+    lead: "No sales layer: whoever plans your website also builds it.",
     call: "Rather call?",
     formTitle: "Your project",
   },
 
   more: {
     eyebrow: "More services",
-    title: "Not only websites.",
-    lead: "Besides websites and online shops, we build custom software and AI solutions, run workshops, take care of marketing and train your team in cybersecurity.",
+    title: "Not only ((websites.))",
+    lead: "Software, AI, workshops, marketing and cybersecurity, from the same team.",
     items: {
       software: { title: "Custom software", line: "Web apps, portals and internal systems" },
       ai: { title: "AI solutions", line: "Agents and assistants that work on your data" },

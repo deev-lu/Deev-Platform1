@@ -130,7 +130,7 @@ export default function Footer() {
 
             {/* Made in Luxembourg, certified label */}
             <div className="mt-8 flex items-center gap-3">
-              <MadeInLuxembourg className="h-14 w-[70px] text-[var(--text-hi)] shrink-0" />
+              <MadeInLuxembourg className="h-20 w-[100px] text-[var(--text-hi)] shrink-0" />
               <div className="text-xs leading-relaxed text-[var(--text-mid)]">
                 <div className="text-[var(--text)]">{t.site.footer.certified}</div>
                 {t.site.footer.certifiedNote}

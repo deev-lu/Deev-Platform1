@@ -621,3 +621,20 @@ button.rounded-full.bg-\[var\(--signal\)\]::after {
   [data-tilt] { transform: none !important; }
   .btn-grad, a.rounded-full.bg-\[var\(--signal\)\], button.rounded-full.bg-\[var\(--signal\)\] { translate: none !important; }
 }
+
+/* ── Outlined word in a section heading (since 30 Nov 2026) ─────── */
+/* One word per homepage heading is drawn as an outline in the accent
+   colour, written ((like this)) in web.ts. Large text only; the word
+   stays real text for screen readers and search. Without text-stroke
+   support, and under forced colours, it is simply filled. */
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.028em) var(--signal-text);
+  paint-order: stroke fill;
+}
+@supports not (-webkit-text-stroke: 1px) {
+  .outline-word { color: var(--signal-text); }
+}
+@media (forced-colors: active) {
+  .outline-word { color: CanvasText; -webkit-text-stroke: 0; }
+}

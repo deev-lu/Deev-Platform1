@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, BadgeEuro, Phone } from "lucide-react";
 import L from "./L";
-import { TwoTone } from "./Plate";
 import { useT, useLocale } from "../../lib/useT";
 import { getProject, sectorOf, type Project } from "../../lib/projects";
 import { FOUNDERS, TEAM_READY } from "../../lib/team";
@@ -34,7 +33,28 @@ function Eyebrow({ n, children }: { n: string; children: ReactNode }) {
   );
 }
 
-const h2Style = { fontSize: "var(--t-h2)", lineHeight: 1.06, letterSpacing: "-0.025em" } as const;
+/** Homepage section headings: large, one statement each (since 30 Nov 2026). */
+const h2Style = { fontSize: "clamp(2.25rem, 1.1rem + 3.4vw, 4.25rem)", lineHeight: 1.02, letterSpacing: "-0.03em" } as const;
+
+/**
+ * A heading with one word drawn as an outline: "Drei Websites. ((Live)) im
+ * Einsatz." The outlined part is ordinary text (design.css, .outline-word).
+ */
+function Outlined({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\(\(.+?\)\))/).map((part, i) =>
+        part.startsWith("((") ? (
+          <span key={i} className="outline-word">
+            {part.slice(2, -2)}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
 
 /* ── 01 Projekte ──────────────────────────────────────────────────────── */
 
@@ -54,8 +74,8 @@ export function HomeProjects() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div>
             <Eyebrow n="01">{p.eyebrow}</Eyebrow>
-            <h2 id="projects-title" className="text-[var(--text-hi)] font-medium mt-6 mb-0" style={{ ...h2Style, maxWidth: "20ch" }}>
-              <TwoTone text={p.title} />
+            <h2 id="projects-title" className="display text-[var(--text-hi)] mt-6 mb-0" style={{ ...h2Style, maxWidth: "20ch" }}>
+              <Outlined text={p.title} />
             </h2>
             <p className="text-[var(--text-mid)] mt-5 mb-0" style={{ fontSize: "var(--t-lead)", lineHeight: 1.5, maxWidth: "48ch" }}>
               {p.lead}
@@ -143,8 +163,8 @@ export function HomeProcess() {
     <section id="process" aria-labelledby="process-title" style={{ paddingBlock: "var(--section-pad)" }}>
       <div className="mx-auto" style={wrap}>
         <Eyebrow n="03">{p.eyebrow}</Eyebrow>
-        <h2 id="process-title" className="text-[var(--text-hi)] font-medium mt-6 mb-0" style={{ ...h2Style, maxWidth: "24ch" }}>
-          <TwoTone text={p.title} />
+        <h2 id="process-title" className="display text-[var(--text-hi)] mt-6 mb-0" style={{ ...h2Style, maxWidth: "24ch" }}>
+          <Outlined text={p.title} />
         </h2>
         {/* Eine Linie, vier Knoten: auf dem Desktop waagerecht, auf dem
             Telefon senkrecht. Ein Diagramm, keine vier Karten. */}
@@ -187,8 +207,8 @@ export function HomeBudget() {
         <Eyebrow n="04">{b.eyebrow}</Eyebrow>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-8">
           <div className="lg:col-span-7 card-glow border border-[var(--line)] bg-[var(--surface-1)] p-8 sm:p-10 flex flex-col" style={{ borderRadius: "var(--radius-2)" }}>
-            <h2 id="budget-title" className="text-[var(--text-hi)] font-medium m-0" style={{ ...h2Style, maxWidth: "18ch" }}>
-              {b.title}
+            <h2 id="budget-title" className="display text-[var(--text-hi)] m-0" style={{ ...h2Style, fontSize: "clamp(2rem, 1.1rem + 2.4vw, 3.25rem)", maxWidth: "16ch" }}>
+              <Outlined text={b.title} />
             </h2>
             <p className="text-[var(--text-mid)] mt-5 mb-9" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "52ch" }}>
               {b.lead}
@@ -235,8 +255,8 @@ export function HomeContact() {
       <div className="mx-auto grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-10 items-start" style={wrap}>
         <div className="lg:col-span-5">
           <Eyebrow n="05">{c.eyebrow}</Eyebrow>
-          <h2 id="talk-title" className="text-[var(--text-hi)] font-medium mt-6 mb-0" style={{ ...h2Style, maxWidth: "16ch" }}>
-            {c.title}
+          <h2 id="talk-title" className="display text-[var(--text-hi)] mt-6 mb-0" style={{ ...h2Style, maxWidth: "14ch" }}>
+            <Outlined text={c.title} />
           </h2>
           <p className="text-[var(--text-mid)] mt-5 mb-0" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "46ch" }}>
             {c.lead}
@@ -316,27 +336,33 @@ export function HomeMore() {
       <div className="mx-auto" style={wrap}>
         <Eyebrow n="02">{m.eyebrow}</Eyebrow>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mt-6">
-          <h2 id="more-title" className="text-[var(--text-hi)] font-medium m-0" style={{ ...h2Style, maxWidth: "16ch" }}>
-            {m.title}
+          <h2 id="more-title" className="display text-[var(--text-hi)] m-0" style={{ ...h2Style, maxWidth: "16ch" }}>
+            <Outlined text={m.title} />
           </h2>
-          <p className="text-[var(--text-mid)] m-0" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "56ch" }}>
+          <p className="text-[var(--text-mid)] m-0" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "40ch" }}>
             {m.lead}
           </p>
         </div>
-        <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-8">
+        {/* Seit dem 30.11.2026 eine ruhige Liste statt fuenf Kacheln: grosse
+            Zeilen mit feinen Linien, rechts ein Pfeil im Kreis. */}
+        <ul className="m-0 p-0 list-none mt-10 lg:mt-14 border-t border-[var(--line)]">
           {MORE_SERVICES.map(([key, to]) => (
-            <li key={key}>
-              <L
-                to={to}
-                className="group card-glow h-full flex flex-col gap-1.5 p-5 border border-[var(--line)] bg-[var(--surface-1)] hover:border-[var(--line-strong)] transition-colors duration-[var(--dur-1)]"
-                style={{ borderRadius: "var(--radius-1)" }}
-              >
-                <span className="flex items-center justify-between gap-3 text-[var(--text-hi)] font-medium" style={{ fontSize: "var(--t-small)" }}>
+            <li key={key} className="border-b border-[var(--line)]">
+              <L to={to} className="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] items-center gap-x-6 gap-y-1 py-5 md:py-7">
+                <span
+                  className="display text-[var(--text-hi)] group-hover:text-[var(--signal-text)] transition-colors duration-[var(--dur-1)]"
+                  style={{ fontSize: "clamp(1.375rem, 1rem + 1.2vw, 2.125rem)", lineHeight: 1.15, letterSpacing: "-0.02em" }}
+                >
                   {m.items[key].title}
-                  <ArrowRight className="w-4 h-4 shrink-0 text-[var(--text-low)] group-hover:text-[var(--signal-text)] group-hover:translate-x-0.5 transition-[color,transform] duration-[var(--dur-1)]" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <span className="text-[var(--text-low)]" style={{ fontSize: "0.8125rem", lineHeight: 1.45 }}>
+                <span className="col-start-1 row-start-2 md:col-start-2 md:row-start-1 text-[var(--text-mid)]" style={{ fontSize: "var(--t-small)", lineHeight: 1.5 }}>
                   {m.items[key].line}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="col-start-2 row-span-2 md:col-start-3 md:row-span-1 w-11 h-11 rounded-full border border-[var(--line-strong)] flex items-center justify-center text-[var(--text-hi)] group-hover:bg-[var(--signal)] group-hover:border-[var(--signal)] group-hover:text-white transition-colors duration-[var(--dur-2)]"
+                >
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-[var(--dur-1)] group-hover:rotate-45" strokeWidth={1.5} />
                 </span>
               </L>
             </li>

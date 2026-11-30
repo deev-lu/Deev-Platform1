@@ -14,8 +14,8 @@ export const web: typeof En = {
 
   projects: {
     eyebrow: "Projekte",
-    title: "Drei Websites, die wir gebaut haben. Live und im Einsatz.",
-    lead: "Jedes Projekt ist online, und jede Fallstudie zeigt, was wir tatsächlich geliefert haben.",
+    title: "Drei Websites. ((Live)) im Einsatz.",
+    lead: "Jede Fallstudie zeigt, was wir tatsächlich geliefert haben.",
     items: {
       "bureau-immobilier-feltes":
         "Immobilien werden in Apimo gepflegt. Neue und geänderte Angebote erscheinen automatisch auf der mehrsprachigen Website.",
@@ -29,7 +29,7 @@ export const web: typeof En = {
 
   process: {
     eyebrow: "Ablauf",
-    title: "Vom Erstgespräch bis zum Launch. Bei jedem Schritt wissen Sie, was Sie bekommen.",
+    title: "Vom Erstgespräch bis zum ((Launch.))",
     steps: [
       {
         title: "Kostenloses Erstgespräch",
@@ -52,25 +52,23 @@ export const web: typeof En = {
 
   budget: {
     eyebrow: "Budget",
-    title: "Eine Preisspanne in etwa einer Minute.",
-    lead:
-      "Wählen Sie, was Ihre Website können soll, und sehen Sie sofort eine unverbindliche Spanne, ohne E-Mail-Adresse. Zuerst der reguläre Projektpreis, eine mögliche Förderung getrennt darunter.",
+    title: "Ihre Preisspanne in ((einer Minute.))",
+    lead: "Ohne E-Mail-Adresse. Erst der reguläre Projektpreis, eine mögliche Förderung getrennt darunter.",
     cta: "Was kostet meine Website?",
   },
 
   contact: {
     eyebrow: "Kontakt",
-    title: "Sprechen Sie direkt mit Sven und Fabio.",
-    lead:
-      "Keine Vertriebsschicht: Ihre Anfrage lesen die beiden Gründer selbst, und wer Ihre Website plant, baut sie auch.",
+    title: "Direkt mit ((Sven und Fabio.))",
+    lead: "Keine Vertriebsschicht: Wer Ihre Website plant, baut sie auch.",
     call: "Lieber anrufen?",
     formTitle: "Ihr Projekt",
   },
 
   more: {
     eyebrow: "Weitere Leistungen",
-    title: "Nicht nur Websites.",
-    lead: "Neben Websites und Onlineshops entwickeln wir Individualsoftware und KI-Lösungen, begleiten Sie in Workshops, kümmern uns um Marketing und schulen Ihr Team zu Cybersecurity.",
+    title: "Nicht nur ((Websites.))",
+    lead: "Software, KI, Workshops, Marketing und Cybersecurity, vom selben Team.",
     items: {
       software: { title: "Individualsoftware", line: "Webanwendungen, Portale, interne Systeme" },
       ai: { title: "KI-Lösungen", line: "Agenten und Assistenten für Ihre Daten" },
