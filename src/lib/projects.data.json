@@ -1465,5 +1465,38 @@
         "Structuration du contenu"
       ]
     }
+  },
+  {
+    "slug": "loredana-candles",
+    "title": "Loredana Candles",
+    "year": 2026,
+    "category": {
+      "en": "Candle Webshop",
+      "fr": "Boutique de bougies en ligne",
+      "de": "Kerzen-Onlineshop"
+    },
+    "filter": "E-commerce",
+    "link": "https://loredanacandles.com/",
+    "scope": [
+      "onlineStore",
+      "website"
+    ],
+    "services": [
+      "ecommerce",
+      "website"
+    ],
+    "caseStudy": "short",
+    "platform": "Shopify",
+    "location": "Luxembourg",
+    "industry": {
+      "en": "Handmade candles",
+      "fr": "Bougies artisanales",
+      "de": "Handgemachte Kerzen"
+    },
+    "summary": {
+      "en": "A Shopify webshop for a candle maker in Dudelange: scented and sculpted candles, gift sets, candle-making workshops to book and a trade area for businesses.",
+      "fr": "Une boutique Shopify pour une créatrice de bougies à Dudelange : bougies parfumées et sculptées, coffrets cadeaux, ateliers de création à réserver et un espace pour les professionnels.",
+      "de": "Ein Shopify-Onlineshop für eine Kerzenmanufaktur in Düdelingen: Duft- und Skulpturkerzen, Geschenkboxen, buchbare Kerzen-Workshops und ein Bereich für Geschäftskunden."
+    }
   }
 ]

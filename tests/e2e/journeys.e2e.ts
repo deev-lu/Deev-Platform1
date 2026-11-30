@@ -113,3 +113,18 @@ test("price calculator -> anonymous estimate -> quote request", async ({ page })
   expect(sent[0].product).toBe("Firmenwebsite");
   expect(sent[0].estimate).toMatch(/^€[\d.]+ – €[\d.]+ \(gross\)$/);
 });
+
+test("the client carousel keeps playing after hover and a mouse click", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "hover and mouse clicks");
+  await page.goto("/de/", { waitUntil: "networkidle" });
+  await rejectCookies(page);
+  const carousel = page.locator("section[aria-roledescription='carousel']");
+  await carousel.scrollIntoViewIfNeeded();
+  await expect(carousel).toHaveAttribute("data-autoplay", "true");
+  await carousel.hover();
+  await page.getByRole("button", { name: "Nächster Kunde" }).click();
+  await expect(carousel).toHaveAttribute("data-autoplay", "true");
+  // Its own pause button still stops it (WCAG 2.2.2).
+  await page.getByRole("button", { name: "Kundenlogos anhalten" }).click();
+  await expect(carousel).toHaveAttribute("data-autoplay", "false");
+});

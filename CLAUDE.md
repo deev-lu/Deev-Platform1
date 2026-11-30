@@ -63,7 +63,11 @@ linking to its case study; on phones text and button come first) →
 Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots, one
 benefit sentence each from `web.projects.items`, link to the case study)
 → HomeClients (the logo coverflow; the list and each logo's filter live in
-`clients` in ClientLogos.tsx) → HomeMore (02, since 26 Nov 2026 right
+`clients` in ClientLogos.tsx; since 30 Nov 2026 it keeps playing through
+hover and mouse clicks, and stops only for its own pause button, "Pause
+motion", Klar Access or keyboard focus inside it; under the system's
+reduced-motion setting it still advances, but the cards jump instead of
+sliding) → HomeMore (02, since 26 Nov 2026 right
 after the references, the owner's wish: "we also offer other things" —
 the five other services; old anchors #cybersecurity, #film, #services land
 here) → HomeProcess (03, four steps: first call, design, build and review on
