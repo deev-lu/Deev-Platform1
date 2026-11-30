@@ -89,7 +89,7 @@ export default function Hero() {
                   e.preventDefault();
                   scrollToId("projects");
                 }}
-                className="group inline-flex items-center justify-center sm:justify-start gap-2 font-medium text-[var(--text-hi)] underline underline-offset-[6px] decoration-[var(--line-strong)] hover:decoration-[var(--signal-text)] transition-colors duration-[var(--dur-1)]"
+                className="group inline-flex self-start items-center gap-2 py-1 font-medium text-[var(--text-hi)] underline underline-offset-[6px] decoration-[var(--line-strong)] hover:decoration-[var(--signal-text)] transition-colors duration-[var(--dur-1)]"
                 style={{ fontSize: "var(--t-body)" }}
               >
                 {h.secondary}
@@ -123,25 +123,29 @@ export default function Hero() {
                   <img
                     src={project.image}
                     alt={`${project.title}, ${sectorOf(project, locale)}`}
-                    width={1000}
-                    height={583}
+                    width={1440}
+                    height={840}
                     loading="eager"
                     decoding="async"
                     className="block w-full h-auto"
                   />
                 </div>
-                <figcaption className="mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-4 gap-y-2">
+                {/* Wie die Projektkarten (30.11.2026): Name, eine ruhige
+                    Zeile, rechts der Weg zur Fallstudie. */}
+                <figcaption className="mt-4 flex items-start justify-between gap-4">
                   <span className="min-w-0">
-                    <span className="block eyebrow-mono uppercase text-[var(--text-low)]" style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}>
-                      {h.previewLabel} · {sectorOf(project, locale)}
-                    </span>
-                    <span className="block mt-1.5 text-[var(--text-hi)] font-medium" style={{ fontSize: "var(--t-body)" }}>
+                    <span className="block text-[var(--text-hi)] font-medium" style={{ fontSize: "1.0625rem", lineHeight: 1.35 }}>
                       {project.title}
                     </span>
+                    <span className="block mt-1 text-[var(--text-mid)]" style={{ fontSize: "var(--t-small)" }}>
+                      {h.previewLabel} · {sectorOf(project, locale)}
+                    </span>
                   </span>
-                  <span className="shrink-0 inline-flex items-center gap-1.5 text-[var(--signal-text)] font-medium" style={{ fontSize: "var(--t-small)" }}>
-                    {h.previewCta}
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-[var(--dur-1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                  <span className="shrink-0 inline-flex items-center gap-1.5 mt-0.5 text-[var(--signal-text)] font-medium" style={{ fontSize: "var(--t-small)" }}>
+                    <span className="hidden sm:inline">{h.previewCta}</span>
+                    <span className="w-9 h-9 sm:w-auto sm:h-auto rounded-full sm:rounded-none border sm:border-0 border-[var(--line)] inline-flex items-center justify-center">
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-[var(--dur-1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                    </span>
                   </span>
                 </figcaption>
               </L>
