@@ -189,12 +189,18 @@ export default function MegaMenu({
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
                     transition={{ duration: reduce ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="fixed left-0 right-0 top-[76px] z-40"
-                    style={{ paddingInline: "clamp(12px, 2.4vw, 40px)" }}
+                    // Die Glas-Pille der Navigation (backdrop-filter, dazu
+                    // contain: layout in Navbar) ist der Rahmen fuer "fixed":
+                    // ohne feste Breite war das Panel nur so breit wie die
+                    // Pille und der Foerderkasten wurde zur schmalen Spalte
+                    // (30.11.2026). Jetzt rechts an der Pille ausgerichtet und
+                    // so breit wie der Inhaltsbereich.
+                    className="fixed right-0 z-40"
+                    style={{ top: "calc(100% + 10px)", width: "calc(min(var(--container), 100vw) - 2 * clamp(12px, 2.4vw, 40px))" }}
                   >
                     <div
-                      className="mx-auto rounded-[var(--radius-2)] border border-[var(--line-strong)] bg-[var(--surface-1)] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)]"
-                      style={{ maxWidth: "calc(var(--container) - 2 * clamp(12px, 2.4vw, 40px))", paddingInline: "clamp(24px, 3vw, 48px)", paddingBlock: "40px" }}
+                      className="rounded-[var(--radius-2)] border border-[var(--line-strong)] bg-[var(--surface-1)] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)]"
+                      style={{ paddingInline: "clamp(24px, 3vw, 48px)", paddingBlock: "40px" }}
                     >
                       {trigger.id === "services" && <MorePanel />}
                       {trigger.id === "work" && <WorkPanel />}
@@ -231,9 +237,9 @@ function MorePanel() {
 
   return (
     <div className="grid grid-cols-12 gap-x-10 gap-y-10">
-      <div className="col-span-9">
+      <div className="col-span-8">
         <ColumnHeading>{t.site.nav.more}</ColumnHeading>
-        <ul className="grid grid-cols-3 gap-x-8 gap-y-2">
+        <ul className="grid grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-2">
           {MORE_SERVICES.map(([key, to]) => (
             <li key={key}>
               <L
@@ -269,7 +275,7 @@ function MorePanel() {
       </div>
 
       {/* The one thing most visitors are actually here to find out. */}
-      <div className="col-span-3">
+      <div className="col-span-4">
         <div className="h-full border border-[var(--positive)]/35 bg-[var(--surface-1)] p-7 flex flex-col" style={{ borderRadius: "var(--radius-1)" }}>
           <BadgeEuro className="w-5 h-5 text-[var(--positive)] mb-5" strokeWidth={1.5} />
           <div
@@ -278,7 +284,7 @@ function MorePanel() {
           >
             {t.site.mega.feature.badge}
           </div>
-          <div className="text-[var(--text-hi)] font-medium mb-3" style={{ fontSize: "var(--t-h3)", lineHeight: 1.2, letterSpacing: "-0.015em" }}>
+          <div className="text-[var(--text-hi)] font-medium mb-3" style={{ fontSize: "1.375rem", lineHeight: 1.2, letterSpacing: "-0.015em" }}>
             {t.site.mega.feature.title}
           </div>
           <p className="text-[var(--text-mid)] mb-6" style={{ fontSize: "var(--t-small)", lineHeight: 1.55 }}>
