@@ -6,7 +6,6 @@ import { useT, useLocale } from "../../lib/useT";
 import { getProject, sectorOf, type Project } from "../../lib/projects";
 import { FOUNDERS, TEAM_READY } from "../../lib/team";
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "../../lib/whatsapp";
-import { domainOf } from "./Hero";
 import WebsiteRequestForm from "./WebsiteRequestForm";
 import { MORE_SERVICES } from "../../lib/serviceSections";
 
@@ -73,9 +72,9 @@ export function HomeProjects() {
         </div>
 
         <ul className="m-0 p-0 list-none flex flex-col gap-14 lg:gap-20 mt-10 lg:mt-16">
-          {projects.map((project, i) => (
+          {projects.map((project) => (
             <li key={project.slug}>
-              <ProjectRow project={project} flip={i % 2 === 1} />
+              <ProjectRow project={project} />
             </li>
           ))}
         </ul>
@@ -84,76 +83,52 @@ export function HomeProjects() {
   );
 }
 
-function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
+function ProjectRow({ project }: { project: Project }) {
   const t = useT();
   const locale = useLocale();
   const p = t.web.projects;
   const href = `/work/${project.slug}`;
 
   return (
-    <article className="group grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6 items-center">
-      {/* Das Bildschirmfoto gross, im Browserrahmen mit der echten Domain.
-          Derselbe Link wie der Titel, deshalb fuer Tastatur und Screenreader
-          ausgeblendet: ein Ziel, ein Tabstopp. */}
-      <L to={href} tabIndex={-1} aria-hidden="true" className={`block min-w-0 lg:col-span-8 ${flip ? "lg:order-2" : ""}`}>
-        <div
-          data-tilt
-          className="card-glow overflow-hidden border border-[var(--line-strong)] bg-[var(--surface-1)] transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5"
-          style={{ borderRadius: "var(--radius-2)" }}
-        >
-          <div className="flex items-center gap-1.5 h-8 sm:h-9 px-3.5 border-b border-[var(--line)]">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
-            <span className="mx-auto px-3 h-5 inline-flex items-center rounded-full bg-[var(--surface-2)] eyebrow-mono text-[var(--text-low)]" style={{ fontSize: "0.6875rem", letterSpacing: "0.06em" }}>
-              {domainOf(project.link)}
-            </span>
-          </div>
-          <img
-            src={project.image}
-            alt=""
-            width={1200}
-            height={700}
-            loading="lazy"
-            decoding="async"
-            className="block w-full object-cover object-top"
-            style={{ aspectRatio: "1000 / 583" }}
-          />
-        </div>
-      </L>
+    /* Seit dem 30.11.2026 ruhiger: die Aufnahme ohne Browserrahmen in
+       runden Ecken, immer links; rechts Branche und Jahr, Name, ein Satz,
+       ein Link. Die ganze Zeile fuehrt zur Fallstudie (der Titel-Link deckt
+       sie mit ::after ab), also ein Ziel und ein Tabstopp. */
+    <article className="group relative grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6 items-center">
+      <div
+        className="relative min-w-0 lg:col-span-7 overflow-hidden border border-[var(--line)] bg-[var(--surface-1)] transition-colors duration-[var(--dur-2)] group-hover:border-[var(--line-strong)]"
+        style={{ aspectRatio: "12 / 7", borderRadius: "var(--radius-2)" }}
+      >
+        <img
+          src={project.image}
+          alt=""
+          width={1200}
+          height={750}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+        />
+      </div>
 
-      <div className={`min-w-0 lg:col-span-4 ${flip ? "lg:order-1" : ""}`}>
-        <div className="eyebrow-mono uppercase text-[var(--text-low)]" style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}>
+      <div className="min-w-0 lg:col-span-5">
+        <p className="m-0 text-[var(--text-mid)]" style={{ fontSize: "var(--t-small)" }}>
           {sectorOf(project, locale)} · {project.year}
-        </div>
-        <h3 className="display text-[var(--text-hi)] mt-3 mb-0" style={{ fontSize: "clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-          <L to={href} className="hover:text-[var(--signal-text)] transition-colors duration-[var(--dur-1)]">
+        </p>
+        <h3 className="display text-[var(--text-hi)] mt-2 mb-0" style={{ fontSize: "clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+          <L
+            to={href}
+            className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-8 focus-visible:after:outline-[var(--signal-text)] focus-visible:after:rounded-[var(--radius-2)]"
+          >
             {project.title}
           </L>
         </h3>
         <p className="text-[var(--text)] mt-4 mb-0" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "44ch" }}>
           {p.items[project.slug]}
         </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
-          <L to={href} className="inline-flex items-center gap-2 font-medium text-[var(--signal-text)]" style={{ fontSize: "var(--t-small)" }}>
-            {p.caseCta}
-            <span className="sr-only">: {project.title}</span>
-            <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-          </L>
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 text-[var(--text-mid)] hover:text-[var(--text-hi)] underline underline-offset-4 decoration-[var(--line-strong)]"
-              style={{ fontSize: "var(--t-small)" }}
-            >
-              {domainOf(project.link)}
-              <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-              <span className="sr-only">{t.site.a11y.newTab}</span>
-            </a>
-          )}
-        </div>
+        <span className="inline-flex items-center gap-2 mt-6 font-medium text-[var(--signal-text)]" style={{ fontSize: "var(--t-small)" }} aria-hidden="true">
+          {p.caseCta}
+          <ArrowRight className="w-4 h-4 transition-transform duration-[var(--dur-1)] group-hover:translate-x-1" strokeWidth={1.5} />
+        </span>
       </div>
     </article>
   );

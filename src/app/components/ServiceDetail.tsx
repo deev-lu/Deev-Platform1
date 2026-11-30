@@ -1,8 +1,9 @@
 import { Suspense, lazy, useEffect, type ComponentType } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import L from "./L";
+import ProjectCard from "./ProjectCard";
 import { useT, useLocale } from "../../lib/useT";
-import { PROJECTS, sectorOf } from "../../lib/projects";
+import { PROJECTS } from "../../lib/projects";
 import { track } from "../../lib/analytics";
 import AiHero from "./AiHero";
 
@@ -156,43 +157,9 @@ export default function ServiceDetail({ service }: { service: ServiceKey }) {
           >
             {t.pages.servicePages.workLabel}
           </div>
-          <div className={`grid grid-cols-1 gap-5 ${related.length > 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3"}`}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
             {related.map((p) => (
-              <L
-                key={p.slug}
-                to={`/work/${p.slug}`}
-                className="card-glow group block border border-[var(--line)] bg-[var(--surface-1)] overflow-hidden hover:border-[var(--line-strong)] transition-colors duration-[var(--dur-2)]"
-                style={{ borderRadius: "var(--radius-1)" }}
-              >
-                <span className="block relative w-full" style={{ aspectRatio: "1000 / 583" }}>
-                  <img
-                    src={p.image}
-                    alt={`${p.title}, ${sectorOf(p, locale)}`}
-                    width={1000}
-                    height={583}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover object-top"
-                  />
-                </span>
-                <span className="flex items-baseline justify-between gap-3 p-5">
-                  <span className="min-w-0">
-                    <span className="block text-[var(--text-hi)] font-medium truncate" style={{ fontSize: "var(--t-small)" }}>
-                      {p.title}
-                    </span>
-                    <span
-                      className="block eyebrow-mono uppercase text-[var(--text-low)] mt-1.5 truncate"
-                      style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}
-                    >
-                      {sectorOf(p, locale)} / {p.year}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="w-4 h-4 shrink-0 text-[var(--text-low)] group-hover:text-[var(--signal-text)] transition-colors duration-[var(--dur-1)]"
-                    strokeWidth={1.5}
-                  />
-                </span>
-              </L>
+              <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
         </section>
