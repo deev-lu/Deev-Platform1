@@ -15,7 +15,7 @@
     />
     <meta name="author" content="Deev / Lux VR States Sàrl-s" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#121319" />
+    <meta name="theme-color" content="#f6f7fb" />
     <link rel="canonical" href="https://www.deev.lu/" />
 
     <!-- Favicons & app icons -->
@@ -221,18 +221,22 @@
       }
     </style>
 
-    <!-- Apply the stored theme before paint (defaults to dark) so there is
-         no flash of the wrong mode. Mirrored in App.tsx, change both. -->
+    <!-- Apply the theme before paint so there is no flash of the wrong mode.
+         Since 7 Dec 2026 it follows the device (prefers-color-scheme) unless
+         the visitor picked one with the toggle ("theme-choice", written only
+         then). Mirrored in App.tsx, change both. -->
     <script>
       (function () {
         try {
-          document.documentElement.classList.toggle(
-            "dark",
-            localStorage.getItem("theme") !== "light"
-          );
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
+          var choice = null;
+          try { choice = localStorage.getItem("theme-choice"); } catch (e) {}
+          var dark = choice === "dark" || choice === "light"
+            ? choice === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#121319" : "#f6f7fb");
+        } catch (e) {}
         /* "Pause motion" (lib/motionPref.ts), applied before paint too. */
         try {
           if (localStorage.getItem("motion") === "paused")

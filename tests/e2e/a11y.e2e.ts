@@ -65,7 +65,7 @@ test.describe("axe-core, WCAG 2.2 A and AA", () => {
   for (const theme of ["dark", "light"] as const) {
     for (const path of PAGES) {
       test(`${theme} ${path}`, async ({ page }) => {
-        await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+        await page.addInitScript((t) => localStorage.setItem("theme-choice", t), theme);
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto(path, { waitUntil: "networkidle" });
         await settle(page);
@@ -267,5 +267,27 @@ test.describe("zoom, reflow and enlarged text", () => {
       expect(problems, path).toEqual([]);
       await page.evaluate(() => (window as unknown as { KlarAccess: { reset: () => void } }).KlarAccess.reset());
     }
+  });
+});
+
+/* Since 7 Dec 2026 the theme follows the device unless the visitor picked
+   one with the toggle. */
+test.describe("theme", () => {
+  for (const scheme of ["light", "dark"] as const) {
+    test(`follows the device setting: ${scheme}`, async ({ browser }) => {
+      const ctx = await browser.newContext({ colorScheme: scheme });
+      const page = await ctx.newPage();
+      await page.goto("/de/", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("html")).toHaveClass(scheme === "dark" ? /(^|\s)dark(\s|$)/ : /^(?!.*(^|\s)dark(\s|$)).*$/);
+      await ctx.close();
+    });
+  }
+  test("the toggle overrides the device and is remembered", async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: "dark" });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => localStorage.setItem("theme-choice", "light"));
+    await page.goto("/de/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).not.toHaveClass(/(^|\s)dark(\s|$)/);
+    await ctx.close();
   });
 });

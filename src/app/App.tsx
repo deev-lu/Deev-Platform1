@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense, Fragment, type ReactNode } from "react";
+import { useState, useEffect, useRef, lazy, Suspense, Fragment, type ReactNode } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { LOCALES, DEFAULT_LOCALE } from "../lib/i18n";
 import { WORK_CATEGORIES } from "../lib/workCategories";
@@ -25,6 +25,7 @@ const HomeProjects      = lazy(() => import("./components/HomeWebsite").then((m)
 const HomeProcess       = lazy(() => import("./components/HomeWebsite").then((m) => ({ default: m.HomeProcess })));
 const HomeBudget        = lazy(() => import("./components/HomeWebsite").then((m) => ({ default: m.HomeBudget })));
 const HomeContact       = lazy(() => import("./components/HomeWebsite").then((m) => ({ default: m.HomeContact })));
+const HomePrinciples    = lazy(() => import("./components/HomePrinciples"));
 const HomeMore          = lazy(() => import("./components/HomeWebsite").then((m) => ({ default: m.HomeMore })));
 const HomeSecurity      = lazy(() => import("./components/HomeSecurity"));
 import { initAnalytics } from "../lib/analytics";
@@ -79,6 +80,8 @@ function HomePage({ theme, toggleTheme }: ThemeProps) {
         <Suspense fallback={<SectionSkeleton />}>
           <HomeProjects />
           <HomeClients />
+          {/* Seit dem 06.12.2026: was eine DEEV-Website ausmacht (02). */}
+          <HomePrinciples />
           {/* Seit dem 26.11.2026 direkt nach den Referenzen: Websites zuerst,
               aber sofort sichtbar, dass DEEV mehr anbietet. */}
           <HomeMore />
@@ -118,29 +121,58 @@ export default function App() {
   useEffect(() => initPointerFx(), []);
 
 
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  // Since 7 Dec 2026 the theme follows the device (prefers-color-scheme),
+  // live, unless the visitor picked one with the toggle: that choice is
+  // stored under "theme-choice", and only then. index.html applies the same
+  // rule before paint; change both.
+  // Starts as the prerendered markup has it (light), so hydration matches;
+  // the effect below settles it straight away (the page colour itself is
+  // already right, index.html set it before paint).
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   // localStorage throws outright in Safari with cookies blocked and inside
   // sandboxed embeds; an unguarded read here would blank the page on mount.
   useEffect(() => {
+    let saved: string | null = null;
     try {
-      const saved = localStorage.getItem("theme") as "light" | "dark" | null;
-      if (saved) setTheme(saved);
+      saved = localStorage.getItem("theme-choice");
+      localStorage.removeItem("theme");
     } catch {
-      /* keep the default */
+      /* no stored choice */
     }
+    if (saved === "dark" || saved === "light") {
+      setTheme(saved);
+      return;
+    }
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => setTheme(mq.matches ? "dark" : "light");
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
   }, []);
 
+  // Skip the first run: the class index.html set before paint is already
+  // right, and "light" here is only the hydration default.
+  const themeApplied = useRef(false);
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      /* the preference just will not persist */
+    if (!themeApplied.current) {
+      themeApplied.current = true;
+      return;
     }
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#121319" : "#f6f7fb");
   }, [theme]);
 
-  const toggleTheme = () => setTheme((p) => (p === "dark" ? "light" : "dark"));
+  const toggleTheme = () =>
+    setTheme((p) => {
+      const next = p === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme-choice", next);
+      } catch {
+        /* the preference just will not persist */
+      }
+      return next;
+    });
 
   return (
     <BrowserRouter>

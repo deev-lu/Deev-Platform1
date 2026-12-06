@@ -1,12 +1,13 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import L from "./L";
 import { useT, useLocale } from "../../lib/useT";
 import { scrollToId } from "../../lib/smoothScroll";
 import { GOOGLE_REVIEWS } from "../../lib/reviews";
-import { getProject, sectorOf } from "../../lib/projects";
+import { getProject } from "../../lib/projects";
 import { mark } from "../../lib/i18nMark";
 import MotionToggle from "./MotionToggle";
 import MadeInLuxembourg from "./MadeInLuxembourg";
+import HeroStage from "./HeroStage";
 
 /**
  * Der Hero, seit dem 25.11.2026 mit einer einzigen Aufgabe: ein Luxemburger
@@ -16,8 +17,9 @@ import MadeInLuxembourg from "./MadeInLuxembourg";
  * Links: kleine Zeile, feste Ueberschrift (das echte <h1>, nichts rotiert
  * mehr), Unterzeile, der Hauptknopf "Website-Projekt anfragen", ein
  * Textlink zur Projektauswahl (#projects) und darunter die Google-Bewertung.
- * Rechts: ein echtes Kundenprojekt (Bureau Immobilier Feltes) gross im
- * Browserrahmen; Bild und Name fuehren zur Fallstudie. Auf dem Telefon
+ * Rechts: ein echtes Kundenprojekt (Bureau Immobilier Feltes) als Buehne
+ * (HeroStage.tsx, seit dem 06.12.2026: Desktop und Telefon, markiert wie im
+ * Designwerkzeug); Bild und Name fuehren zur Fallstudie. Auf dem Telefon
  * kommen Ueberschrift, Text und Knopf zuerst, das Bild danach.
  *
  * Bewegung bleibt die vorhandene: Orbs (OrbField), die Zeile steigt aus der
@@ -30,12 +32,13 @@ export const HERO_PROJECT = "bureau-immobilier-feltes";
 
 export default function Hero() {
   const t = useT();
-  const locale = useLocale();
   const h = t.web.hero;
   const project = getProject(HERO_PROJECT);
 
   return (
     <section className="relative" aria-labelledby="hero-title">
+      {/* Feines Konstruktionsraster hinter dem Hero, nur im hellen Modus. */}
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       {/* Pause fuer alle Bewegung (WCAG 2.2.2), oben rechts unter der
           Navigation. */}
       <MotionToggle className="absolute z-10 right-4 top-[84px] md:right-6 md:top-[96px]" />
@@ -114,69 +117,11 @@ export default function Hero() {
             </div>
           </div>
 
-          {project?.image && (
-            <figure className="m-fade-up m-0 min-w-0" style={{ animationDelay: "0.35s" }}>
-              <L
-                to={`/work/${project.slug}`}
-                className="group block"
-              >
-                <div
-                  data-tilt
-                  className="card-glow overflow-hidden border border-[var(--line-strong)] bg-[var(--surface-1)] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.6)] transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5"
-                  style={{ borderRadius: "var(--radius-2)" }}
-                >
-                  <div className="flex items-center gap-1.5 h-9 px-3.5 border-b border-[var(--line)]" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
-                    <span className="mx-auto px-3 h-5 inline-flex items-center rounded-full bg-[var(--surface-2)] eyebrow-mono text-[var(--text-low)]" style={{ fontSize: "0.6875rem", letterSpacing: "0.06em" }}>
-                      {domainOf(project.link)}
-                    </span>
-                  </div>
-                  <img
-                    src={project.image}
-                    alt={`${project.title}, ${sectorOf(project, locale)}`}
-                    width={1440}
-                    height={840}
-                    loading="eager"
-                    decoding="async"
-                    className="block w-full h-auto"
-                  />
-                </div>
-                {/* Wie die Projektkarten (30.11.2026): Name, eine ruhige
-                    Zeile, rechts der Weg zur Fallstudie. */}
-                <figcaption className="mt-4 flex items-start justify-between gap-4">
-                  <span className="min-w-0">
-                    <span className="block text-[var(--text-hi)] font-medium" style={{ fontSize: "1.0625rem", lineHeight: 1.35 }}>
-                      {project.title}
-                    </span>
-                    <span className="block mt-1 text-[var(--text-mid)]" style={{ fontSize: "var(--t-small)" }}>
-                      {h.previewLabel} · {sectorOf(project, locale)}
-                    </span>
-                  </span>
-                  <span className="shrink-0 inline-flex items-center gap-1.5 mt-0.5 text-[var(--signal-text)] font-medium" style={{ fontSize: "var(--t-small)" }}>
-                    <span className="hidden sm:inline">{h.previewCta}</span>
-                    <span className="w-9 h-9 sm:w-auto sm:h-auto rounded-full sm:rounded-none border sm:border-0 border-[var(--line)] inline-flex items-center justify-center">
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-[var(--dur-1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
-                    </span>
-                  </span>
-                </figcaption>
-              </L>
-            </figure>
-          )}
+          {project?.image && <HeroStage project={project} />}
         </div>
       </div>
     </section>
   );
-}
-
-export function domainOf(link?: string) {
-  if (!link) return null;
-  try {
-    return new URL(link).hostname.replace(/^www\./, "");
-  } catch {
-    return null;
-  }
 }
 
 /**

@@ -10,6 +10,7 @@ export const web: typeof En = {
     secondary: "Projekte ansehen",
     previewLabel: "Kundenprojekt",
     previewCta: "Fallstudie ansehen",
+    stage: { desktop: "Desktop", mobile: "Mobil", live: "Objekte live aus Apimo", lang: "Mehrsprachig, auf jedem Gerät" },
   },
 
   projects: {
@@ -25,6 +26,37 @@ export const web: typeof En = {
     },
     caseCta: "Fallstudie ansehen",
     all: "Alle Projekte ansehen",
+  },
+
+  principles: {
+    eyebrow: "Unser Anspruch",
+    title: "Was eine DEEV-Website ((ausmacht.))",
+    lead: "Fünf Dinge, die jedes Website-Projekt von uns mitbringt.",
+    craft: {
+      title: "Entwurf und Code aus einer Hand",
+      copy: "Wer Ihre Website entwirft, programmiert sie auch. So geht online, was Sie im Entwurf freigegeben haben, ohne Übergabe an Dritte.",
+      design: "Entwurf",
+      code: "Code",
+    },
+    lang: {
+      title: "In den Sprachen Ihrer Kunden",
+      copy: "Mehrsprachig von Anfang an, so wie man in Luxemburg spricht.",
+      listLabel: "Willkommen in vier Sprachen",
+    },
+    devices: {
+      title: "Auf jedem Bildschirm",
+      copy: "Entworfen für Telefon und großen Bildschirm, und von Ihnen auf beiden geprüft, bevor sie live geht.",
+    },
+    measure: {
+      title: "Messbar ab dem ersten Tag",
+      copy: "Die Messung ist zum Launch eingerichtet. Sie sehen, welche Seiten Anfragen bringen.",
+      listLabel: "Beispiele für gemessene Ereignisse",
+      events: ["Formular begonnen", "Anfrage gesendet", "Telefonnummer angetippt"],
+    },
+    local: {
+      title: "Aus Luxemburg",
+      copy: "Mit dem zertifizierten Label „Made in Luxembourg“. Sie sprechen direkt mit den Gründern.",
+    },
   },
 
   process: {

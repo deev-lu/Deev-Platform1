@@ -74,10 +74,14 @@ body {
   inset: 0;
   background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
 }
-:where(:root:not(.dark)) .orb--a { background: radial-gradient(closest-side, rgba(37, 99, 246, 0.13), rgba(37, 99, 246, 0) 100%); }
-:where(:root:not(.dark)) .orb--b { background: radial-gradient(closest-side, rgba(60, 120, 246, 0.10), rgba(60, 120, 246, 0) 100%); }
-:where(:root:not(.dark)) .orb--c { background: radial-gradient(closest-side, rgba(60, 231, 252, 0.10), rgba(60, 231, 252, 0) 100%); }
-:where(:root:not(.dark)) .orb--d { background: radial-gradient(closest-side, rgba(37, 99, 246, 0.10), rgba(37, 99, 246, 0) 100%); }
+:where(:root:not(.dark)) .orb--a { background: radial-gradient(closest-side, rgba(37, 99, 246, 0.10), rgba(37, 99, 246, 0.04) 50%, rgba(37, 99, 246, 0) 100%); }
+/* Since 7 Dec 2026 (the owner: "the gradient in the background on the whole
+   page") the light field carries Sky and Cyan, which colour the paper without
+   darkening it much: --text-low still holds 4.8:1 where blue, Sky and Cyan
+   peak together (scripts/check-contrast.mjs, "light glow"). */
+:where(:root:not(.dark)) .orb--b { background: radial-gradient(closest-side, rgba(108, 184, 255, 0.22), rgba(108, 184, 255, 0.08) 50%, rgba(108, 184, 255, 0) 100%); }
+:where(:root:not(.dark)) .orb--c { width: 44vmax; height: 44vmax; left: 58%; top: 38%; background: radial-gradient(closest-side, rgba(60, 231, 252, 0.18), rgba(60, 231, 252, 0.06) 50%, rgba(60, 231, 252, 0) 100%); }
+:where(:root:not(.dark)) .orb--d { background: radial-gradient(closest-side, rgba(108, 184, 255, 0.16), rgba(108, 184, 255, 0) 100%); }
 :where(:root:not(.dark)) .orbs::after { display: none; }
 
 @keyframes orb-a { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-14vw, 10vh, 0) scale(1.12); } 100% { transform: translate3d(6vw, 18vh, 0) scale(0.94); } }
@@ -638,3 +642,253 @@ button.rounded-full.bg-\[var\(--signal\)\]::after {
 @media (forced-colors: active) {
   .outline-word { color: CanvasText; -webkit-text-stroke: 0; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Hero stage (HeroStage.tsx, since 6 Dec 2026): a real client site shown
+   the way we work on it. A selection frame with handles and a width tag,
+   the phone view in front, two facts as chips.
+   ───────────────────────────────────────────────────────────── */
+.stage-select {
+  border: 1.5px solid var(--signal);
+  border-radius: calc(var(--radius-2) + 7px);
+}
+.stage-select i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--surface-1);
+  border: 1.5px solid var(--signal);
+  border-radius: 2px;
+}
+.stage-select .tl { left: -5px; top: -5px; }
+.stage-select .tr { right: -5px; top: -5px; }
+.stage-select .bl { left: -5px; bottom: -5px; }
+.stage-select .br { right: -5px; bottom: -5px; }
+.stage-tag {
+  position: absolute;
+  left: 14px;
+  top: -12px;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--signal);
+  color: #fff;
+  font: 500 0.6875rem/1 var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.stage-tag--below {
+  position: absolute;
+  left: 50%;
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  background: #0b1530;
+}
+.dark .stage-tag--below { background: #2a3350; }
+.stage-chip {
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  color: var(--text-hi);
+  font-size: var(--t-small);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 18px 40px -18px rgba(11, 21, 48, 0.35);
+}
+.stage-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1f9d5a;
+  box-shadow: 0 0 0 4px rgba(31, 157, 90, 0.18);
+}
+/* The light ground: a fine construction grid
+   behind the hero, fading out towards the edges. Precision, drawn. */
+html:not(.dark) .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 246, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 65% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 65% 40%, #000 30%, transparent 75%);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   02 "What makes a DEEV website" (HomePrinciples.tsx, since 6 Dec 2026):
+   a bento of five cards, each with a drawn proof instead of an icon.
+   ───────────────────────────────────────────────────────────── */
+.pr-card {
+  position: relative;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: var(--radius-2);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 24px 48px -32px rgba(11, 21, 48, 0.22);
+  transition: transform var(--dur-2) cubic-bezier(0.16, 1, 0.3, 1), box-shadow var(--dur-2);
+}
+.pr-card:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 34px 60px -32px rgba(11, 21, 48, 0.3); }
+.dark .pr-card { box-shadow: none; }
+.pr-card--dark {
+  background: radial-gradient(120% 90% at 85% 0%, #17306f 0%, #0d1838 45%, #0b1226 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #c6cbd1;
+}
+.pr-visual { height: 170px; }
+
+/* Design and code: the code layer slides over the design, a split with a
+   handle between them. The split wanders slowly from 768px up. */
+@property --pr-split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 54%;
+}
+.pr-craft {
+  --pr-split: 54%;
+  height: clamp(230px, 24vw, 290px);
+  border-radius: calc(var(--radius-2) - 6px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pr-craft-code {
+  left: var(--pr-split);
+  overflow: hidden;
+  background: #0a1022;
+  box-shadow: -18px 0 40px -10px rgba(0, 0, 0, 0.45);
+}
+.pr-code { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; }
+.pr-craft-label {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d3e6;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pr-craft-code .pr-craft-label { position: absolute; right: clamp(24px, 2.4vw, 32px); }
+.pr-craft-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pr-split);
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(#2563f6, #3ce7fc);
+}
+.pr-craft-split > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(60, 231, 252, 0.25), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.pr-craft-split > span::before,
+.pr-craft-split > span::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  border: 5px solid transparent;
+}
+.pr-craft-split > span::before { left: 3px; border-right-color: #0b1530; }
+.pr-craft-split > span::after { right: 3px; border-left-color: #0b1530; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pr-craft { animation: pr-split 9s ease-in-out infinite alternate; }
+}
+@keyframes pr-split {
+  from { --pr-split: 30%; }
+  to { --pr-split: 74%; }
+}
+
+/* Languages: four greetings, one lit at a time (from 768px), all four
+   readable as a list. */
+.pr-langs { display: flex; flex: 1; flex-direction: column; gap: 6px; min-height: 170px; justify-content: center; }
+.pr-lang { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.pr-lang .display { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-hi); }
+.pr-lang .eyebrow-mono { font-size: 0.6875rem; letter-spacing: 0.12em; color: var(--text-low); }
+.pr-lang:first-child .display { color: var(--signal-text); }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pr-lang .display { animation: pr-lang 8s infinite; }
+  .pr-lang:nth-child(1) .display { animation-delay: 0s; }
+  .pr-lang:nth-child(2) .display { animation-delay: 2s; }
+  .pr-lang:nth-child(3) .display { animation-delay: 4s; }
+  .pr-lang:nth-child(4) .display { animation-delay: 6s; }
+  .pr-lang:first-child .display { color: var(--text-hi); }
+}
+@keyframes pr-lang {
+  0%, 22% { color: var(--signal-text); }
+  28%, 100% { color: var(--text-hi); }
+}
+
+/* Measurement: the events, as a small live log. */
+.pr-events { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 170px; }
+.pr-events li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-hi);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+.pr-event-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1f9d5a;
+  color: #fff;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pr-events li { animation: pr-event 7.5s infinite; }
+  .pr-events li:nth-child(2) { animation-delay: 2.5s; }
+  .pr-events li:nth-child(3) { animation-delay: 5s; }
+}
+/* Lit by its border and a lift, never by dimming the text. */
+@keyframes pr-event {
+  0% { border-color: var(--line); transform: none; }
+  6%, 26% { border-color: var(--signal); transform: translateX(4px); }
+  34%, 100% { border-color: var(--line); transform: none; }
+}
+
+/* Light ground (default since 6 Dec 2026): raised things carry a soft,
+   cool shadow instead of relying on a hairline alone. */
+html:not(.dark) .lift-soft { box-shadow: 0 1px 2px rgba(11, 21, 48, 0.04), 0 24px 50px -30px rgba(11, 21, 48, 0.28); }
+
+/* 05 Budget: the one bright Electric Blue panel on the page. White text
+   holds 4.5:1 on its lightest stop (#1d4ed8). */
+.budget-panel {
+  background: radial-gradient(120% 120% at 100% 0%, #2f6bff 0%, #1d4ed8 40%, #153bb0 75%, #10307f 100%);
+  box-shadow: 0 40px 80px -40px rgba(23, 71, 196, 0.6);
+}
+.budget-panel .outline-word { -webkit-text-stroke-color: #3ce7fc; }
+.budget-panel-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 100% 0%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 90% at 100% 0%, #000 10%, transparent 70%);
+}
+@media (forced-colors: active) { .budget-panel { border: 1px solid CanvasText; } }

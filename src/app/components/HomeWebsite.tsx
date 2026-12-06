@@ -10,9 +10,10 @@ import { MORE_SERVICES } from "../../lib/serviceSections";
 
 /**
  * Die Startseite seit dem 25.11.2026, nach dem Hero: drei Kundenprojekte
- * (01), seit dem 26.11.2026 gleich danach die weiteren Leistungen (02), der
- * Ablauf (03), die Budgetorientierung (04), der persoenliche Kontakt mit
- * Sven und Fabio samt kurzer Anfrage (05). Website-Projekte sind das Hauptgeschaeft; alles
+ * (01), seit dem 06.12.2026 was eine DEEV-Website ausmacht (02,
+ * HomePrinciples.tsx), die weiteren Leistungen (03), der Ablauf (04), die
+ * Budgetorientierung (05), der persoenliche Kontakt mit Sven und Fabio samt
+ * kurzer Anfrage (06). Website-Projekte sind das Hauptgeschaeft; alles
  * andere hat eine eigene Seite und steht hier nur als Wegweiser.
  *
  * Die nummerierten Augenbrauen folgen dieser Reihenfolge (SectionTicks liest
@@ -20,9 +21,9 @@ import { MORE_SERVICES } from "../../lib/serviceSections";
  * Projekten, #pricing und #project-builder beim Budget, #about beim Kontakt.
  */
 
-const wrap = { maxWidth: "var(--container)", paddingInline: "var(--gutter)" } as const;
+export const wrap = { maxWidth: "var(--container)", paddingInline: "var(--gutter)" } as const;
 
-function Eyebrow({ n, children }: { n: string; children: ReactNode }) {
+export function Eyebrow({ n, children }: { n: string; children: ReactNode }) {
   return (
     <div className="flex items-center gap-4 eyebrow-mono uppercase text-[var(--text-low)]" style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}>
       <span className="h-px w-10 bg-[var(--line-strong)]" aria-hidden="true" />
@@ -34,13 +35,13 @@ function Eyebrow({ n, children }: { n: string; children: ReactNode }) {
 }
 
 /** Homepage section headings: large, one statement each (since 30 Nov 2026). */
-const h2Style = { fontSize: "clamp(2.25rem, 1.1rem + 3.4vw, 4.25rem)", lineHeight: 1.02, letterSpacing: "-0.03em" } as const;
+export const h2Style = { fontSize: "clamp(2.25rem, 1.1rem + 3.4vw, 4.25rem)", lineHeight: 1.02, letterSpacing: "-0.03em" } as const;
 
 /**
  * A heading with one word drawn as an outline: "Drei Websites. ((Live)) im
  * Einsatz." The outlined part is ordinary text (design.css, .outline-word).
  */
-function Outlined({ text }: { text: string }) {
+export function Outlined({ text }: { text: string }) {
   return (
     <>
       {text.split(/(\(\(.+?\)\))/).map((part, i) =>
@@ -116,7 +117,7 @@ function ProjectRow({ project }: { project: Project }) {
        sie mit ::after ab), also ein Ziel und ein Tabstopp. */
     <article className="group relative grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6 items-center">
       <div
-        className="relative min-w-0 lg:col-span-7 overflow-hidden border border-[var(--line)] bg-[var(--surface-1)] transition-colors duration-[var(--dur-2)] group-hover:border-[var(--line-strong)]"
+        className="lift-soft relative min-w-0 lg:col-span-7 overflow-hidden border border-[var(--line)] bg-[var(--surface-1)] transition-colors duration-[var(--dur-2)] group-hover:border-[var(--line-strong)]"
         style={{ aspectRatio: "12 / 7", borderRadius: "var(--radius-2)" }}
       >
         <img
@@ -162,7 +163,7 @@ export function HomeProcess() {
   return (
     <section id="process" aria-labelledby="process-title" style={{ paddingBlock: "var(--section-pad)" }}>
       <div className="mx-auto" style={wrap}>
-        <Eyebrow n="03">{p.eyebrow}</Eyebrow>
+        <Eyebrow n="04">{p.eyebrow}</Eyebrow>
         <h2 id="process-title" className="display text-[var(--text-hi)] mt-6 mb-0" style={{ ...h2Style, maxWidth: "24ch" }}>
           <Outlined text={p.title} />
         </h2>
@@ -204,20 +205,23 @@ export function HomeBudget() {
     <section id="pricing" aria-labelledby="budget-title" style={{ paddingBlock: "var(--section-pad)" }}>
       <span id="project-builder" aria-hidden="true" />
       <div className="mx-auto" style={wrap}>
-        <Eyebrow n="04">{b.eyebrow}</Eyebrow>
+        <Eyebrow n="05">{b.eyebrow}</Eyebrow>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-8">
-          <div className="lg:col-span-7 card-glow border border-[var(--line)] bg-[var(--surface-1)] p-8 sm:p-10 flex flex-col" style={{ borderRadius: "var(--radius-2)" }}>
-            <h2 id="budget-title" className="display text-[var(--text-hi)] m-0" style={{ ...h2Style, fontSize: "clamp(2rem, 1.1rem + 2.4vw, 3.25rem)", maxWidth: "16ch" }}>
+          {/* Seit dem 06.12.2026 ein leuchtend blaues Feld: ein Moment Farbe
+              auf der hellen Seite, mit dem Rechner als Einladung. */}
+          <div className="budget-panel lg:col-span-7 relative overflow-hidden p-8 sm:p-10 flex flex-col" style={{ borderRadius: "var(--radius-2)" }}>
+            <span className="budget-panel-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+            <h2 id="budget-title" className="relative display text-white m-0" style={{ ...h2Style, fontSize: "clamp(2rem, 1.1rem + 2.4vw, 3.25rem)", maxWidth: "16ch" }}>
               <Outlined text={b.title} />
             </h2>
-            <p className="text-[var(--text-mid)] mt-5 mb-9" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "52ch" }}>
+            <p className="relative text-white mt-5 mb-9" style={{ fontSize: "var(--t-body)", lineHeight: 1.6, maxWidth: "52ch" }}>
               {b.lead}
             </p>
             <L
               to="/project?type=website"
               data-cta="price_estimate"
               data-cta-at="home_budget"
-              className="btn-grad m-arrow mt-auto self-start inline-flex items-center gap-2.5 px-7 text-white font-semibold rounded-full"
+              className="relative m-arrow mt-auto self-start inline-flex items-center gap-2.5 px-7 bg-white text-[#0b1530] hover:bg-[#e8f0ff] font-semibold rounded-full shadow-[0_14px_30px_-12px_rgba(11,21,48,0.5)] transition-colors duration-[var(--dur-1)]"
               style={{ height: 54, fontSize: "var(--t-small)" }}
             >
               {b.cta}
@@ -225,7 +229,7 @@ export function HomeBudget() {
             </L>
           </div>
           {/* Die Foerderung: getrennt, und als Moeglichkeit, nicht als Zusage. */}
-          <div className="lg:col-span-5 border border-[var(--positive)]/35 bg-[var(--surface-1)] p-8 sm:p-10 flex flex-col" style={{ borderRadius: "var(--radius-2)" }}>
+          <div className="lift-soft lg:col-span-5 border border-[var(--positive)]/35 bg-[var(--surface-1)] p-8 sm:p-10 flex flex-col" style={{ borderRadius: "var(--radius-2)" }}>
             <BadgeEuro className="w-5 h-5 text-[var(--positive)] mb-6" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-[var(--text-hi)] font-medium m-0" style={{ fontSize: "var(--t-h3)", lineHeight: 1.2 }}>
               {g.grantTitle}
@@ -254,7 +258,7 @@ export function HomeContact() {
       <span id="about" aria-hidden="true" />
       <div className="mx-auto grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-10 items-start" style={wrap}>
         <div className="lg:col-span-5">
-          <Eyebrow n="05">{c.eyebrow}</Eyebrow>
+          <Eyebrow n="06">{c.eyebrow}</Eyebrow>
           <h2 id="talk-title" className="display text-[var(--text-hi)] mt-6 mb-0" style={{ ...h2Style, maxWidth: "14ch" }}>
             <Outlined text={c.title} />
           </h2>
@@ -306,7 +310,7 @@ export function HomeContact() {
           </p>
         </div>
 
-        <div className="lg:col-span-7 border border-[var(--line)] bg-[var(--surface-1)] p-6 sm:p-9" style={{ borderRadius: "var(--radius-2)" }}>
+        <div className="lift-soft lg:col-span-7 border border-[var(--line)] bg-[var(--surface-1)] p-6 sm:p-9" style={{ borderRadius: "var(--radius-2)" }}>
           <WebsiteRequestForm
             at="home"
             heading={
@@ -334,7 +338,7 @@ export function HomeMore() {
       <span id="film" aria-hidden="true" />
       <span id="services" aria-hidden="true" />
       <div className="mx-auto" style={wrap}>
-        <Eyebrow n="02">{m.eyebrow}</Eyebrow>
+        <Eyebrow n="03">{m.eyebrow}</Eyebrow>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mt-6">
           <h2 id="more-title" className="display text-[var(--text-hi)] m-0" style={{ ...h2Style, maxWidth: "16ch" }}>
             <Outlined text={m.title} />

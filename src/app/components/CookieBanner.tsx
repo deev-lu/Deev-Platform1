@@ -47,7 +47,7 @@ type Row = { name: string; provider: string; purpose: string; life: string };
 const rowsFor = (t: Dict) => ({
   necessary: [
     { name: "deev_consent", provider: "deev.lu", purpose: t.consent.cookies.consent, life: t.consent.cookies.months12 },
-    { name: "theme", provider: "deev.lu", purpose: t.consent.cookies.theme, life: t.consent.cookies.untilCleared },
+    { name: "theme-choice", provider: "deev.lu", purpose: t.consent.cookies.theme, life: t.consent.cookies.untilCleared },
     // Klar Access, the accessibility menu (public/klar-access/): only written
     // once a visitor changes a setting there.
     { name: "klar-access:v1", provider: "deev.lu", purpose: t.consent.cookies.klar, life: t.consent.cookies.untilCleared },

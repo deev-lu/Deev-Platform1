@@ -19,6 +19,7 @@ export const web = {
     secondary: "See our projects",
     previewLabel: "Client project",
     previewCta: "Read the case study",
+    stage: { desktop: "Desktop", mobile: "Mobile", live: "Listings live from Apimo", lang: "Multilingual, on every device" },
   },
 
   projects: {
@@ -35,6 +36,37 @@ export const web = {
     } as Record<string, string>,
     caseCta: "Read the case study",
     all: "See all projects",
+  },
+
+  principles: {
+    eyebrow: "What we stand for",
+    title: "What makes a DEEV ((website.))",
+    lead: "Five things every website project of ours comes with.",
+    craft: {
+      title: "Design and code from one team",
+      copy: "Whoever designs your website also builds it. What you approved in the design is what goes live, with no hand-over to a third party.",
+      design: "Design",
+      code: "Code",
+    },
+    lang: {
+      title: "In your customers' languages",
+      copy: "Multilingual from the start, the way Luxembourg speaks.",
+      listLabel: "Welcome in four languages",
+    },
+    devices: {
+      title: "On every screen",
+      copy: "Designed for phones and large screens, and checked by you on both before it goes live.",
+    },
+    measure: {
+      title: "Measurable from day one",
+      copy: "Measurement is in place at launch. You see which pages bring enquiries.",
+      listLabel: "Examples of measured events",
+      events: ["Form started", "Enquiry sent", "Phone number tapped"],
+    },
+    local: {
+      title: "From Luxembourg",
+      copy: "With the certified “Made in Luxembourg” label. You talk to the founders directly.",
+    },
   },
 
   process: {
