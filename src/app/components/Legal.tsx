@@ -133,7 +133,7 @@ export default function Legal() {
               <CookieTable
                 rows={[
                   ["deev_consent", "deev.lu", g.cookies.rowConsent, g.cookies.lifeConsent],
-                  ["theme", "deev.lu (local storage)", g.cookies.rowTheme, g.cookies.lifeTheme],
+                  ["theme-choice", "deev.lu (local storage)", g.cookies.rowTheme, g.cookies.lifeTheme],
                 ]}
               />
 

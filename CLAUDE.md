@@ -59,8 +59,15 @@ website that turns visitors into customers.", lead, the main button, a text
 link to #projects, then a trust row: the Google rating and the Made in
 Luxembourg label (since 30 Nov 2026, the owner: "more present"; the footer
 shows it larger too); on the right a large real client
-project, Bureau Immobilier Feltes (`HERO_PROJECT`), in a browser frame,
-linking to its case study; on phones text and button come first) →
+project, Bureau Immobilier Feltes (`HERO_PROJECT`), as a stage
+(`HeroStage.tsx`, since 6 Dec 2026, "real design elements that show off what
+DEEV stands for"): the desktop view in a browser frame marked like a design
+tool (selection frame, handles, "Desktop · 1440"), the same site on a phone
+in front (`src/assets/work/feltes-phone.webp`, captured from the live site at
+390px), two facts from the case study as chips (listings live from Apimo;
+multilingual, every device) and the cursors of Fabio and Sven, which drift
+from 768px and stop with every motion setting; the whole stage links to the
+case study; on phones text and button come first) →
 `HomeWebsite.tsx`: HomeProjects (01, #projects and the old #portfolio:
 Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots without a
 browser frame, image left, one benefit sentence each from
@@ -70,14 +77,21 @@ browser frame, image left, one benefit sentence each from
 hover and mouse clicks, and stops only for its own pause button, "Pause
 motion", Klar Access or keyboard focus inside it; under the system's
 reduced-motion setting it still advances, but the cards jump instead of
-sliding) → HomeMore (02, since 26 Nov 2026 right
+sliding) → HomePrinciples (02, `HomePrinciples.tsx`, since 6 Dec 2026, #principles:
+"What makes a DEEV website", a bento of five cards each with a drawn proof:
+design and code from one team (a code panel slides over the design it builds,
+the split wanders from 768px), the four greetings LB/FR/DE/EN with `lang`
+attributes, the same page at 1440/768/390, the events we measure, the Made in
+Luxembourg label; every claim repeats the process (04) and service pages, no
+figures) → HomeMore (03, since 26 Nov 2026 right
 after the references, the owner's wish: "we also offer other things" —
 the five other services, since 30 Nov 2026 a calm list between hairlines,
 one row per service with a round arrow, no tiles; old anchors #cybersecurity, #film, #services land
-here) → HomeProcess (03, four steps: first call, design, build and review on
-a test address, launch) → HomeBudget (04, #pricing / #project-builder: "What
-will my website cost?" to `/project?type=website`, the SME grant
-separately) → HomeContact (05, #about: Sven and Fabio, phone, the short
+here) → HomeProcess (04, four steps: first call, design, build and review on
+a test address, launch) → HomeBudget (05, #pricing / #project-builder: "What
+will my website cost?" to `/project?type=website` in the page's one bright
+Electric Blue panel (`.budget-panel`, white text and button), the SME grant
+separately) → HomeContact (06, #about: Sven and Fabio, phone, the short
 project request form)
 → Footer. Copy for all of it lives in `src/locales/*/web.ts`.
 
@@ -89,7 +103,7 @@ three matching projects; InMotion → bottom of
 /work; workshops → /workshops; the funding figures → /sme-packages. The old
 components (HomeWorkshops, HomeDisciplines, HomeFunding, SelectedWork,
 HomeOutro, BudgetTeaser, HeroNetwork) are no longer rendered anywhere.
-**The process wording (03) must be confirmed by the owner**: it repeats what
+**The process wording (04) must be confirmed by the owner**: it repeats what
 the site already promised, but no written DEEV website process existed.
 
 The numbered `NN /` eyebrows follow that order. Moving a section means
@@ -319,10 +333,16 @@ Mobile load was a real problem and these fixed it:
    still below 768px.
 
 ## Theme
-Dark is the default since the redesign; light is available via the navbar
-toggle and the choice is stored in `localStorage` under `theme`. The theme is
-applied before paint by an inline script in `index.html` to avoid a flash.
-If you change the default, change it in **both** `index.html` and `App.tsx`.
+**Light is the default since 6 Dec 2026** (the owner: "a brighter version of
+the website"); dark is available via the navbar toggle. The visitor's choice
+is stored in `localStorage` under `theme-choice`, written only when they
+toggle (the old `theme` key was written on every visit, so it could not tell
+a choice from the old dark default; App removes it). The theme is applied
+before paint by an inline script in `index.html` to avoid a flash, and
+`meta[name=theme-color]` follows it. If you change the default, change it in
+**both** `index.html` and `App.tsx`. On the light ground raised things carry
+a soft cool shadow (`.lift-soft`), and the hero has a fine construction grid
+(`.hero-grid`, light only).
 Dark (since 30 Oct 2026): charcoal #121319 with cards #1a1c24, text-low
 #a6adb7 and accent type #6cb8ff, both chosen to keep 4.5:1 over the brightest
 orb glow. Light (reworked 29 Oct 2026): a cool paper ground (`--surface-0`

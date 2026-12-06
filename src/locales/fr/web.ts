@@ -10,6 +10,7 @@ export const web: typeof En = {
     secondary: "Voir nos projets",
     previewLabel: "Projet client",
     previewCta: "Voir l'étude de cas",
+    stage: { desktop: "Bureau", mobile: "Mobile", live: "Annonces en direct d'Apimo", lang: "Multilingue, sur tous les écrans" },
   },
 
   projects: {
@@ -25,6 +26,37 @@ export const web: typeof En = {
     },
     caseCta: "Voir l'étude de cas",
     all: "Voir tous les projets",
+  },
+
+  principles: {
+    eyebrow: "Notre exigence",
+    title: "Ce qui fait un site ((DEEV.))",
+    lead: "Cinq choses que chacun de nos projets de site web apporte.",
+    craft: {
+      title: "Design et code par une seule équipe",
+      copy: "Celui qui conçoit votre site le développe aussi. Ce que vous avez validé dans la maquette est ce qui est mis en ligne, sans passer par un tiers.",
+      design: "Maquette",
+      code: "Code",
+    },
+    lang: {
+      title: "Dans les langues de vos clients",
+      copy: "Multilingue dès le départ, comme on parle au Luxembourg.",
+      listLabel: "Bienvenue en quatre langues",
+    },
+    devices: {
+      title: "Sur tous les écrans",
+      copy: "Conçu pour le mobile et le grand écran, et vérifié par vous sur les deux avant la mise en ligne.",
+    },
+    measure: {
+      title: "Mesurable dès le premier jour",
+      copy: "La mesure d'audience est en place à la mise en ligne. Vous voyez quelles pages apportent des demandes.",
+      listLabel: "Exemples d'événements mesurés",
+      events: ["Formulaire commencé", "Demande envoyée", "Numéro de téléphone touché"],
+    },
+    local: {
+      title: "Du Luxembourg",
+      copy: "Avec le label certifié « Made in Luxembourg ». Vous parlez directement aux fondateurs.",
+    },
   },
 
   process: {

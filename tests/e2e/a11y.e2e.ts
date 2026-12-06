@@ -65,7 +65,7 @@ test.describe("axe-core, WCAG 2.2 A and AA", () => {
   for (const theme of ["dark", "light"] as const) {
     for (const path of PAGES) {
       test(`${theme} ${path}`, async ({ page }) => {
-        await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+        await page.addInitScript((t) => localStorage.setItem("theme-choice", t), theme);
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto(path, { waitUntil: "networkidle" });
         await settle(page);

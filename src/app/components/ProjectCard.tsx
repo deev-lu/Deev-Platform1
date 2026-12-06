@@ -30,7 +30,7 @@ export default function ProjectCard({
   return (
     <article className="group relative">
       <div
-        className="relative overflow-hidden border border-[var(--line)] bg-[var(--surface-1)] transition-colors duration-[var(--dur-2)] group-hover:border-[var(--line-strong)]"
+        className="lift-soft relative overflow-hidden border border-[var(--line)] bg-[var(--surface-1)] transition-colors duration-[var(--dur-2)] group-hover:border-[var(--line-strong)]"
         style={{ aspectRatio: "12 / 7", borderRadius: "var(--radius-2)" }}
       >
         {project.image ? (
