@@ -33,11 +33,11 @@
 
   /* Text: DEEV navy ink instead of near-black. Measured on every light
      surface by scripts/check-contrast.mjs (hi 14.5:1 or more, low 4.6:1 or
-     more). */
+     more, also over the brightest light glow since 7 Dec 2026). */
   --text-hi: #0b1530;
   --text: #2b3550;
   --text-mid: #4a556d;
-  --text-low: #5b6680;
+  --text-low: #4f5a74;
   --text-inv: #f2f4f6;
 
   /* Signal — the fill keeps the brand blue; accent type darkens to clear 7:1 */
@@ -46,7 +46,7 @@
   --signal-text: #1747c4;
   --signal-dim: rgba(37, 99, 246, 0.10);
 
-  --metal: #5b6680;
+  --metal: #4f5a74;
 
   --positive: #1f7a4d;
   --warn: #95590a;

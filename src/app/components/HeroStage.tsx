@@ -9,14 +9,13 @@ import feltesPhone from "../../assets/work/feltes-phone.webp";
  * elements that show off what DEEV stands for"). Ein echtes Kundenprojekt,
  * so gezeigt, wie wir daran arbeiten: die Desktop-Ansicht im Browserrahmen,
  * markiert wie in einem Designwerkzeug (Auswahlrahmen, Anfasser, Breite),
- * davor dieselbe Website auf dem Telefon, zwei Fakten aus der Fallstudie als
- * Etiketten und die Zeiger der beiden Gruender, die gerade daran arbeiten.
+ * davor dieselbe Website auf dem Telefon und zwei Fakten aus der Fallstudie
+ * als Etiketten. (Die Zeiger von Fabio und Sven sind seit dem 07.12.2026
+ * wieder weg, Wunsch des Inhabers.)
  *
  * Alles daran ist echt: beide Aufnahmen sind die Live-Website von Bureau
  * Immobilier Feltes (1440 und 390 Pixel breit aufgenommen), die Etiketten
- * wiederholen, was die Fallstudie belegt. Die Zeiger stehen fuer die
- * Menschen, die bei DEEV entwerfen und bauen; sie bewegen sich nur ab 768px
- * und halten mit "Bewegung anhalten", Klar Access und reduzierter Bewegung.
+ * wiederholen, was die Fallstudie belegt.
  *
  * Die ganze Buehne ist ein Link zur Fallstudie.
  */
@@ -87,15 +86,6 @@ export default function HeroStage({ project }: { project: Project }) {
             {h.stage.lang}
           </span>
 
-          {/* Die Zeiger von Fabio und Sven */}
-          <span className="stage-cursor stage-cursor--a absolute left-[58%] top-[34%] hidden md:block" aria-hidden="true">
-            <Cursor color="#2563f6" />
-            <b style={{ background: "#2563f6" }}>Fabio</b>
-          </span>
-          <span className="stage-cursor stage-cursor--b absolute left-[70%] top-[74%] hidden md:block" aria-hidden="true">
-            <Cursor color="#0b1530" />
-            <b style={{ background: "#0b1530" }}>Sven</b>
-          </span>
         </div>
 
         {/* Wie die Projektkarten: Name, eine ruhige Zeile, der Weg zur
@@ -126,14 +116,6 @@ function Globe() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--signal-text)" strokeWidth="1.75" aria-hidden="true">
       <circle cx="12" cy="12" r="9.5" />
       <path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5S14.6 18.9 12 21.5C9.4 18.9 8.1 15.7 8.1 12S9.4 5.1 12 2.5z" />
-    </svg>
-  );
-}
-
-function Cursor({ color }: { color: string }) {
-  return (
-    <svg width="18" height="20" viewBox="0 0 18 20" fill="none">
-      <path d="M1.5 1.5l14 7.2-6.3 1.6-3 6.4L1.5 1.5z" fill={color} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   );
 }

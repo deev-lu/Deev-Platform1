@@ -65,9 +65,9 @@ DEEV stands for"): the desktop view in a browser frame marked like a design
 tool (selection frame, handles, "Desktop · 1440"), the same site on a phone
 in front (`src/assets/work/feltes-phone.webp`, captured from the live site at
 390px), two facts from the case study as chips (listings live from Apimo;
-multilingual, every device) and the cursors of Fabio and Sven, which drift
-from 768px and stop with every motion setting; the whole stage links to the
-case study; on phones text and button come first) →
+multilingual, every device); the whole stage links to the case study. (The
+founders' cursors were there for a day and removed on 7 Dec 2026 at the
+owner's request: don't bring them back); on phones text and button come first) →
 `HomeWebsite.tsx`: HomeProjects (01, #projects and the old #portfolio:
 Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots without a
 browser frame, image left, one benefit sentence each from
@@ -333,14 +333,23 @@ Mobile load was a real problem and these fixed it:
    still below 768px.
 
 ## Theme
-**Light is the default since 6 Dec 2026** (the owner: "a brighter version of
-the website"); dark is available via the navbar toggle. The visitor's choice
-is stored in `localStorage` under `theme-choice`, written only when they
-toggle (the old `theme` key was written on every visit, so it could not tell
-a choice from the old dark default; App removes it). The theme is applied
-before paint by an inline script in `index.html` to avoid a flash, and
-`meta[name=theme-color]` follows it. If you change the default, change it in
-**both** `index.html` and `App.tsx`. On the light ground raised things carry
+**Since 7 Dec 2026 the theme follows the device** (`prefers-color-scheme`,
+live; the owner: "if the device is light the website is light, in dark it's
+dark"); before that light was the default for a day (6 Dec), dark before
+that. The navbar toggle still overrides it: that choice is stored in
+`localStorage` under `theme-choice`, written only when the visitor toggles
+(the old `theme` key was written on every visit, so it could not tell a
+choice from a default; App removes it). The theme is applied before paint by
+an inline script in `index.html` to avoid a flash, and
+`meta[name=theme-color]` follows it; App starts at "light" for hydration and
+does not touch the class until the theme actually changes. Change the rule in
+**both** `index.html` and `App.tsx`; `tests/e2e/a11y.e2e.ts` ("theme") checks
+it. **The light field is coloured too** (since 7 Dec 2026, the owner: "the
+gradient in the background on the whole page"): the fixed orbs carry Electric
+Blue, Sky and Cyan on the paper, and `--text-low` / `--metal` went one step
+darker (#4f5a74) so quiet text keeps 4.8:1 where all three glows peak
+together (`scripts/check-contrast.mjs`, "light glow"). Keep the light orb
+alphas there or re-measure. On the light ground raised things carry
 a soft cool shadow (`.lift-soft`), and the hero has a fine construction grid
 (`.hero-grid`, light only).
 Dark (since 30 Oct 2026): charcoal #121319 with cards #1a1c24, text-low

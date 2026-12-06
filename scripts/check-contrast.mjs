@@ -12,6 +12,7 @@ const ratio = (a, b) => {
 
 // Both themes, each token in the role it is actually used in.
 const DARK_0 = "#08090b", DARK_2 = "#121519", DARK_PRODUCT = "#0d1421";
+const LIGHT_GLOW = "#aedffc"; // surface-0 under blue .10 + Sky .22 + Cyan .18 (design.css orbs)
 const LIGHT_0 = "#f6f7fb", LIGHT_1 = "#ffffff", LIGHT_2 = "#eef1f6", LIGHT_PRODUCT = "#e7ecf3";
 const checks = [
   // ── dark ──
@@ -31,15 +32,18 @@ const checks = [
   ["light --text-hi     on surface-0", "#0b1530", LIGHT_0, 7],
   ["light --text        on surface-0", "#2b3550", LIGHT_0, 4.5],
   ["light --text-mid    on surface-0", "#4a556d", LIGHT_0, 4.5],
-  ["light --text-low    on surface-0", "#5b6680", LIGHT_0, 4.5],
-  ["light --text-low    on surface-2", "#5b6680", LIGHT_2, 4.5],
+  ["light --text-low    on surface-0", "#4f5a74", LIGHT_0, 4.5],
+  ["light --text-low    on surface-2", "#4f5a74", LIGHT_2, 4.5],
   ["light --signal-text on surface-0", "#1747c4", LIGHT_0, 7],
   ["light --positive    on surface-0", "#1f7a4d", LIGHT_0, 4.5],
-  ["light --metal       on surface-0", "#5b6680", LIGHT_0, 4.5],
+  ["light --metal       on surface-0", "#4f5a74", LIGHT_0, 4.5],
   ["light --text-hi  on product",     "#0b1530", LIGHT_PRODUCT, 7],
   ["light --text     on product",     "#2b3550", LIGHT_PRODUCT, 4.5],
   ["light --text-mid on product",     "#4a556d", LIGHT_PRODUCT, 4.5],
   ["light white on --signal fill",     "#ffffff", "#2563f6", 4.5],
+  ["light glow --text-low",           "#4f5a74", LIGHT_GLOW, 4.5],
+  ["light glow --text-mid",           "#4a556d", LIGHT_GLOW, 4.5],
+  ["light glow --signal-text",        "#1747c4", LIGHT_GLOW, 4.5],
 ];
 let fails = 0;
 for (const [label, fg, bg, floor] of checks) {
