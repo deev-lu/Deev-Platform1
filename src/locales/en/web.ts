@@ -121,6 +121,27 @@ export const web = {
   },
 
   /** The website request form: /contact?interest=website and the homepage. */
+  /** The website FAQ on /services/websites (since 7 Dec 2026, for search and
+   *  AI answers). Every answer repeats a fact the site already states: the
+   *  calculator, the SME package terms, the process, the case studies. */
+  faq: {
+    eyebrow: "Common questions",
+    title: "Questions about your new website",
+    items: [
+      { q: "What does a website from DEEV cost?", a: "It depends on the scope: how many pages and languages, whether an online shop is part of it, and whether the website connects to other systems. Our price calculator shows you an indicative range in one minute, without an email address. You get an offer with scope, price and timeline after the free first call." },
+      { q: "Can a new website be funded?", a: "Luxembourg SMEs can use the SME Digital Package: the state reimburses 70% of eligible costs on a project of EUR 3,000 to 25,000 net, so at most EUR 17,500 per package. Eligibility is decided by the pre-analysis, and work that starts before approval is not covered." },
+      { q: "Do you build multilingual websites?", a: "Yes, multilingual from the start, in your customers' languages, for example German, French and English. The Bureau Immobilier Feltes website, for instance, is multilingual, including its translated property pages." },
+      { q: "Do you also build online shops?", a: "Yes. For example the wine shop of Vino Amore and the candle shop of Loredana Candles, both on Shopify." },
+      { q: "Which systems do you work with?", a: "Whichever fits the project: Framer, Webflow and Wix Studio for company websites, Shopify for online shops, Umbraco or custom code when it needs more. Every case study says what it was built with." },
+      { q: "Can I edit the content myself later?", a: "Yes, if you want to: you then maintain texts, images and offers yourself, without calling an agency. On the Bureau Immobilier Feltes website, the properties even come in from Apimo automatically." },
+      { q: "How does a website project run?", a: "In four steps: a free first call with an offer; concept and design of your key pages before anything is built; the build in your languages and for phones, which you check on a test address and approve; then the launch with measurement in place." },
+      { q: "Who will I work with?", a: "Directly with Sven Kettel and Fabio Falchero, the founders of DEEV. Whoever plans your website also builds it: design and development stay in house." },
+      { q: "What happens after the launch?", a: "We remain your contact. We fix errors within the agreed scope; later changes are covered by maintenance or billed by effort." },
+      { q: "Will my website be found on Google?", a: "We build it so search engines can read it: a clear structure, a title and description of its own for every page, and fast loading on phones. Ongoing SEO and advertising are available on top. The Vino Amore online shop, for example, is well visible in organic search." },
+      { q: "Do you only work in Luxembourg?", a: "We are based in Clemency, Luxembourg, and most of our clients are Luxembourg companies. We also work beyond it, for example for a training institute in Germany." },
+    ],
+  },
+
   form: {
     pageTitle: "Tell us about",
     pageAccent: "your project.",

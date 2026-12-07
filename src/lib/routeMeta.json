@@ -8,7 +8,7 @@
           "description": "Multilingual company websites, relaunches and online shops from Luxembourg, so your customers quickly find what they need and enquire, book or buy. See real projects and request yours."
         },
         "fr": {
-          "title": "Sites web et boutiques en ligne au Luxembourg | DEEV",
+          "title": "Agence web au Luxembourg : sites internet et boutiques en ligne | DEEV",
           "description": "Sites web d'entreprise multilingues, refontes et boutiques en ligne au Luxembourg : vos clients trouvent vite ce qu'ils cherchent et peuvent demander, réserver ou acheter. Voyez nos projets et demandez le vôtre."
         },
         "de": {
@@ -38,16 +38,16 @@
       "file": "services/websites.html",
       "meta": {
         "en": {
-          "title": "Website development in Luxembourg | DEEV",
-          "description": "Company websites, relaunches and online stores built to be found, understood and acted on. Real projects, clear scope, a direct line to the founders."
+          "title": "Web design and website development in Luxembourg | DEEV",
+          "description": "Company websites, relaunches and online shops in Luxembourg, multilingual and built in house by the founders. Real projects, an instant price range and possible 70% SME funding."
         },
         "fr": {
-          "title": "Création de sites web au Luxembourg | DEEV",
-          "description": "Sites d'entreprise, refontes et boutiques en ligne conçus pour être trouvés, compris et suivis d'une action. Projets réels, périmètre clair, contact direct avec les fondateurs."
+          "title": "Création de sites internet au Luxembourg | DEEV",
+          "description": "Sites d'entreprise, refontes et boutiques en ligne au Luxembourg, multilingues et réalisés en interne par les fondateurs. Projets réels, fourchette de prix immédiate, aide SME possible de 70 %."
         },
         "de": {
-          "title": "Websites entwickeln in Luxemburg | DEEV",
-          "description": "Unternehmenswebsites, Relaunch und Onlineshops, gebaut um gefunden, verstanden und genutzt zu werden. Echte Projekte, klarer Umfang, direkter Draht zu den Gründern."
+          "title": "Webdesign in Luxemburg: Website erstellen lassen | DEEV",
+          "description": "Firmenwebsites, Relaunches und Onlineshops in Luxemburg, mehrsprachig und von den Gründern im Haus gebaut. Echte Projekte, Preisspanne sofort, mögliche Förderung von 70 %."
         }
       }
     },
@@ -243,15 +243,15 @@
       "meta": {
         "en": {
           "title": "Websites built in Luxembourg | DEEV",
-          "description": "Marketing sites and brand websites designed and built by DEEV: fast, conversion-focused, and rewarded by search."
+          "description": "Company and brand websites designed and built by DEEV in Luxembourg: multilingual, fast on phones and built to bring enquiries."
         },
         "fr": {
           "title": "Sites web conçus au Luxembourg | DEEV",
-          "description": "Sites vitrines et sites de marque conçus et développés par DEEV : rapides, pensés pour convertir et récompensés par les moteurs de recherche."
+          "description": "Sites d'entreprise et de marque conçus et réalisés par DEEV au Luxembourg : multilingues, rapides sur mobile et pensés pour apporter des demandes."
         },
         "de": {
           "title": "Websites, gebaut in Luxemburg | DEEV",
-          "description": "Marketing- und Markenwebsites, entworfen und gebaut von DEEV: schnell, auf Conversion ausgelegt und von Suchmaschinen belohnt."
+          "description": "Firmen- und Markenwebsites, entworfen und gebaut von DEEV in Luxemburg: mehrsprachig, schnell auf dem Smartphone und gemacht, um Anfragen zu bringen."
         }
       }
     },
@@ -259,15 +259,15 @@
       "file": "work/online-stores.html",
       "meta": {
         "en": {
-          "title": "Online stores and e-commerce | DEEV",
+          "title": "Online shops built in Luxembourg: Shopify and e-commerce | DEEV",
           "description": "E-commerce projects by DEEV: online stores with payments, catalogue and inventory that hold up from the first customer."
         },
         "fr": {
-          "title": "Boutiques en ligne et e-commerce | DEEV",
+          "title": "Boutiques en ligne créées au Luxembourg : Shopify et e-commerce | DEEV",
           "description": "Projets e-commerce de DEEV : des boutiques en ligne avec paiements, catalogue et gestion des stocks qui tiennent dès le premier client."
         },
         "de": {
-          "title": "Onlineshops und E-Commerce | DEEV",
+          "title": "Onlineshops aus Luxemburg: Shopify und E-Commerce | DEEV",
           "description": "E-Commerce-Projekte von DEEV: Onlineshops mit Zahlungen, Katalog und Bestandsführung, die vom ersten Kunden an tragen."
         }
       }
@@ -310,15 +310,15 @@
   "workCase": {
     "en": {
       "title": "{title} | {category} | DEEV",
-      "description": "{title}: a {categoryLower} designed and built by DEEV, an AI-native digital engineering studio in Luxembourg. Shipped {year}."
+      "description": "{title}: a {categoryLower} project designed and built by DEEV, a web design studio in Luxembourg. Delivered {year}."
     },
     "fr": {
       "title": "{title} | {category} | DEEV",
-      "description": "{title} : un projet conçu et développé par DEEV, studio d'ingénierie numérique AI-native au Luxembourg. Livré en {year}."
+      "description": "{title} : un projet conçu et réalisé par DEEV, studio de création de sites internet au Luxembourg. Livré en {year}."
     },
     "de": {
       "title": "{title} | {category} | DEEV",
-      "description": "{title}: ein Projekt, entworfen und gebaut von DEEV, einem AI-native Digital-Engineering-Studio in Luxemburg. Umgesetzt {year}."
+      "description": "{title}: ein Projekt, entworfen und gebaut von DEEV, Webdesign-Studio in Luxemburg. Umgesetzt {year}."
     }
   },
   "notFound": {

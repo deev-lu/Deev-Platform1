@@ -95,6 +95,36 @@ export default function NewsArticle() {
             ))}
           </div>
 
+          {/* Seit dem 07.12.2026: unter jedem Artikel zum Thema Website die
+              zwei Wege hinein, der Rechner und die Anfrage. */}
+          {article.topic === "websites" && (
+            <div className="budget-panel relative overflow-hidden mt-14 p-7 sm:p-9" style={{ borderRadius: "var(--radius-2)" }}>
+              <p className="relative m-0 display text-white" style={{ fontSize: "clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem)", lineHeight: 1.15, letterSpacing: "-0.02em" }}>
+                {t.news.websiteCta.title}
+              </p>
+              <div className="relative mt-6 flex flex-wrap gap-3">
+                <L
+                  to="/project?type=website"
+                  data-cta="price_estimate"
+                  data-cta-at="article"
+                  className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white text-[#0b1530] hover:bg-[#e8f0ff] font-semibold transition-colors duration-[var(--dur-1)]"
+                  style={{ fontSize: "var(--t-small)" }}
+                >
+                  {t.news.websiteCta.calc}
+                </L>
+                <L
+                  to="/contact?interest=website"
+                  data-cta="project_request"
+                  data-cta-at="article"
+                  className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-white/60 text-white hover:bg-white/10 font-semibold transition-colors duration-[var(--dur-1)]"
+                  style={{ fontSize: "var(--t-small)" }}
+                >
+                  {t.news.websiteCta.request}
+                </L>
+              </div>
+            </div>
+          )}
+
           <div className="mt-14 pt-8 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-6">
             <span
               className="eyebrow-mono uppercase text-[var(--text-low)]"

@@ -8,6 +8,7 @@ export const news = {
     funding: "Funding",
     engineering: "Engineering",
     ai: "AI",
+    websites: "Websites",
   },
   all: "All",
   readingTime: (n: number) => `${n} min read`,
@@ -21,5 +22,7 @@ export const news = {
   published: "Published",
   next: "Next article",
   share: "Written by DEEV",
+  /** Below every article on websites (since 7 Dec 2026): the two ways in. */
+  websiteCta: { title: "Questions about your own website?", calc: "What will my website cost?", request: "Request a project" },
   talk: "Got a project this touches? Talk to us.",
 };

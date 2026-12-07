@@ -390,6 +390,47 @@ itself, so its pills turn dark over a dark panel only.
 ## Env vars (set in Vercel, not committed)
 - `RESEND_API_KEY` — server-side, used by `api/lead.ts` to email contact@deev.lu
 
+## SEO and GEO (since 7 Dec 2026, the owner: "attract leads over our website")
+Everything a search engine or an AI assistant reads is generated from the
+same data the pages render, so it cannot drift:
+- **Per page** (`scripts/prerender-routes.mjs`): its own title, description,
+  canonical, `<html lang>`, the full hreflang set and Open Graph tags, from
+  `src/lib/routeMeta.json`. Titles follow what people type: "agence web
+  Luxembourg" / "création de sites internet", "Webdesign Luxemburg: Website
+  erstellen lassen", "web design Luxembourg". Case studies are described as
+  the work of "a web design studio in Luxembourg" (no more "AI-native").
+- **Structured data:** `index.html` holds one graph for every page: the
+  business (`ProfessionalService`, `@id` https://www.deev.lu/#organization,
+  name DEEV, address in Clemency, founders, languages incl. lb, platforms in
+  `knowsAbout`, an offer catalogue of the services, `sameAs` the real social
+  profiles) and the `WebSite`. Pages point back to it by `@id`: breadcrumbs
+  everywhere, a `Service` node on every service page (`SERVICE_TYPES`),
+  `BlogPosting`, `CreativeWork` per case study, and `FAQPage` on
+  /sme-packages and /services/websites. No self-made review markup.
+- **The website FAQ** (`web.faq`, eleven questions: cost, funding, languages,
+  shops, systems, editing, process, people, after launch, Google, area) is
+  visible on /services/websites (`WebsiteFaq` in ServiceDetail.tsx) and
+  emitted as FAQPage from the same dictionary (`websiteFaq` in
+  entry-server.tsx). Every answer repeats a fact the site states elsewhere;
+  keep it that way, a FAQ answer is a claim.
+- **For AI assistants:** `llms.txt` (website-first summary, key facts, pages,
+  projects, articles) and `llms-full.txt` (the same head plus both FAQs,
+  every case study's summary and outcome and every article's text), both
+  written by the prerender. robots.txt allows the search and AI crawlers by
+  name.
+- **Articles that answer buying questions** (topic `websites`, with a blue
+  box under the text: the calculator and "Request a project"): what a
+  website costs in Luxembourg (the cost factors, the calculator, the SME
+  Package terms) and multilingual websites in Luxembourg. More of these are
+  the best lever left: one question a buyer asks, answered with our own
+  facts, in all three languages.
+- **Outside the code, the owner's part:** the Google Business Profile
+  (category, services, photos, posts, asking every client for a review),
+  Google Search Console and Bing Webmaster Tools (submit the sitemap, watch
+  the queries), the same name, address and phone everywhere (LinkedIn,
+  directories such as editus.lu, Luxinnovation's provider listings), and
+  links from client sites ("Website by DEEV") where clients agree.
+
 ## The blog (`/blog`)
 
 Articles live in `src/lib/news.data.json`, all three languages side by side.

@@ -16,7 +16,7 @@ import { useReduceMotion } from "../../lib/motionPref";
  * actually wants.
  */
 
-const TOPICS = ["all", "funding", "engineering", "ai"] as const;
+const TOPICS = ["all", "websites", "funding", "engineering", "ai"] as const;
 type Topic = (typeof TOPICS)[number];
 
 export default function NewsIndex() {

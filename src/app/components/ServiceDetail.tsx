@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, type ComponentType } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import L from "./L";
 import ProjectCard from "./ProjectCard";
 import { useT, useLocale } from "../../lib/useT";
@@ -165,6 +165,11 @@ export default function ServiceDetail({ service }: { service: ServiceKey }) {
         </section>
       )}
 
+      {/* Die haeufigen Fragen zur Website (seit dem 07.12.2026): sichtbar,
+          damit Besucher, Google und KI-Antworten dieselben Antworten lesen.
+          Die Prerender-Stufe gibt sie zusaetzlich als FAQPage aus. */}
+      {service === "websites" && <WebsiteFaq />}
+
       <section
         className="mx-auto"
         style={{ maxWidth: "var(--container)", paddingInline: "var(--gutter)", paddingBottom: "var(--section-y)" }}
@@ -190,5 +195,50 @@ export default function ServiceDetail({ service }: { service: ServiceKey }) {
         </div>
       </section>
     </main>
+  );
+}
+
+/** Fragen und Antworten aus web.faq, als aufklappbare Liste. Der Text steht
+ *  im Dokument, auch wenn eine Frage zu ist. */
+function WebsiteFaq() {
+  const t = useT();
+  const f = t.web.faq;
+  return (
+    <section
+      aria-labelledby="website-faq-title"
+      className="mx-auto"
+      style={{ maxWidth: "var(--container)", paddingInline: "var(--gutter)", paddingBottom: "var(--section-y)" }}
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8">
+        <div className="lg:col-span-4">
+          <div
+            className="eyebrow-mono uppercase text-[var(--text-low)]"
+            style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}
+          >
+            {f.eyebrow}
+          </div>
+          <h2
+            id="website-faq-title"
+            className="display text-[var(--text-hi)] mt-5 mb-0"
+            style={{ fontSize: "clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem)", lineHeight: 1.08, letterSpacing: "-0.025em", maxWidth: "16ch" }}
+          >
+            {f.title}
+          </h2>
+        </div>
+        <div className="lg:col-span-8 border-t border-[var(--line)]">
+          {f.items.map((item) => (
+            <details key={item.q} className="faq-item group border-b border-[var(--line)]">
+              <summary className="flex items-start justify-between gap-6 py-5 cursor-pointer list-none text-[var(--text-hi)] font-medium" style={{ fontSize: "1.125rem", lineHeight: 1.4 }}>
+                <h3 className="m-0 font-medium" style={{ fontSize: "inherit", lineHeight: "inherit" }}>{item.q}</h3>
+                <Plus className="shrink-0 mt-1 w-5 h-5 text-[var(--signal-text)] transition-transform duration-[var(--dur-1)] group-open:rotate-45" strokeWidth={1.75} aria-hidden="true" />
+              </summary>
+              <p className="m-0 pb-6 pr-10 text-[var(--text)]" style={{ fontSize: "var(--t-body)", lineHeight: 1.65, maxWidth: "68ch" }}>
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

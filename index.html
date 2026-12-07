@@ -49,54 +49,96 @@
     />
     <meta name="twitter:image" content="https://www.deev.lu/og-image.png" />
 
-    <!-- Structured data: Organization -->
+    <!-- Structured data: who DEEV is, once, for every page (since 7 Dec 2026
+         a graph: the business, its website, and what it offers). Pages add
+         their own nodes in scripts/prerender-routes.mjs and point back here
+         by @id. Every value is a fact the site states. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Deev",
-        "legalName": "Lux VR States Sàrl-s",
-        "url": "https://www.deev.lu/",
-        "logo": "https://www.deev.lu/icon-512.png",
-        "image": "https://www.deev.lu/og-image.png",
-        "description": "Web design studio in Luxembourg: multilingual company websites, relaunches and online shops, plus custom software, AI, workshops and consulting.",
-        "email": "contact@deev.lu",
-        "telephone": "+352691388887",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "17, rue de Sélange",
-          "addressLocality": "Clemency",
-          "postalCode": "L-4965",
-          "addressCountry": "LU"
-        },
-        "areaServed": "Europe",
-        "founder": [
-          { "@type": "Person", "name": "Fabio Falchero", "jobTitle": "Founder" },
-          { "@type": "Person", "name": "Sven Kettel", "jobTitle": "Founder" }
-        ],
-        "knowsLanguage": ["en", "fr", "de", "lb"],
-        "knowsAbout": [
-          "Web development",
-          "Web application development",
-          "E-commerce development",
-          "AI agents and automation",
-          "Search engine optimisation",
-          "Paid advertising campaigns",
-          "Brand and visual identity",
-          "Luxembourg SME Digital Package",
-          "Luxembourg SME AI Package"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "email": "contact@deev.lu",
-          "telephone": "+352691388887",
-          "availableLanguage": ["English", "French", "German", "Luxembourgish"]
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/deev-lu/",
-          "https://www.instagram.com/deev.lu/",
-          "https://www.tiktok.com/@deev.lu"
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.deev.lu/#organization",
+            "name": "DEEV",
+            "alternateName": "Deev",
+            "legalName": "Lux VR States Sàrl-s",
+            "url": "https://www.deev.lu/",
+            "logo": "https://www.deev.lu/icon-512.png",
+            "image": "https://www.deev.lu/og-image.png",
+            "slogan": "A website that turns visitors into customers.",
+            "description": "Web design studio in Luxembourg: multilingual company websites, relaunches and online shops, designed and built in house by the founders, plus custom software, AI, workshops, marketing and cybersecurity awareness.",
+            "email": "contact@deev.lu",
+            "telephone": "+352691388887",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "17, rue de Sélange",
+              "addressLocality": "Clemency",
+              "postalCode": "L-4965",
+              "addressCountry": "LU"
+            },
+            "areaServed": [
+              { "@type": "Country", "name": "Luxembourg" },
+              { "@type": "Place", "name": "Europe" }
+            ],
+            "founder": [
+              { "@type": "Person", "name": "Fabio Falchero", "jobTitle": "Co-founder" },
+              { "@type": "Person", "name": "Sven Kettel", "jobTitle": "Co-founder" }
+            ],
+            "knowsLanguage": ["en", "fr", "de", "lb"],
+            "knowsAbout": [
+              "Web design",
+              "Website development",
+              "Multilingual websites",
+              "Website relaunch",
+              "E-commerce and online shops",
+              "Shopify",
+              "Webflow",
+              "Framer",
+              "Wix Studio",
+              "Search engine optimisation",
+              "Web application development",
+              "AI agents and automation",
+              "Paid advertising campaigns",
+              "Brand and visual identity",
+              "Cybersecurity awareness and NIS2",
+              "Luxembourg SME Digital Package",
+              "Luxembourg SME AI Package"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "DEEV services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Company websites and relaunches", "url": "https://www.deev.lu/services/websites" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online shops", "url": "https://www.deev.lu/work/online-stores" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom software and web applications", "url": "https://www.deev.lu/services/custom-software" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI solutions: RAG, agents and data analysis", "url": "https://www.deev.lu/services/ai-automation" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI and software workshops", "url": "https://www.deev.lu/workshops" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing: ads, SEO and measurement", "url": "https://www.deev.lu/services/marketing" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cybersecurity awareness and NIS2", "url": "https://www.deev.lu/services/cybersecurity" } }
+              ]
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "contact@deev.lu",
+              "telephone": "+352691388887",
+              "availableLanguage": ["English", "French", "German", "Luxembourgish"]
+            },
+            "sameAs": [
+              "https://www.linkedin.com/company/deev-lu/",
+              "https://www.instagram.com/deev.lu/",
+              "https://www.tiktok.com/@deev.lu"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.deev.lu/#website",
+            "url": "https://www.deev.lu/",
+            "name": "DEEV",
+            "inLanguage": ["en", "fr", "de"],
+            "publisher": { "@id": "https://www.deev.lu/#organization" }
+          }
         ]
       }
     </script>

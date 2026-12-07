@@ -399,7 +399,7 @@ function JournalPanel() {
       <div className="col-span-3">
         <ColumnHeading>{t.site.mega.journal.browse}</ColumnHeading>
         <ul className="flex flex-col gap-2.5">
-          {(["funding", "engineering", "ai"] as const).map((k) => (
+          {(["websites", "funding", "engineering", "ai"] as const).map((k) => (
             <li key={k}>
               <L
                 to="/blog"

@@ -110,6 +110,26 @@ export const web: typeof En = {
     },
   },
 
+  /** The website FAQ on /services/websites (since 7 Dec 2026, for search and
+   *  AI answers). Every answer repeats a fact the site already states. */
+  faq: {
+    eyebrow: "Questions fréquentes",
+    title: "Questions sur votre nouveau site web",
+    items: [
+      { q: "Combien coûte un site web chez DEEV ?", a: "Cela dépend du périmètre : nombre de pages et de langues, boutique en ligne ou non, connexion à d'autres systèmes. Notre calculateur vous donne une fourchette indicative en une minute, sans adresse e-mail. Vous recevez une offre avec périmètre, prix et calendrier après le premier échange gratuit." },
+      { q: "Un nouveau site web peut-il être subventionné ?", a: "Les PME luxembourgeoises peuvent utiliser le SME Package Digital : l'État rembourse 70 % des coûts éligibles pour un projet de 3 000 à 25 000 € HT, soit 17 500 € au maximum par package. L'éligibilité est décidée par la pré-analyse, et le travail commencé avant l'accord n'est pas couvert." },
+      { q: "Réalisez-vous des sites multilingues ?", a: "Oui, multilingues dès le départ, dans les langues de vos clients, par exemple le français, l'allemand et l'anglais. Le site de Bureau Immobilier Feltes, par exemple, est multilingue, y compris les pages des biens traduites." },
+      { q: "Réalisez-vous aussi des boutiques en ligne ?", a: "Oui. Par exemple la boutique de vins de Vino Amore et la boutique de bougies de Loredana Candles, toutes deux sur Shopify." },
+      { q: "Avec quels outils travaillez-vous ?", a: "Avec celui qui convient au projet : Framer, Webflow et Wix Studio pour les sites d'entreprise, Shopify pour les boutiques en ligne, Umbraco ou du code sur mesure quand il en faut plus. Chaque étude de cas indique avec quoi le site a été construit." },
+      { q: "Pourrai-je modifier le contenu moi-même ?", a: "Oui, si vous le souhaitez : vous gérez alors vous-même textes, images et offres, sans appeler une agence. Sur le site de Bureau Immobilier Feltes, les biens arrivent même automatiquement depuis Apimo." },
+      { q: "Comment se déroule un projet de site web ?", a: "En quatre étapes : un premier échange gratuit avec une offre ; le concept et la maquette de vos pages principales avant le développement ; la réalisation dans vos langues et pour le mobile, que vous vérifiez sur une adresse de test et validez ; puis la mise en ligne avec la mesure d'audience en place." },
+      { q: "Avec qui vais-je travailler ?", a: "Directement avec Sven Kettel et Fabio Falchero, les fondateurs de DEEV. Celui qui conçoit votre site le réalise aussi : design et développement restent en interne." },
+      { q: "Que se passe-t-il après la mise en ligne ?", a: "Nous restons votre interlocuteur. Nous corrigeons les erreurs dans le périmètre convenu ; les modifications ultérieures relèvent de la maintenance ou sont facturées au temps passé." },
+      { q: "Mon site sera-t-il trouvé sur Google ?", a: "Nous le construisons pour que les moteurs de recherche puissent le lire : une structure claire, un titre et une description propres à chaque page, et un chargement rapide sur mobile. Le SEO continu et la publicité sont proposés en plus. La boutique en ligne de Vino Amore, par exemple, est bien visible dans la recherche organique." },
+      { q: "Travaillez-vous uniquement au Luxembourg ?", a: "Nous sommes basés à Clemency, au Luxembourg, et la plupart de nos clients sont des entreprises luxembourgeoises. Nous travaillons aussi au-delà, par exemple pour un institut de formation en Allemagne." },
+    ],
+  },
+
   form: {
     pageTitle: "Parlez-nous de",
     pageAccent: "votre projet.",

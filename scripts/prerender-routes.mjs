@@ -85,7 +85,7 @@ const template = readFileSync(join(dist, "index.html"), "utf8");
 // nothing else. Googlebot executes the JavaScript and saw the real page, but
 // the crawlers that feed language models mostly do not, so to them the whole
 // site was blank. Now the markup carries the words.
-const { render, grantFaq } = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
+const { render, grantFaq, websiteFaq } = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 
 /** Wo die App einhaengt. */
 const ROOT_RE = /(<div id="root">)([\s\S]*?)(<\/div>\s*<\/body>)/;
@@ -125,6 +125,20 @@ for (const a of articles) {
   }
   pages.push({ path: `/blog/${a.slug}`, file: `blog/${a.slug}.html`, meta: perLocale, article: a });
 }
+
+// The organisation node in index.html; pages point to it instead of
+// repeating it.
+const ORG_ID = `${SITE}/#organization`;
+
+// What each service page offers, in schema.org's free-text serviceType.
+const SERVICE_TYPES = {
+  "/services/websites": "Web design and website development",
+  "/services/custom-software": "Custom software and web application development",
+  "/services/ai-automation": "AI solutions: retrieval-augmented generation, AI agents and data analysis",
+  "/services/marketing": "Online marketing: paid advertising, SEO and measurement",
+  "/services/cybersecurity": "Cybersecurity awareness training and NIS2",
+  "/workshops": "AI and software discovery workshops",
+};
 
 let written = 0;
 for (const locale of LOCALES) {
@@ -204,14 +218,37 @@ for (const locale of LOCALES) {
 
     // Structured data. Every value is a fact from projects.data.json.
     if (!page.project && !page.article && page.path !== "/") {
-      const graph = {
-        "@context": "https://schema.org",
+      const crumbs = {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Deev", item: abs(withLocale("/", locale)) },
+          { "@type": "ListItem", position: 1, name: "DEEV", item: abs(withLocale("/", locale)) },
           { "@type": "ListItem", position: 2, name: page.meta[locale].title.split("|")[0].trim(), item: url },
         ],
       };
+      // Since 7 Dec 2026 a service page also says what the service is and who
+      // provides it (the organisation node in index.html, by @id), so search
+      // and AI answers can tie "web design in Luxembourg" to DEEV.
+      const service = SERVICE_TYPES[page.path];
+      const graph = service
+        ? {
+            "@context": "https://schema.org",
+            "@graph": [
+              crumbs,
+              {
+                "@type": "Service",
+                "@id": `${url}#service`,
+                name: page.meta[locale].title.split("|")[0].trim(),
+                serviceType: service,
+                description: page.meta[locale].description,
+                url,
+                inLanguage: locale,
+                provider: { "@id": ORG_ID },
+                areaServed: { "@type": "Country", name: "Luxembourg" },
+                availableLanguage: ["en", "fr", "de", "lb"],
+              },
+            ],
+          }
+        : { "@context": "https://schema.org", ...crumbs };
       html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(graph)}</script>\n  </head>`);
     }
 
@@ -223,7 +260,7 @@ for (const locale of LOCALES) {
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Deev", item: abs(withLocale("/", locale)) },
+              { "@type": "ListItem", position: 1, name: "DEEV", item: abs(withLocale("/", locale)) },
               { "@type": "ListItem", position: 2, name: page.meta[locale].title.split("|")[0].trim(), item: url },
             ],
           },
@@ -235,8 +272,8 @@ for (const locale of LOCALES) {
             datePublished: a.date,
             dateModified: a.date,
             inLanguage: locale,
-            author: { "@type": "Organization", name: "Deev", url: abs("/") },
-            publisher: { "@type": "Organization", name: "Deev", url: abs("/") },
+            author: { "@id": ORG_ID },
+            publisher: { "@id": ORG_ID },
             mainEntityOfPage: url,
           },
         ],
@@ -256,7 +293,7 @@ for (const locale of LOCALES) {
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Deev", item: abs(withLocale("/", locale)) },
+              { "@type": "ListItem", position: 1, name: "DEEV", item: abs(withLocale("/", locale)) },
               { "@type": "ListItem", position: 2, name: p.title, item: url },
             ],
           },
@@ -267,7 +304,7 @@ for (const locale of LOCALES) {
             genre: p.category[locale],
             dateCreated: String(p.year),
             inLanguage: locale,
-            creator: { "@type": "Organization", name: "Deev", url: abs("/") },
+            creator: { "@id": ORG_ID },
             ...(p.link ? { sameAs: p.link } : {}),
           },
         ],
@@ -282,12 +319,14 @@ for (const locale of LOCALES) {
     // The funding page answers seven real questions, so it says so in a form
     // Google and the AI crawlers can read directly. Built from the same
     // dictionary the page renders.
-    if (page.path === "/sme-packages") {
+    // Since 7 Dec 2026 the websites page does the same with its own FAQ.
+    const faqSource = page.path === "/sme-packages" ? grantFaq : page.path === "/services/websites" ? websiteFaq : null;
+    if (faqSource) {
       const faq = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         inLanguage: locale,
-        mainEntity: grantFaq(locale).map((item) => ({
+        mainEntity: faqSource(locale).map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -391,29 +430,47 @@ console.log(`prerender: ${written} route documents verified and written`);
   const line = (path, label, locale = DEFAULT_LOCALE) =>
     `- [${label}](${abs(withLocale(path, locale))})`;
 
+  // Since 7 Dec 2026 website-first, like the site itself, with the facts an
+  // assistant needs to answer "who builds websites in Luxembourg" plainly.
+  const head = [
+    "# DEEV",
+    "",
+    "> DEEV is a web design studio in Luxembourg (Clemency; legal name Lux VR States",
+    "> Sarl-s). It designs and builds multilingual company websites, relaunches and",
+    "> online shops in house, with its founders Fabio Falchero and Sven Kettel. It also",
+    "> builds custom software and AI systems and runs workshops, marketing and",
+    "> cybersecurity awareness training. Luxembourg SMEs can recover 70% of an eligible",
+    "> digital or AI project through the SME Digital and SME AI packages, up to EUR 17,500.",
+    "",
+    "Contact: contact@deev.lu, +352 691 388 887, 17 rue de Selange, L-4965 Clemency,",
+    "Luxembourg. Published in English, French and German; the French and German",
+    "versions of every page live under /fr and /de. A fuller text version of the",
+    `key pages is at ${abs("/llms-full.txt")}.`,
+    "",
+    "## Key facts",
+    "",
+    "- Main service: company websites, relaunches and online shops, multilingual (for example German, French, English; Luxembourgish on request).",
+    "- Built with what fits the project: Framer, Webflow and Wix Studio for company websites, Shopify for online shops, Umbraco or custom code when it needs more.",
+    "- The people who plan a website also build it: design and development stay in house, no sales layer.",
+    "- A project runs in four steps: free first call with an offer; concept and design of the key pages; build in the client's languages and for phones, checked on a test address; launch with measurement in place.",
+    `- Indicative price range in one minute, without an email address: ${abs("/project?type=website")}`,
+    `- Request a project: ${abs("/contact?interest=website")}`,
+    "",
+  ];
   const out = [
-    "# Deev",
-    "",
-    "> An independent digital engineering studio in Luxembourg (legal name Lux VR States",
-    "> Sarl-s), building websites, online stores, web apps and AI systems, plus the",
-    "> marketing that feeds them. Luxembourg SMEs recover 70% of an eligible digital or",
-    "> AI project through the SME Digital and SME AI packages, up to EUR 17,500.",
-    "",
-    "Founded and run by Fabio Falchero and Sven Kettel. Contact: contact@deev.lu,",
-    "+352 691 388 887, 17 rue de Selange, L-4965 Clemency, Luxembourg.",
-    "Published in English, French and German; the French and German versions of every",
-    "page live under /fr and /de.",
-    "",
+    ...head,
     "## Pages",
     "",
-    line("/", "Home: web design from Luxembourg, company websites and online shops, three client projects, how a project runs, budget, contact"),
+    line("/", "Home: web design from Luxembourg, company websites and online shops, three client projects, what makes a DEEV website, how a project runs, budget, contact"),
+    line("/services/websites", "Websites: company websites, relaunches and online shops, every client website, and answers to common questions (cost, funding, languages, systems, process)"),
+    line("/project?type=website", "Price calculator: an indicative range for a website in one minute, no email needed"),
     line("/services/cybersecurity", "Cybersecurity: awareness training and a first NIS2 check"),
-    line("/services", "Services: everything Deev builds and runs"),
+    line("/services", "Services: everything DEEV builds and runs"),
     line("/sme-packages", "SME Packages: how Luxembourg's 70% digital and AI funding works, what qualifies, and an eligibility check"),
     line("/about", "About: the team (Fabio Falchero, Sven Kettel, Noah Stelmes), how we work, company facts"),
     line("/workshops", "Workshops and consulting: the on-site discovery workshop, what it produces, and how to request one"),
     line("/work", "Work: every project, filterable by type"),
-    line("/blog", "Blog: articles on funding, engineering and AI"),
+    line("/blog", "Blog: articles on websites, funding, engineering and AI"),
     line("/contact", "Contact"),
     line("/legal", "Terms, privacy, cookies"),
     "",
@@ -438,6 +495,41 @@ console.log(`prerender: ${written} route documents verified and written`);
   if (projects.some((p) => !out.includes(p.title))) throw new Error("prerender: llms.txt is missing a project");
   writeFileSync(join(dist, "llms.txt"), out);
   console.log(`  llms.txt      (${projects.length} projects, ${articles.length} articles)`);
+
+  // llms-full.txt: the same head, then the answers in full, so an assistant
+  // can quote DEEV without fetching a dozen pages: the website FAQ and the
+  // funding FAQ (the same dictionaries the pages render), every case study's
+  // summary and outcome, and every article's text.
+  const text = (block) =>
+    block.p ?? (block.h ? `### ${block.h}` : block.list ? block.list.map((x) => `- ${x}`).join("\n") : block.note ?? block.code ?? "");
+  const full = [
+    ...head,
+    "## Questions about a new website",
+    "",
+    ...websiteFaq(DEFAULT_LOCALE).flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Questions about the SME packages (funding)",
+    "",
+    ...grantFaq(DEFAULT_LOCALE).flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Case studies",
+    "",
+    ...projects.flatMap((p) => [
+      `### ${p.title} (${p.category[DEFAULT_LOCALE]}, ${p.year})`,
+      "",
+      `${abs(`/work/${p.slug}`)}${p.link ? `, live at ${p.link}` : ""}${p.platform ? `, built with ${p.platform}` : ""}${p.location ? `, ${p.location}` : ""}`,
+      "",
+      ...(p.summary?.[DEFAULT_LOCALE] ? [p.summary[DEFAULT_LOCALE], ""] : []),
+      ...(p.outcome?.[DEFAULT_LOCALE] ? [`Outcome: ${p.outcome[DEFAULT_LOCALE]}`, ""] : []),
+    ]),
+    "## Articles",
+    "",
+    ...articles
+      .slice()
+      .sort((x, y) => (x.date < y.date ? 1 : -1))
+      .flatMap((a) => [`## ${a[DEFAULT_LOCALE].title}`, "", `${abs(`/blog/${a.slug}`)}, ${a.date}`, "", ...a[DEFAULT_LOCALE].body.map(text).flatMap((t) => [t, ""])]),
+  ].join("\n");
+  if (!full.includes(websiteFaq(DEFAULT_LOCALE)[0].q)) throw new Error("prerender: llms-full.txt lost the website FAQ");
+  writeFileSync(join(dist, "llms-full.txt"), full);
+  console.log(`  llms-full.txt (${Math.round(full.length / 1024)} KB)`);
 }
 
 // ── sitemap ───────────────────────────────────────────────────────────────

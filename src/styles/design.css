@@ -892,3 +892,8 @@ html:not(.dark) .lift-soft { box-shadow: 0 1px 2px rgba(11, 21, 48, 0.04), 0 24p
   mask-image: radial-gradient(ellipse 80% 90% at 100% 0%, #000 10%, transparent 70%);
 }
 @media (forced-colors: active) { .budget-panel { border: 1px solid CanvasText; } }
+
+/* The website FAQ (ServiceDetail.tsx, since 7 Dec 2026): plain disclosure
+   rows, the browser's own marker hidden in favour of the plus. */
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary:focus-visible { outline-offset: 4px; border-radius: 6px; }
