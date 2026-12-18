@@ -71,9 +71,10 @@ left on 18 Dec 2026 because it hit the browser frame). Since 18 Dec 2026
 stage side by side, then a full-width proof bar under both (`HeroProof`,
 `.hero-proof-cell`): the Google rating (only with real figures), the Made in
 Luxembourg label (the owner wanted it "more present"; the footer shows it
-larger too), the number of client projects counted from projects.data.json
-(each has a case study, links to /work) and "DE · FR · EN, Luxembourgish on
-request"; four cells with hairlines, two by two on phones. On phones text
+larger too), "+20 client projects delivered" (the owner's figure since 18
+Dec 2026, not a count of the portfolio, which shows fewer; links to /work)
+and "DE · FR · EN · LU" (since 18 Dec 2026 Luxembourgish as a full language,
+not "on request"); four cells with hairlines, two by two on phones. On phones text
 and button come first) →
 `HomeWebsite.tsx`: HomeProjects (01, #projects and the old #portfolio:
 Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots without a

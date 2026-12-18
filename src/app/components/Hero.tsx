@@ -3,7 +3,7 @@ import L from "./L";
 import { useT, useLocale } from "../../lib/useT";
 import { scrollToId } from "../../lib/smoothScroll";
 import { GOOGLE_REVIEWS } from "../../lib/reviews";
-import { getProject, PROJECTS } from "../../lib/projects";
+import { getProject } from "../../lib/projects";
 import { mark } from "../../lib/i18nMark";
 import MotionToggle from "./MotionToggle";
 import MadeInLuxembourg from "./MadeInLuxembourg";
@@ -118,16 +118,15 @@ export default function Hero() {
 
 /**
  * Die Belegleiste unter dem Hero: Google-Bewertung (nur mit echten Zahlen
- * aus lib/reviews.ts), das Label "Made in Luxembourg", die Zahl der
- * Kundenprojekte (aus projects.data.json gezaehlt, jedes hat eine
- * Fallstudie) und die Sprachen. Ein Raster aus vier gleichen Feldern mit
+ * aus lib/reviews.ts), das Label "Made in Luxembourg", "+20"
+ * Kundenprojekte (Angabe des Inhabers vom 18.12.2026; die Website zeigt
+ * nicht alle davon) und die vier Sprachen DE, FR, EN, LU. Ein Raster aus vier gleichen Feldern mit
  * feinen Trennlinien; auf dem Telefon zwei mal zwei.
  */
 function HeroProof() {
   const t = useT();
   const locale = useLocale();
   const pr = t.web.hero.proof;
-  const clients = PROJECTS.filter((p) => !p.ownProduct).length;
   const value = "display text-[var(--text-hi)] block";
   const valueStyle = { fontSize: "clamp(1.5rem, 1.1rem + 1vw, 2.125rem)", lineHeight: 1.05, letterSpacing: "-0.02em" } as const;
   const label = "block mt-1.5 text-[var(--text-mid)]";
@@ -181,7 +180,7 @@ function HeroProof() {
       <li className={cell}>
         <L to="/work" className="group block">
           <span className={value} style={valueStyle}>
-            {clients}
+            {pr.projectsCount}
           </span>
           <span className={`${label} group-hover:text-[var(--text-hi)] underline-offset-4 group-hover:underline`} style={{ fontSize: "var(--t-small)" }}>
             {pr.projects}
@@ -189,7 +188,7 @@ function HeroProof() {
         </L>
       </li>
       <li className={cell}>
-        <span className={value} style={valueStyle}>
+        <span className={`${value} proof-langs`} style={valueStyle}>
           {pr.languages}
         </span>
         <span className={label} style={{ fontSize: "var(--t-small)" }}>
