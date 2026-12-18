@@ -19,6 +19,13 @@ export const web = {
     secondary: "See our projects",
     previewLabel: "Client project",
     previewCta: "Read the case study",
+    proof: {
+      label: "DEEV at a glance",
+      reviews: (n: number) => `${n} Google reviews`,
+      projects: "client projects, each with a case study",
+      languages: "EN · FR · DE",
+      languagesNote: "and Luxembourgish on request",
+    },
     stage: { desktop: "Desktop", mobile: "Mobile", live: "Listings live from Apimo", lang: "Multilingual, on every device" },
   },
 

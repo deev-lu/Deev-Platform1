@@ -3,7 +3,7 @@ import L from "./L";
 import { useT, useLocale } from "../../lib/useT";
 import { scrollToId } from "../../lib/smoothScroll";
 import { GOOGLE_REVIEWS } from "../../lib/reviews";
-import { getProject } from "../../lib/projects";
+import { getProject, PROJECTS } from "../../lib/projects";
 import { mark } from "../../lib/i18nMark";
 import MotionToggle from "./MotionToggle";
 import MadeInLuxembourg from "./MadeInLuxembourg";
@@ -101,56 +101,102 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Vertrauen, direkt beim Hauptknopf: die Google-Bewertung und
-                seit dem 30.11.2026 das Label "Made in Luxembourg" (Wunsch
-                des Inhabers: praesenter als nur im Footer). */}
-            <div className="m-fade-up mt-7 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: "0.4s" }}>
-              <HeroReviews />
-              <span className="hidden sm:block w-px h-10 bg-[var(--line-strong)]" aria-hidden="true" />
-              <span className="inline-flex items-center gap-3 text-[var(--text)]">
-                <MadeInLuxembourg decorative className="h-11 w-[56px] shrink-0 text-[var(--text-hi)]" />
-                <span className="leading-tight" style={{ fontSize: "var(--t-small)" }}>
-                  <span className="block text-[var(--text-hi)] font-medium">Made in Luxembourg</span>
-                  <span className="block text-[var(--text-mid)]">{t.site.footer.certified}</span>
-                </span>
-              </span>
-            </div>
           </div>
 
           {project?.image && <HeroStage project={project} />}
         </div>
+
+        {/* Seit dem 18.12.2026 eine eigene Zeile unter beiden Spalten
+            (Wunsch des Inhabers: "structure the hero better"): vier gleiche
+            Felder, jedes ein Beleg. Vorher standen Bewertung und Label neben
+            dem Knopf und brachen bei 1280px in zwei Zeilen. */}
+        <HeroProof />
       </div>
     </section>
   );
 }
 
 /**
- * Sterne, Note und Anzahl der Google-Bewertungen, verlinkt auf das Profil.
- * Nichts, solange GOOGLE_REVIEWS leer ist (lib/reviews.ts).
+ * Die Belegleiste unter dem Hero: Google-Bewertung (nur mit echten Zahlen
+ * aus lib/reviews.ts), das Label "Made in Luxembourg", die Zahl der
+ * Kundenprojekte (aus projects.data.json gezaehlt, jedes hat eine
+ * Fallstudie) und die Sprachen. Ein Raster aus vier gleichen Feldern mit
+ * feinen Trennlinien; auf dem Telefon zwei mal zwei.
  */
-function HeroReviews() {
+function HeroProof() {
   const t = useT();
   const locale = useLocale();
-  if (!GOOGLE_REVIEWS) return null;
-  const { rating, count, url } = GOOGLE_REVIEWS;
-  const r = rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const pr = t.web.hero.proof;
+  const clients = PROJECTS.filter((p) => !p.ownProduct).length;
+  const value = "display text-[var(--text-hi)] block";
+  const valueStyle = { fontSize: "clamp(1.5rem, 1.1rem + 1vw, 2.125rem)", lineHeight: 1.05, letterSpacing: "-0.02em" } as const;
+  const label = "block mt-1.5 text-[var(--text-mid)]";
+  const cell = "hero-proof-cell min-w-0 py-5 sm:py-6";
+
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 text-[var(--text)] hover:text-[var(--text-hi)] transition-colors duration-[var(--dur-1)]"
-      style={{ fontSize: "var(--t-small)", animationDelay: "0.45s" }}
+    <ul
+      className="hero-proof m-fade-up m-0 p-0 list-none grid grid-cols-2 lg:grid-cols-4 mt-12 lg:mt-16 border-t border-[var(--line-strong)]"
+      aria-label={pr.label}
+      style={{ animationDelay: "0.45s" }}
     >
-      <GoogleG />
-      <Stars rating={rating} />
-      {/* Der sichtbare Text ist der Name des Links (WCAG 2.5.3); "von 5"
-          kommt fuer Screenreader dazu, die Sterne sind Grafik. */}
-      <span>
-        {t.home.intro.reviews(r, count)}
-        <span className="sr-only"> ({t.home.intro.reviewsAria(r, count)})</span>
-      </span>
-    </a>
+      {GOOGLE_REVIEWS && (
+        <li className={cell}>
+          <a
+            href={GOOGLE_REVIEWS.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block hover:text-[var(--text-hi)]"
+          >
+            <span className="flex items-center gap-3">
+              <span className={value} style={valueStyle}>
+                {GOOGLE_REVIEWS.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+              </span>
+              <Stars rating={GOOGLE_REVIEWS.rating} />
+            </span>
+            <span className={`${label} flex items-center gap-1.5 group-hover:text-[var(--text-hi)] underline-offset-4 group-hover:underline`} style={{ fontSize: "var(--t-small)" }}>
+              <GoogleG />
+              {pr.reviews(GOOGLE_REVIEWS.count)}
+              <span className="sr-only">
+                {" "}
+                ({t.home.intro.reviewsAria(
+                  GOOGLE_REVIEWS.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                  GOOGLE_REVIEWS.count,
+                )})
+              </span>
+            </span>
+          </a>
+        </li>
+      )}
+      <li className={`${cell} flex items-center gap-3.5`}>
+        <MadeInLuxembourg decorative className="h-10 w-[50px] sm:h-12 sm:w-[60px] shrink-0 text-[var(--text-hi)]" />
+        <span className="min-w-0">
+          <span className="block text-[var(--text-hi)] font-medium leading-tight" style={{ fontSize: "var(--t-small)" }}>
+            Made in Luxembourg
+          </span>
+          <span className={label} style={{ fontSize: "var(--t-small)", marginTop: 2 }}>
+            {t.site.footer.certified}
+          </span>
+        </span>
+      </li>
+      <li className={cell}>
+        <L to="/work" className="group block">
+          <span className={value} style={valueStyle}>
+            {clients}
+          </span>
+          <span className={`${label} group-hover:text-[var(--text-hi)] underline-offset-4 group-hover:underline`} style={{ fontSize: "var(--t-small)" }}>
+            {pr.projects}
+          </span>
+        </L>
+      </li>
+      <li className={cell}>
+        <span className={value} style={valueStyle}>
+          {pr.languages}
+        </span>
+        <span className={label} style={{ fontSize: "var(--t-small)" }}>
+          {pr.languagesNote}
+        </span>
+      </li>
+    </ul>
   );
 }
 

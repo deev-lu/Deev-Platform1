@@ -10,6 +10,13 @@ export const web: typeof En = {
     secondary: "Projekte ansehen",
     previewLabel: "Kundenprojekt",
     previewCta: "Fallstudie ansehen",
+    proof: {
+      label: "DEEV auf einen Blick",
+      reviews: (n: number) => `${n} Google-Bewertungen`,
+      projects: "Kundenprojekte, jedes mit Fallstudie",
+      languages: "DE · FR · EN",
+      languagesNote: "und auf Wunsch Luxemburgisch",
+    },
     stage: { desktop: "Desktop", mobile: "Mobil", live: "Objekte live aus Apimo", lang: "Mehrsprachig, auf jedem Gerät" },
   },
 
