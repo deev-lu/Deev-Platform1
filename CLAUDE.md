@@ -56,9 +56,7 @@ on scroll; Websites · Projects (panel) · More services (panel) · About,
 language, theme, phone and the main button "Request a project") →
 Hero (`Hero.tsx`: eyebrow "Web design from Luxembourg", a fixed <h1> "A
 website that turns visitors into customers.", lead, the main button, a text
-link to #projects, then a trust row: the Google rating and the Made in
-Luxembourg label (since 30 Nov 2026, the owner: "more present"; the footer
-shows it larger too); on the right a large real client
+link to #projects; on the right a large real client
 project, Bureau Immobilier Feltes (`HERO_PROJECT`), as a stage
 (`HeroStage.tsx`, since 6 Dec 2026, "real design elements that show off what
 DEEV stands for"): the desktop view in a browser frame marked like a design
@@ -67,7 +65,16 @@ in front (`src/assets/work/feltes-phone.webp`, captured from the live site at
 390px), two facts from the case study as chips (listings live from Apimo;
 multilingual, every device); the whole stage links to the case study. (The
 founders' cursors were there for a day and removed on 7 Dec 2026 at the
-owner's request: don't bring them back); on phones text and button come first) →
+owner's request: don't bring them back; the second chip, "multilingual",
+left on 18 Dec 2026 because it hit the browser frame). Since 18 Dec 2026
+(the owner: "structure the hero better") the hero is two rows: message and
+stage side by side, then a full-width proof bar under both (`HeroProof`,
+`.hero-proof-cell`): the Google rating (only with real figures), the Made in
+Luxembourg label (the owner wanted it "more present"; the footer shows it
+larger too), the number of client projects counted from projects.data.json
+(each has a case study, links to /work) and "DE · FR · EN, Luxembourgish on
+request"; four cells with hairlines, two by two on phones. On phones text
+and button come first) →
 `HomeWebsite.tsx`: HomeProjects (01, #projects and the old #portfolio:
 Feltes, F.I.T., Vino Amore — `HOME_PROJECTS` — large screenshots without a
 browser frame, image left, one benefit sentence each from
@@ -93,7 +100,9 @@ will my website cost?" to `/project?type=website` in the page's one bright
 Electric Blue panel (`.budget-panel`, white text and button), the SME grant
 separately) → HomeContact (06, #about: Sven and Fabio, phone, the short
 project request form)
-→ Footer. Copy for all of it lives in `src/locales/*/web.ts`.
+→ Footer (since 18 Dec 2026 without the huge "DEEV" wordmark across its
+foot: the owner had it removed, don't bring it back). Copy for all of it
+lives in `src/locales/*/web.ts`.
 
 What left the homepage on 25 Nov 2026 and where it went: the AI film →
 /services/ai-automation (first block); HomeSecurity → its own route
@@ -379,8 +388,8 @@ itself, so its pills turn dark over a dark panel only.
   and his photo appears; until then his card shows his initials, a
   typographic placeholder rather than a stand-in face. The homepage company
   section (06) links to it ("Meet the team").
-- **Google rating in the hero** (`HeroReviews` in Hero.tsx): stars, the
-  average and the review count, linking to the Google profile. Shown only
+- **Google rating in the hero** (the first cell of `HeroProof` in Hero.tsx):
+  the average, stars and the review count, linking to the Google profile. Shown only
   once `GOOGLE_REVIEWS` in `src/lib/reviews.ts` holds the real figures from
   the owner's Google Business Profile; never estimated. Static, so update it
   when the rating changes.
@@ -389,6 +398,47 @@ itself, so its pills turn dark over a dark panel only.
 
 ## Env vars (set in Vercel, not committed)
 - `RESEND_API_KEY` — server-side, used by `api/lead.ts` to email contact@deev.lu
+
+## SEO and GEO (since 7 Dec 2026, the owner: "attract leads over our website")
+Everything a search engine or an AI assistant reads is generated from the
+same data the pages render, so it cannot drift:
+- **Per page** (`scripts/prerender-routes.mjs`): its own title, description,
+  canonical, `<html lang>`, the full hreflang set and Open Graph tags, from
+  `src/lib/routeMeta.json`. Titles follow what people type: "agence web
+  Luxembourg" / "création de sites internet", "Webdesign Luxemburg: Website
+  erstellen lassen", "web design Luxembourg". Case studies are described as
+  the work of "a web design studio in Luxembourg" (no more "AI-native").
+- **Structured data:** `index.html` holds one graph for every page: the
+  business (`ProfessionalService`, `@id` https://www.deev.lu/#organization,
+  name DEEV, address in Clemency, founders, languages incl. lb, platforms in
+  `knowsAbout`, an offer catalogue of the services, `sameAs` the real social
+  profiles) and the `WebSite`. Pages point back to it by `@id`: breadcrumbs
+  everywhere, a `Service` node on every service page (`SERVICE_TYPES`),
+  `BlogPosting`, `CreativeWork` per case study, and `FAQPage` on
+  /sme-packages and /services/websites. No self-made review markup.
+- **The website FAQ** (`web.faq`, eleven questions: cost, funding, languages,
+  shops, systems, editing, process, people, after launch, Google, area) is
+  visible on /services/websites (`WebsiteFaq` in ServiceDetail.tsx) and
+  emitted as FAQPage from the same dictionary (`websiteFaq` in
+  entry-server.tsx). Every answer repeats a fact the site states elsewhere;
+  keep it that way, a FAQ answer is a claim.
+- **For AI assistants:** `llms.txt` (website-first summary, key facts, pages,
+  projects, articles) and `llms-full.txt` (the same head plus both FAQs,
+  every case study's summary and outcome and every article's text), both
+  written by the prerender. robots.txt allows the search and AI crawlers by
+  name.
+- **Articles that answer buying questions** (topic `websites`, with a blue
+  box under the text: the calculator and "Request a project"): what a
+  website costs in Luxembourg (the cost factors, the calculator, the SME
+  Package terms) and multilingual websites in Luxembourg. More of these are
+  the best lever left: one question a buyer asks, answered with our own
+  facts, in all three languages.
+- **Outside the code, the owner's part:** the Google Business Profile
+  (category, services, photos, posts, asking every client for a review),
+  Google Search Console and Bing Webmaster Tools (submit the sitemap, watch
+  the queries), the same name, address and phone everywhere (LinkedIn,
+  directories such as editus.lu, Luxinnovation's provider listings), and
+  links from client sites ("Website by DEEV") where clients agree.
 
 ## The blog (`/blog`)
 

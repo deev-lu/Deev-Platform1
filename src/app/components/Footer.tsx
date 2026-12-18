@@ -206,30 +206,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Die Wortmarke als Grafik: gross, kaum Kontrast, unten angeschnitten. */}
-        <div aria-hidden="true" className="select-none pointer-events-none mt-8 overflow-hidden" style={{ height: "clamp(69px, 24.5vw, 360px)" }}>
-          {/* Als CSS-Inhalt, nicht als Text: eine Wortmarke ist von der
-              Kontrastregel ausgenommen (WCAG 1.4.3, "Logotypes"), aber Pruef-
-              werkzeuge melden sie sonst trotzdem. Fuer Screenreader ohnehin
-              verborgen. */}
-          <span
-            className="block font-brand whitespace-nowrap before:content-['DEEV']"
-            style={{
-              fontSize: "clamp(96px, 34vw, 500px)",
-              lineHeight: 0.82,
-              letterSpacing: "-0.04em",
-              marginLeft: "-0.04em",
-              opacity: 0.14,
-              backgroundImage: "linear-gradient(100deg, #2563f6, #3ce7fc 60%, #2563f6)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          />
-        </div>
+        {/* Die grosse Wortmarke ("DEEV" ueber die ganze Breite) ist seit dem
+            18.12.2026 weg, Wunsch des Inhabers: nicht zurueckholen. */}
 
         {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row justify-between gap-3 py-7 border-t border-[var(--line)] text-[var(--text-low)]">
+        <div className="mt-10 flex flex-col md:flex-row justify-between gap-3 py-7 border-t border-[var(--line)] text-[var(--text-low)]">
           <span>{t.site.footer.rights(new Date().getFullYear())}</span>
           <span>{t.site.footer.madeIn}</span>
         </div>

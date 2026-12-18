@@ -64,3 +64,9 @@ export function render(url: string): Promise<string> {
 export function grantFaq(locale: "en" | "fr" | "de") {
   return DICTS[locale].grant.faq.items.map((i) => ({ q: i.q, a: i.a }));
 }
+
+/** The website FAQ (/services/websites), for the prerender's FAQPage data and
+ *  llms-full.txt. Same dictionary the page renders. */
+export function websiteFaq(locale: "en" | "fr" | "de") {
+  return DICTS[locale].web.faq.items.map((i) => ({ q: i.q, a: i.a }));
+}

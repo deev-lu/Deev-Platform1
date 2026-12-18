@@ -1,5 +1,404 @@
 [
   {
+    "slug": "website-cost-luxembourg",
+    "date": "2026-12-07",
+    "minutes": 5,
+    "topic": "websites",
+    "de": {
+      "title": "Was kostet eine Website in Luxemburg? Die Faktoren hinter dem Preis",
+      "excerpt": "Eine ehrliche Antwort beginnt beim Umfang. Was den Preis einer Firmenwebsite oder eines Onlineshops in Luxemburg bestimmt, wie Sie in einer Minute eine Spanne sehen und wie das SME Package Digital 70 % übernehmen kann.",
+      "body": [
+        {
+          "p": "„Was kostet eine Website?“ ist die Frage, die wir am häufigsten hören. Die ehrliche Antwort: Das hängt davon ab, was die Website leisten soll. Eine Seite, die ein Restaurant vorstellt, und eine Immobilienplattform, die ihre Objekte automatisch aus einer Software übernimmt, heißen beide Website. Ihr Aufwand liegt weit auseinander. Hier ist, was den Preis tatsächlich bestimmt."
+        },
+        {
+          "h": "Sechs Faktoren, die den Preis bestimmen"
+        },
+        {
+          "list": [
+            "Umfang: wie viele Seiten und wie viele verschiedene Seitentypen. Zehn Seiten nach demselben Muster kosten weniger als fünf, die alle anders aufgebaut sind.",
+            "Sprachen: In Luxemburg sind zwei oder drei Sprachen die Regel. Jede Sprache bringt Texte, Prüfung und eigene Seiten für Suchmaschinen mit.",
+            "Design: ein Auftritt auf Basis einer bestehenden Marke, oder ein neues Erscheinungsbild mit Logo und Gestaltungsregeln.",
+            "Funktionen: Formulare, Terminbuchung, Mitgliederbereiche, Filter und Suche.",
+            "Onlineshop: Produkte, Varianten, Zahlungsarten, Versand und Steuern. Ein Shop ist ein eigenes Vorhaben, kein Zusatzmodul.",
+            "Anbindungen: Daten, die aus einem anderen System kommen, etwa Immobilien aus Apimo oder Produkte aus einer Warenwirtschaft."
+          ]
+        },
+        {
+          "h": "Was im Preis stecken sollte"
+        },
+        {
+          "p": "Vergleichen Sie Angebote nicht nur nach der Summe, sondern nach dem, was dafür geliefert wird. Bei uns gehören dazu: Konzept und Entwurf der wichtigsten Seiten, bevor programmiert wird; die Umsetzung in Ihren Sprachen und für das Smartphone; eine Testadresse, auf der Sie alles prüfen und freigeben; eine eingerichtete Messung zum Launch; und danach die Behebung von Fehlern im vereinbarten Umfang."
+        },
+        {
+          "p": "Fragen Sie außerdem, wer die Website baut. Liegen zwischen Ihnen und der Person, die programmiert, eine Vertriebsschicht und ein Subunternehmer, gehen Informationen verloren, und jede Änderung wird teurer."
+        },
+        {
+          "h": "Die laufenden Kosten nicht vergessen"
+        },
+        {
+          "p": "Zur einmaligen Erstellung kommen laufende Kosten: die Domain, das Hosting oder die Lizenz des Website-Systems und, wenn gewünscht, Wartung. Wie hoch sie sind, hängt vom gewählten System ab. Lassen Sie sich diese Posten im Angebot getrennt ausweisen."
+        },
+        {
+          "h": "In einer Minute eine Spanne sehen"
+        },
+        {
+          "p": "Unser Preisrechner zeigt Ihnen eine unverbindliche Spanne für Ihre Website, ohne dass Sie eine E-Mail-Adresse angeben. Zuerst der reguläre Projektpreis, eine mögliche Förderung getrennt darunter. Ein Angebot mit Umfang, Preis und Zeitplan erhalten Sie nach einem kostenlosen Erstgespräch."
+        },
+        {
+          "h": "70 % zurück mit dem SME Package Digital"
+        },
+        {
+          "p": "Für Luxemburger KMU gibt es eine Förderung, die den Preis deutlich senken kann: Über das SME Package Digital erstattet der Staat 70 % der förderfähigen Kosten bei einem Projekt von 3.000 bis 25.000 € netto, also höchstens 17.500 € pro Package. Zwei Regeln sind wichtig: Über die Förderfähigkeit entscheidet die Voranalyse, und Arbeit, die vor der Bewilligung beginnt, ist nicht gedeckt. Planen Sie die Förderung also vor dem Start ein, nicht danach."
+        },
+        {
+          "h": "Kurz gesagt"
+        },
+        {
+          "list": [
+            "Der Preis folgt dem Umfang: Seiten, Sprachen, Design, Funktionen, Shop und Anbindungen.",
+            "Vergleichen Sie, was geliefert wird, nicht nur die Summe, und fragen Sie, wer baut.",
+            "Lassen Sie laufende Kosten getrennt ausweisen.",
+            "Die Spanne sehen Sie im Rechner, das Angebot erhalten Sie nach dem Erstgespräch.",
+            "Das SME Package Digital kann 70 % übernehmen, wenn es vor dem Start bewilligt ist."
+          ]
+        },
+        {
+          "note": "Die Förderzahlen entsprechen den Programmbedingungen, wie wir sie derzeit anwenden. Förderregeln ändern sich: Prüfen Sie die geltenden Bedingungen bei Luxinnovation, oder fragen Sie uns, und wir klären es, bevor Sie sich festlegen."
+        }
+      ]
+    },
+    "en": {
+      "title": "What does a website cost in Luxembourg? The factors behind the price",
+      "excerpt": "An honest answer starts with scope. What sets the price of a company website or online shop in Luxembourg, how to see a range in one minute, and how the SME Digital Package can cover 70%.",
+      "body": [
+        {
+          "p": "“What does a website cost?” is the question we hear most often. The honest answer: it depends on what the website has to do. A page that introduces a restaurant and a property platform that pulls its listings automatically from another system are both called a website. The work behind them is far apart. Here is what actually sets the price."
+        },
+        {
+          "h": "Six factors that set the price"
+        },
+        {
+          "list": [
+            "Scope: how many pages, and how many different kinds of page. Ten pages that follow one pattern cost less than five that are each built differently.",
+            "Languages: in Luxembourg, two or three languages are the norm. Every language brings its own texts, checking and pages for search engines.",
+            "Design: a website built on an existing brand, or a new identity with a logo and design rules.",
+            "Features: forms, appointment booking, member areas, filters and search.",
+            "Online shop: products, variants, payment methods, shipping and tax. A shop is a project of its own, not an add-on.",
+            "Integrations: data that comes from another system, such as properties from Apimo or products from a stock system."
+          ]
+        },
+        {
+          "h": "What the price should include"
+        },
+        {
+          "p": "Compare offers by what they deliver, not only by the total. With us that means: concept and design of the key pages before anything is built; the build in your languages and for phones; a test address where you check and approve everything; measurement in place at launch; and afterwards, fixing errors within the agreed scope."
+        },
+        {
+          "p": "Also ask who builds the website. When a sales layer and a subcontractor sit between you and the person writing the code, information gets lost and every change costs more."
+        },
+        {
+          "h": "Don't forget the running costs"
+        },
+        {
+          "p": "On top of the one-off build come running costs: the domain, hosting or the licence of the website system and, if you want it, maintenance. How much depends on the system chosen. Ask for these items to be listed separately in the offer."
+        },
+        {
+          "h": "See a range in one minute"
+        },
+        {
+          "p": "Our price calculator shows you an indicative range for your website without asking for an email address. The regular project price first, a possible grant separately below. You get an offer with scope, price and timeline after a free first call."
+        },
+        {
+          "h": "70% back with the SME Digital Package"
+        },
+        {
+          "p": "Luxembourg SMEs have access to a grant that can cut the price considerably: through the SME Digital Package, the state reimburses 70% of eligible costs on a project of EUR 3,000 to 25,000 net, so at most EUR 17,500 per package. Two rules matter: eligibility is decided by the pre-analysis, and work that starts before approval is not covered. Plan the grant before you start, not after."
+        },
+        {
+          "h": "In short"
+        },
+        {
+          "list": [
+            "The price follows the scope: pages, languages, design, features, shop and integrations.",
+            "Compare what is delivered, not only the total, and ask who builds it.",
+            "Have running costs listed separately.",
+            "See the range in the calculator; get the offer after the first call.",
+            "The SME Digital Package can cover 70% if it is approved before work starts."
+          ]
+        },
+        {
+          "note": "The funding figures reflect the programme terms as we currently apply them. Funding rules change: check the current terms with Luxinnovation, or ask us and we will clarify before you commit."
+        }
+      ]
+    },
+    "fr": {
+      "title": "Combien coûte un site internet au Luxembourg ? Les facteurs derrière le prix",
+      "excerpt": "Une réponse honnête commence par le périmètre. Ce qui fixe le prix d'un site d'entreprise ou d'une boutique en ligne au Luxembourg, comment voir une fourchette en une minute, et comment le SME Package Digital peut couvrir 70 %.",
+      "body": [
+        {
+          "p": "« Combien coûte un site internet ? » est la question que nous entendons le plus souvent. La réponse honnête : cela dépend de ce que le site doit faire. Une page qui présente un restaurant et une plateforme immobilière qui reprend ses biens automatiquement depuis un logiciel s'appellent toutes deux un site web. Le travail derrière n'a rien de comparable. Voici ce qui fixe réellement le prix."
+        },
+        {
+          "h": "Six facteurs qui fixent le prix"
+        },
+        {
+          "list": [
+            "Le périmètre : combien de pages, et combien de types de pages différents. Dix pages sur le même modèle coûtent moins que cinq pages toutes construites différemment.",
+            "Les langues : au Luxembourg, deux ou trois langues sont la norme. Chaque langue apporte ses textes, sa relecture et ses propres pages pour les moteurs de recherche.",
+            "Le design : un site construit sur une marque existante, ou une nouvelle identité avec logo et règles graphiques.",
+            "Les fonctionnalités : formulaires, prise de rendez-vous, espaces membres, filtres et recherche.",
+            "La boutique en ligne : produits, variantes, moyens de paiement, livraison et TVA. Une boutique est un projet à part entière, pas un module en plus.",
+            "Les connexions : des données qui viennent d'un autre système, comme des biens depuis Apimo ou des produits depuis une gestion de stock."
+          ]
+        },
+        {
+          "h": "Ce que le prix devrait inclure"
+        },
+        {
+          "p": "Comparez les offres sur ce qu'elles livrent, pas seulement sur le total. Chez nous, cela comprend : le concept et la maquette des pages principales avant le développement ; la réalisation dans vos langues et pour le mobile ; une adresse de test où vous vérifiez et validez tout ; la mesure d'audience en place à la mise en ligne ; puis la correction des erreurs dans le périmètre convenu."
+        },
+        {
+          "p": "Demandez aussi qui construit le site. Quand un commercial et un sous-traitant se trouvent entre vous et la personne qui développe, des informations se perdent et chaque modification coûte plus cher."
+        },
+        {
+          "h": "N'oubliez pas les coûts récurrents"
+        },
+        {
+          "p": "À la création s'ajoutent des coûts récurrents : le nom de domaine, l'hébergement ou la licence de l'outil, et si vous le souhaitez la maintenance. Leur montant dépend de l'outil choisi. Demandez qu'ils figurent séparément dans l'offre."
+        },
+        {
+          "h": "Voir une fourchette en une minute"
+        },
+        {
+          "p": "Notre calculateur vous donne une fourchette indicative pour votre site sans demander d'adresse e-mail. D'abord le prix normal du projet, puis une éventuelle aide, à part. Vous recevez une offre avec périmètre, prix et calendrier après un premier échange gratuit."
+        },
+        {
+          "h": "70 % remboursés avec le SME Package Digital"
+        },
+        {
+          "p": "Les PME luxembourgeoises ont accès à une aide qui peut réduire nettement le prix : avec le SME Package Digital, l'État rembourse 70 % des coûts éligibles pour un projet de 3 000 à 25 000 € HT, soit 17 500 € au maximum par package. Deux règles comptent : l'éligibilité est décidée par la pré-analyse, et le travail commencé avant l'accord n'est pas couvert. Prévoyez donc l'aide avant de commencer, pas après."
+        },
+        {
+          "h": "En bref"
+        },
+        {
+          "list": [
+            "Le prix suit le périmètre : pages, langues, design, fonctionnalités, boutique et connexions.",
+            "Comparez ce qui est livré, pas seulement le total, et demandez qui construit.",
+            "Faites indiquer les coûts récurrents séparément.",
+            "La fourchette est dans le calculateur ; l'offre arrive après le premier échange.",
+            "Le SME Package Digital peut couvrir 70 % s'il est accordé avant le début des travaux."
+          ]
+        },
+        {
+          "note": "Les montants de l'aide correspondent aux conditions du programme telles que nous les appliquons aujourd'hui. Les règles changent : vérifiez les conditions en vigueur auprès de Luxinnovation, ou demandez-nous et nous clarifions avant que vous vous engagiez."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "multilingual-website-luxembourg",
+    "date": "2026-12-07",
+    "minutes": 6,
+    "topic": "websites",
+    "de": {
+      "title": "Mehrsprachige Website in Luxemburg: worauf es ankommt",
+      "excerpt": "Deutsch, Französisch, Englisch, vielleicht Luxemburgisch: In Luxemburg reicht eine Sprache selten. Wie eine mehrsprachige Website aufgebaut sein sollte, damit Besucher und Google jede Sprache finden.",
+      "body": [
+        {
+          "p": "In Luxemburg sprechen Ihre Kunden mehrere Sprachen, und sie erwarten, dass Ihre Website es auch tut. Wer aus Frankreich pendelt, sucht auf Französisch, ein Kunde aus Trier auf Deutsch, viele Expats auf Englisch. Eine Website in nur einer Sprache ist für einen Teil des Marktes unsichtbar. Hier ist, worauf es beim Aufbau ankommt."
+        },
+        {
+          "h": "Welche Sprachen?"
+        },
+        {
+          "p": "Beginnen Sie mit den Sprachen, in denen Ihre Kunden tatsächlich suchen und anfragen, nicht mit allen, die man anbieten könnte. Luxemburgisch ist ein starkes Zeichen von Nähe, etwa für Handwerk, Gastronomie oder lokale Dienstleistungen, und kann auch nur für ausgewählte Seiten sinnvoll sein. Jede Sprache, die Sie anbieten, müssen Sie auch pflegen."
+        },
+        {
+          "h": "Eine eigene Adresse für jede Sprache"
+        },
+        {
+          "p": "Jede Sprachfassung braucht eine eigene, dauerhafte Adresse, zum Beispiel /fr/ und /de/. Nur so kann Google jede Fassung einzeln finden und in der richtigen Sprache anzeigen. Eine Website, die die Sprache nur per Knopfdruck im Browser austauscht, ohne dass sich die Adresse ändert, zeigt Suchmaschinen in der Regel nur eine Sprache."
+        },
+        {
+          "p": "Die Fassungen werden über hreflang-Angaben verbunden: Jede Seite nennt ihre Gegenstücke in den anderen Sprachen und sich selbst. Dazu kommen ein eigener Titel und eine eigene Beschreibung je Sprache, nicht die wörtliche Übersetzung des deutschen Titels, sondern das, was man in der jeweiligen Sprache tatsächlich sucht."
+        },
+        {
+          "h": "Übersetzen ist nicht dasselbe wie Lokalisieren"
+        },
+        {
+          "p": "Automatische Übersetzung ist ein guter Anfang, aber kein Ende. Fachbegriffe, Tonfall und Suchbegriffe unterscheiden sich: Wer auf Deutsch „Website erstellen lassen“ sucht, sucht auf Französisch eher „création de site internet“. Lassen Sie jede Fassung von jemandem prüfen, der die Sprache spricht, und richten Sie Überschriften nach den Begriffen aus, die Ihre Kunden verwenden."
+        },
+        {
+          "h": "Der Sprachwechsel"
+        },
+        {
+          "list": [
+            "Gut sichtbar, oben auf jeder Seite.",
+            "Mit Sprachnamen oder Kürzeln (DE, FR, EN), nicht mit Flaggen: Französisch ist nicht nur Frankreich.",
+            "Beim Wechsel auf derselben Seite bleiben, statt auf die Startseite zu springen.",
+            "Die Wahl des Besuchers respektieren, statt ihn automatisch umzuleiten."
+          ]
+        },
+        {
+          "h": "Formulare und alles danach"
+        },
+        {
+          "p": "Mehrsprachig endet nicht beim Seitentext. Formularfelder, Fehlermeldungen, Bestätigungen, Cookie-Hinweis und Datenschutzerklärung sollten in derselben Sprache erscheinen wie die Seite. Und wer auf Französisch anfragt, freut sich über eine Antwort auf Französisch."
+        },
+        {
+          "h": "Wie wir das umsetzen"
+        },
+        {
+          "p": "Wir planen Mehrsprachigkeit von Anfang an ein. Je nach System bauen wir die Sprachen direkt ein oder nutzen ein Übersetzungswerkzeug. Bei Bureau Immobilier Feltes etwa läuft die Mehrsprachigkeit über Weglot, sodass auch neue Objektseiten übersetzt mitwachsen. Diese Website erscheint auf Deutsch, Französisch und Englisch, jede Fassung mit eigener Adresse, eigenen Titeln und hreflang-Angaben."
+        },
+        {
+          "h": "Kurz gesagt"
+        },
+        {
+          "list": [
+            "Sprachen nach Ihren Kunden wählen, nicht nach dem, was möglich wäre.",
+            "Eine eigene Adresse, ein eigener Titel und hreflang für jede Sprache.",
+            "Lokalisieren, nicht nur übersetzen: Begriffe und Suchwörter je Sprache.",
+            "Den Sprachwechsel sichtbar machen, ohne Flaggen und ohne Zwangsumleitung.",
+            "Formulare, Bestätigungen und Rechtstexte in derselben Sprache."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "A multilingual website in Luxembourg: what matters",
+      "excerpt": "German, French, English, perhaps Luxembourgish: in Luxembourg one language is rarely enough. How a multilingual website should be built so that visitors and Google find every language.",
+      "body": [
+        {
+          "p": "In Luxembourg your customers speak several languages, and they expect your website to do the same. Someone commuting from France searches in French, a customer from Trier in German, many expats in English. A website in a single language is invisible to part of the market. Here is what matters when you build one."
+        },
+        {
+          "h": "Which languages?"
+        },
+        {
+          "p": "Start with the languages your customers actually search and enquire in, not every language you could offer. Luxembourgish is a strong sign of closeness, for crafts, restaurants or local services for instance, and can make sense for selected pages only. Every language you offer is one you have to maintain."
+        },
+        {
+          "h": "A separate address for every language"
+        },
+        {
+          "p": "Each language version needs its own permanent address, for example /fr/ and /de/. Only then can Google find each version separately and show it in the right language. A website that swaps the language at the click of a button without changing the address usually shows search engines a single language."
+        },
+        {
+          "p": "The versions are tied together with hreflang annotations: every page names its counterparts in the other languages, and itself. Add a title and description of their own for each language: not a word-for-word translation of the English title, but what people actually search for in that language."
+        },
+        {
+          "h": "Translating is not localising"
+        },
+        {
+          "p": "Machine translation is a good start, not the finish. Terms, tone and search words differ: someone who searches “web design Luxembourg” in English searches “création de site internet” in French. Have every version checked by someone who speaks the language, and shape headings around the words your customers use."
+        },
+        {
+          "h": "The language switch"
+        },
+        {
+          "list": [
+            "Clearly visible, at the top of every page.",
+            "Language names or codes (DE, FR, EN), not flags: French is not only France.",
+            "Stay on the same page when switching instead of jumping to the homepage.",
+            "Respect the visitor's choice instead of redirecting them automatically."
+          ]
+        },
+        {
+          "h": "Forms and everything after"
+        },
+        {
+          "p": "Multilingual does not stop at the page text. Form fields, error messages, confirmations, the cookie notice and the privacy policy should appear in the same language as the page. And whoever enquires in French will appreciate an answer in French."
+        },
+        {
+          "h": "How we do it"
+        },
+        {
+          "p": "We plan for several languages from the start. Depending on the system, we build the languages in directly or use a translation tool. On the Bureau Immobilier Feltes website, for instance, the languages run through Weglot, so new property pages grow with it, translated. This website appears in English, French and German, each version with its own address, its own titles and hreflang annotations."
+        },
+        {
+          "h": "In short"
+        },
+        {
+          "list": [
+            "Choose languages by your customers, not by what is possible.",
+            "A separate address, title and hreflang for every language.",
+            "Localise, don't just translate: terms and search words per language.",
+            "Make the language switch visible, without flags and without forced redirects.",
+            "Forms, confirmations and legal texts in the same language."
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un site multilingue au Luxembourg : ce qui compte",
+      "excerpt": "Français, allemand, anglais, peut-être luxembourgeois : au Luxembourg, une seule langue suffit rarement. Comment construire un site multilingue pour que visiteurs et Google trouvent chaque langue.",
+      "body": [
+        {
+          "p": "Au Luxembourg, vos clients parlent plusieurs langues, et ils attendent de votre site qu'il en fasse autant. Un frontalier venu de France cherche en français, un client de Trèves en allemand, beaucoup d'expatriés en anglais. Un site dans une seule langue reste invisible pour une partie du marché. Voici ce qui compte quand on le construit."
+        },
+        {
+          "h": "Quelles langues ?"
+        },
+        {
+          "p": "Commencez par les langues dans lesquelles vos clients cherchent et vous contactent réellement, pas par toutes celles que vous pourriez proposer. Le luxembourgeois est un signe fort de proximité, par exemple pour l'artisanat, la restauration ou les services locaux, et peut se limiter à certaines pages. Chaque langue proposée est une langue à entretenir."
+        },
+        {
+          "h": "Une adresse propre à chaque langue"
+        },
+        {
+          "p": "Chaque version linguistique a besoin de sa propre adresse permanente, par exemple /fr/ et /de/. C'est la seule façon pour Google de trouver chaque version séparément et de l'afficher dans la bonne langue. Un site qui change de langue d'un clic sans changer d'adresse ne montre en général qu'une seule langue aux moteurs de recherche."
+        },
+        {
+          "p": "Les versions sont reliées par des balises hreflang : chaque page cite ses équivalents dans les autres langues, et elle-même. Ajoutez un titre et une description propres à chaque langue : pas la traduction mot à mot du titre français, mais ce que l'on cherche réellement dans cette langue."
+        },
+        {
+          "h": "Traduire n'est pas localiser"
+        },
+        {
+          "p": "La traduction automatique est un bon début, pas une fin. Termes, ton et mots-clés diffèrent : qui cherche « création de site internet » en français cherche plutôt « Website erstellen lassen » en allemand. Faites relire chaque version par quelqu'un qui parle la langue, et construisez les titres autour des mots qu'emploient vos clients."
+        },
+        {
+          "h": "Le sélecteur de langue"
+        },
+        {
+          "list": [
+            "Bien visible, en haut de chaque page.",
+            "Avec le nom ou le code des langues (DE, FR, EN), pas avec des drapeaux : le français n'est pas que la France.",
+            "Rester sur la même page au changement de langue au lieu de revenir à l'accueil.",
+            "Respecter le choix du visiteur au lieu de le rediriger automatiquement."
+          ]
+        },
+        {
+          "h": "Les formulaires et tout ce qui suit"
+        },
+        {
+          "p": "Le multilingue ne s'arrête pas au texte des pages. Champs de formulaire, messages d'erreur, confirmations, bandeau cookies et politique de confidentialité doivent apparaître dans la langue de la page. Et qui écrit en français appréciera une réponse en français."
+        },
+        {
+          "h": "Comment nous le faisons"
+        },
+        {
+          "p": "Nous prévoyons plusieurs langues dès le départ. Selon l'outil, nous intégrons les langues directement ou utilisons un outil de traduction. Sur le site de Bureau Immobilier Feltes, par exemple, le multilingue passe par Weglot, si bien que les nouvelles pages de biens suivent, traduites. Ce site-ci paraît en français, en allemand et en anglais, chaque version avec sa propre adresse, ses propres titres et ses balises hreflang."
+        },
+        {
+          "h": "En bref"
+        },
+        {
+          "list": [
+            "Choisir les langues selon vos clients, pas selon le possible.",
+            "Une adresse, un titre et un hreflang propres à chaque langue.",
+            "Localiser, pas seulement traduire : termes et mots-clés par langue.",
+            "Un sélecteur de langue visible, sans drapeaux ni redirection forcée.",
+            "Formulaires, confirmations et textes légaux dans la même langue."
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "ai-in-property-management",
     "date": "2026-10-24",
     "minutes": 5,

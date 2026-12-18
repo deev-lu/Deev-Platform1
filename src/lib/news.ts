@@ -34,7 +34,7 @@ export interface Article extends Record<Locale, ArticleText> {
   date: string;
   minutes: number;
   /** Key into t.news.topics, so the label follows the reader's language. */
-  topic: "funding" | "engineering" | "ai";
+  topic: "websites" | "funding" | "engineering" | "ai";
 }
 
 export const ARTICLES: Article[] = (data as unknown as Article[])

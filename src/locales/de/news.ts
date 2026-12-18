@@ -9,6 +9,7 @@ export const news: typeof En = {
     funding: "Förderung",
     engineering: "Technik",
     ai: "KI",
+    websites: "Websites",
   },
   all: "Alle",
   readingTime: (n: number) => `${n} Min. Lesezeit`,
@@ -20,5 +21,7 @@ export const news: typeof En = {
   published: "Veröffentlicht am",
   next: "Nächster Artikel",
   share: "Geschrieben von DEEV",
+  /** Below every article on websites (since 7 Dec 2026): the two ways in. */
+  websiteCta: { title: "Fragen zu Ihrer eigenen Website?", calc: "Was kostet meine Website?", request: "Projekt anfragen" },
   talk: "Ein Projekt, das das betrifft? Sprechen Sie uns an.",
 };

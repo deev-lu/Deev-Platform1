@@ -76,14 +76,12 @@ export default function HeroStage({ project }: { project: Project }) {
             <b className="stage-tag stage-tag--below hidden sm:inline-flex">{h.stage.mobile} · 390</b>
           </div>
 
-          {/* Zwei Fakten aus der Fallstudie */}
+          {/* Ein Fakt aus der Fallstudie. (Das zweite Etikett,
+              "mehrsprachig", stiess oben an den Browserrahmen; die Sprachen
+              stehen seit dem 18.12.2026 in der Belegleiste unter dem Hero.) */}
           <span className="stage-chip absolute left-[-4%] bottom-[22%] hidden sm:inline-flex">
             <span className="stage-live" aria-hidden="true" />
             {h.stage.live}
-          </span>
-          <span className="stage-chip absolute right-0 top-[7%] hidden md:inline-flex">
-            <Globe />
-            {h.stage.lang}
           </span>
 
         </div>
@@ -108,15 +106,6 @@ export default function HeroStage({ project }: { project: Project }) {
         </figcaption>
       </L>
     </figure>
-  );
-}
-
-function Globe() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--signal-text)" strokeWidth="1.75" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5S14.6 18.9 12 21.5C9.4 18.9 8.1 15.7 8.1 12S9.4 5.1 12 2.5z" />
-    </svg>
   );
 }
 

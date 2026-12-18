@@ -30,6 +30,7 @@ const PAGES = [
   "/work/vino-amore",
   "/blog",
   "/blog/custom-rag-explained",
+  "/blog/website-cost-luxembourg",
   "/legal",
   "/de",
   "/fr/contact",
