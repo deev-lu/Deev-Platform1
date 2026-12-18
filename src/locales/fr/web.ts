@@ -13,9 +13,11 @@ export const web: typeof En = {
     proof: {
       label: "DEEV en bref",
       reviews: (n: number) => `${n} avis Google`,
-      projects: "projets clients, chacun avec son étude de cas",
-      languages: "FR · DE · EN",
-      languagesNote: "et le luxembourgeois sur demande",
+      /** The owner's figure (18 Dec 2026), not a count of the portfolio. */
+      projectsCount: "+20",
+      projects: "projets clients réalisés",
+      languages: "FR · DE · EN · LU",
+      languagesNote: "des sites dans les langues de vos clients",
     },
     stage: { desktop: "Bureau", mobile: "Mobile", live: "Annonces en direct d'Apimo", lang: "Multilingue, sur tous les écrans" },
   },

@@ -22,9 +22,11 @@ export const web = {
     proof: {
       label: "DEEV at a glance",
       reviews: (n: number) => `${n} Google reviews`,
-      projects: "client projects, each with a case study",
-      languages: "EN · FR · DE",
-      languagesNote: "and Luxembourgish on request",
+      /** The owner's figure (18 Dec 2026), not a count of the portfolio. */
+      projectsCount: "+20",
+      projects: "client projects delivered",
+      languages: "EN · FR · DE · LU",
+      languagesNote: "websites in your customers' languages",
     },
     stage: { desktop: "Desktop", mobile: "Mobile", live: "Listings live from Apimo", lang: "Multilingual, on every device" },
   },

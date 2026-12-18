@@ -449,7 +449,7 @@ console.log(`prerender: ${written} route documents verified and written`);
     "",
     "## Key facts",
     "",
-    "- Main service: company websites, relaunches and online shops, multilingual (for example German, French, English; Luxembourgish on request).",
+    "- Main service: company websites, relaunches and online shops, multilingual: German, French, English and Luxembourgish. More than 20 client projects delivered.",
     "- Built with what fits the project: Framer, Webflow and Wix Studio for company websites, Shopify for online shops, Umbraco or custom code when it needs more.",
     "- The people who plan a website also build it: design and development stay in house, no sales layer.",
     "- A project runs in four steps: free first call with an offer; concept and design of the key pages; build in the client's languages and for phones, checked on a test address; launch with measurement in place.",
