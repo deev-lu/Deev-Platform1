@@ -31,6 +31,7 @@ const PAGES = [
   "/blog",
   "/blog/custom-rag-explained",
   "/blog/website-cost-luxembourg",
+  "/blog/website-relaunch-without-losing-rankings",
   "/legal",
   "/de",
   "/fr/contact",

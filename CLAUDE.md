@@ -430,7 +430,10 @@ same data the pages render, so it cannot drift:
 - **Articles that answer buying questions** (topic `websites`, with a blue
   box under the text: the calculator and "Request a project"): what a
   website costs in Luxembourg (the cost factors, the calculator, the SME
-  Package terms) and multilingual websites in Luxembourg. More of these are
+  Package terms), multilingual websites in Luxembourg, and (since 18 Dec
+  2026) a relaunch without losing Google rankings, which tells our own
+  June 2026 case (indexed pages 29 -> 5 through the homepage canonical on
+  every URL) as the lesson. More of these are
   the best lever left: one question a buyer asks, answered with our own
   facts, in all three languages.
 - **Outside the code, the owner's part:** the Google Business Profile

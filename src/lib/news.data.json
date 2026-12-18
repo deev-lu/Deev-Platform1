@@ -1,5 +1,239 @@
 [
   {
+    "slug": "website-relaunch-without-losing-rankings",
+    "date": "2026-12-18",
+    "minutes": 6,
+    "topic": "websites",
+    "de": {
+      "title": "Website-Relaunch ohne Ranking-Verlust: die Checkliste",
+      "excerpt": "Ein Relaunch kann in wenigen Wochen verspielen, was eine Website über Jahre bei Google aufgebaut hat. Was vor, während und nach dem Umzug zu tun ist, und der Fehler, der uns bei unserer eigenen Website passiert ist.",
+      "body": [
+        {
+          "p": "Eine neue Website soll mehr Anfragen bringen, nicht weniger. Die häufigste Nebenwirkung eines Relaunches ist trotzdem ein Einbruch bei Google, weil Google den Überblick verliert, welche alte Seite zu welcher neuen geworden ist. Fast alles davon lässt sich mit Vorbereitung vermeiden."
+        },
+        {
+          "h": "Der Fehler, der uns selbst passiert ist"
+        },
+        {
+          "p": "Wir erzählen das nicht gern, aber es ist lehrreich. Nach dem Relaunch dieser Website im Juni 2026 sank die Zahl der Seiten, die Google im Index führte, von 29 auf 5. Die Ursache: Jede Adresse der Website lieferte im Quelltext den kanonischen Verweis der Startseite. Für Google sah es aus, als wären alle anderen Seiten Kopien der Startseite, und die Search Console legte 28 von ihnen unter „Alternative Seite mit richtigem kanonischen Tag“ ab. Im Browser sah alles richtig aus; der Fehler stand nur im Quelltext."
+        },
+        {
+          "p": "Seitdem erhält jede Seite in jeder Sprache ein eigenes Dokument mit eigenem kanonischen Verweis, eigenem Titel und eigener Beschreibung, und der Build bricht ab, wenn eine dieser Angaben fehlt."
+        },
+        {
+          "h": "Vor dem Relaunch: Bestand aufnehmen"
+        },
+        {
+          "list": [
+            "Alle bestehenden Adressen erfassen: aus der Sitemap, aus der Google Search Console und aus einem Crawl der alten Website.",
+            "Festhalten, welche Seiten Besucher und Anfragen bringen. Die Search Console zeigt, welche Seiten bei welchen Suchbegriffen erscheinen.",
+            "Titel, Beschreibungen und Überschriften der wichtigen Seiten sichern, bevor jemand sie überschreibt.",
+            "Eingehende Links prüfen: Seiten, auf die andere Websites verlinken, brauchen auf der neuen Website ein Ziel."
+          ]
+        },
+        {
+          "h": "Die Weiterleitungsliste"
+        },
+        {
+          "p": "Das wichtigste Dokument eines Relaunches ist eine Tabelle mit zwei Spalten: alte Adresse, neue Adresse. Jede alte Adresse, die es nicht mehr gibt, bekommt eine dauerhafte Weiterleitung (301) auf die inhaltlich passende neue Seite. Nicht pauschal auf die Startseite: Eine solche Sammelweiterleitung behandelt Google in der Regel wie eine fehlende Seite."
+        },
+        {
+          "h": "Auf der Testadresse prüfen"
+        },
+        {
+          "list": [
+            "Die Testadresse für Suchmaschinen sperren (noindex oder Passwort), damit Google sie nicht als Doppelung findet.",
+            "Jede Seite mit eigenem Titel, eigener Beschreibung und einem kanonischen Verweis auf sich selbst.",
+            "Bei mehrsprachigen Websites: eine eigene Adresse und hreflang-Angaben je Sprache.",
+            "Die Ladezeit auf dem Smartphone messen, nicht nur am Schreibtisch.",
+            "Formulare und Messung testen: Eine Anfrage, die nicht ankommt, kostet mehr als jedes Ranking."
+          ]
+        },
+        {
+          "h": "Am Tag des Launches"
+        },
+        {
+          "list": [
+            "Die Weiterleitungen aktivieren und Stichproben der alten Adressen aufrufen.",
+            "Die Sperre der Testadresse nicht mit auf die Live-Website nehmen: Ein vergessenes noindex ist einer der häufigsten Gründe, warum eine neue Website gar nicht erscheint.",
+            "Die robots.txt prüfen: Sie darf nichts sperren, was gefunden werden soll.",
+            "Die neue Sitemap in der Google Search Console einreichen."
+          ]
+        },
+        {
+          "h": "In den Wochen danach"
+        },
+        {
+          "p": "Beobachten Sie in der Search Console den Bericht zur Seitenindexierung und die Suchanfragen. Schwankungen in den ersten Wochen sind normal, während Google die neuen Adressen verarbeitet. Bleibt eine Seite aber dauerhaft unter „Alternative Seite mit richtigem kanonischen Tag“ oder „Nicht gefunden (404)“ hängen, ist das ein Fehler, der behoben werden muss, keine Frage der Geduld. Bei unserer eigenen Website hätte ein Blick in genau diesen Bericht in der ersten Woche gereicht."
+        },
+        {
+          "h": "Kurz gesagt"
+        },
+        {
+          "list": [
+            "Vorher alle Adressen, Suchbegriffe und eingehenden Links erfassen.",
+            "Jede alte Adresse per 301 auf die passende neue Seite weiterleiten, nicht auf die Startseite.",
+            "Jede Seite mit eigenem Titel, eigener Beschreibung und eigenem kanonischen Verweis.",
+            "Die Testadresse sperren und die Sperre zum Launch entfernen.",
+            "Nach dem Launch die Search Console jede Woche prüfen, bis sich die Indexierung beruhigt hat."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "A website relaunch without losing Google rankings: the checklist",
+      "excerpt": "A relaunch can undo in a few weeks what a website built up on Google over years. What to do before, during and after the move, and the mistake we made with our own website.",
+      "body": [
+        {
+          "p": "A new website should bring more enquiries, not fewer. Yet the most common side effect of a relaunch is a drop on Google, because Google loses track of which old page became which new one. Nearly all of it can be avoided with preparation."
+        },
+        {
+          "h": "The mistake we made ourselves"
+        },
+        {
+          "p": "We would rather not tell this, but it is instructive. After this website was relaunched in June 2026, the number of pages Google kept in its index fell from 29 to 5. The cause: every address on the site carried the homepage's canonical link in its source. To Google, every other page looked like a copy of the homepage, and Search Console filed 28 of them under “Alternate page with proper canonical tag”. In the browser everything looked right; the mistake was only in the source."
+        },
+        {
+          "p": "Since then every page in every language gets a document of its own, with its own canonical link, title and description, and the build stops if any of them is missing."
+        },
+        {
+          "h": "Before the relaunch: take stock"
+        },
+        {
+          "list": [
+            "Record every existing address: from the sitemap, from Google Search Console and from a crawl of the old website.",
+            "Note which pages bring visitors and enquiries. Search Console shows which pages appear for which searches.",
+            "Save the titles, descriptions and headings of the important pages before anyone overwrites them.",
+            "Check incoming links: pages that other websites link to need a destination on the new website."
+          ]
+        },
+        {
+          "h": "The redirect list"
+        },
+        {
+          "p": "The most important document in a relaunch is a table with two columns: old address, new address. Every old address that no longer exists gets a permanent redirect (301) to the new page with the matching content. Not all to the homepage: Google usually treats such a blanket redirect like a missing page."
+        },
+        {
+          "h": "Check on the test address"
+        },
+        {
+          "list": [
+            "Keep the test address out of search engines (noindex or a password), so Google does not find it as a duplicate.",
+            "Every page with its own title, its own description and a canonical link to itself.",
+            "For multilingual websites: a separate address and hreflang annotations for every language.",
+            "Measure loading time on a phone, not only on a desktop.",
+            "Test forms and measurement: an enquiry that never arrives costs more than any ranking."
+          ]
+        },
+        {
+          "h": "On launch day"
+        },
+        {
+          "list": [
+            "Switch on the redirects and try a sample of old addresses.",
+            "Don't carry the test address's block over to the live website: a forgotten noindex is one of the most common reasons a new website does not appear at all.",
+            "Check robots.txt: it must not block anything that should be found.",
+            "Submit the new sitemap in Google Search Console."
+          ]
+        },
+        {
+          "h": "In the weeks after"
+        },
+        {
+          "p": "Watch the page indexing report and the search queries in Search Console. Some movement in the first weeks is normal while Google processes the new addresses. But if a page stays stuck under “Alternate page with proper canonical tag” or “Not found (404)”, that is a fault to fix, not a matter of patience. For our own website, one look at that very report in the first week would have been enough."
+        },
+        {
+          "h": "In short"
+        },
+        {
+          "list": [
+            "Record every address, search query and incoming link beforehand.",
+            "Redirect every old address with a 301 to the matching new page, not to the homepage.",
+            "Every page with its own title, description and canonical link.",
+            "Block the test address, and remove the block at launch.",
+            "Check Search Console every week after launch until indexing settles."
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "title": "Refonte de site sans perdre son référencement Google : la checklist",
+      "excerpt": "Une refonte peut défaire en quelques semaines ce qu'un site a construit sur Google pendant des années. Ce qu'il faut faire avant, pendant et après, et l'erreur que nous avons faite sur notre propre site.",
+      "body": [
+        {
+          "p": "Un nouveau site doit apporter plus de demandes, pas moins. Pourtant, l'effet secondaire le plus fréquent d'une refonte est une chute sur Google, parce que Google perd la trace de l'ancienne page devenue telle nouvelle page. Presque tout cela s'évite avec de la préparation."
+        },
+        {
+          "h": "L'erreur que nous avons faite nous-mêmes"
+        },
+        {
+          "p": "Nous préférerions ne pas la raconter, mais elle est instructive. Après la refonte de ce site en juin 2026, le nombre de pages que Google gardait dans son index est passé de 29 à 5. La cause : chaque adresse du site portait dans son code la balise canonique de la page d'accueil. Pour Google, toutes les autres pages ressemblaient à des copies de l'accueil, et la Search Console en a classé 28 sous « Autre page avec balise canonique correcte ». Dans le navigateur, tout semblait juste ; l'erreur n'était que dans le code."
+        },
+        {
+          "p": "Depuis, chaque page dans chaque langue reçoit son propre document, avec sa propre balise canonique, son titre et sa description, et la compilation s'arrête s'il en manque un."
+        },
+        {
+          "h": "Avant la refonte : faire l'inventaire"
+        },
+        {
+          "list": [
+            "Relever toutes les adresses existantes : depuis le sitemap, la Google Search Console et une exploration de l'ancien site.",
+            "Noter les pages qui apportent visiteurs et demandes. La Search Console montre quelles pages apparaissent pour quelles recherches.",
+            "Sauvegarder titres, descriptions et intertitres des pages importantes avant que quelqu'un ne les écrase.",
+            "Vérifier les liens entrants : les pages vers lesquelles d'autres sites pointent ont besoin d'une destination sur le nouveau site."
+          ]
+        },
+        {
+          "h": "La liste des redirections"
+        },
+        {
+          "p": "Le document le plus important d'une refonte est un tableau à deux colonnes : ancienne adresse, nouvelle adresse. Chaque ancienne adresse qui disparaît reçoit une redirection permanente (301) vers la nouvelle page au contenu correspondant. Pas tout vers l'accueil : Google traite en général une telle redirection globale comme une page manquante."
+        },
+        {
+          "h": "Vérifier sur l'adresse de test"
+        },
+        {
+          "list": [
+            "Fermer l'adresse de test aux moteurs de recherche (noindex ou mot de passe), pour que Google ne la trouve pas comme doublon.",
+            "Chaque page avec son propre titre, sa propre description et une balise canonique vers elle-même.",
+            "Pour un site multilingue : une adresse propre et des balises hreflang pour chaque langue.",
+            "Mesurer le temps de chargement sur mobile, pas seulement sur ordinateur.",
+            "Tester formulaires et mesure d'audience : une demande qui n'arrive pas coûte plus cher que n'importe quel classement."
+          ]
+        },
+        {
+          "h": "Le jour de la mise en ligne"
+        },
+        {
+          "list": [
+            "Activer les redirections et tester un échantillon d'anciennes adresses.",
+            "Ne pas emporter le blocage de l'adresse de test sur le site en ligne : un noindex oublié est l'une des raisons les plus fréquentes pour lesquelles un nouveau site n'apparaît pas du tout.",
+            "Vérifier le robots.txt : il ne doit rien bloquer de ce qui doit être trouvé.",
+            "Soumettre le nouveau sitemap dans la Google Search Console."
+          ]
+        },
+        {
+          "h": "Les semaines suivantes"
+        },
+        {
+          "p": "Surveillez dans la Search Console le rapport d'indexation des pages et les requêtes de recherche. Des variations les premières semaines sont normales, le temps que Google traite les nouvelles adresses. Mais si une page reste bloquée sous « Autre page avec balise canonique correcte » ou « Introuvable (404) », c'est une erreur à corriger, pas une question de patience. Pour notre propre site, un coup d'œil à ce rapport dès la première semaine aurait suffi."
+        },
+        {
+          "h": "En bref"
+        },
+        {
+          "list": [
+            "Relever avant tout adresses, requêtes et liens entrants.",
+            "Rediriger chaque ancienne adresse en 301 vers la nouvelle page correspondante, pas vers l'accueil.",
+            "Chaque page avec son titre, sa description et sa balise canonique.",
+            "Bloquer l'adresse de test, et lever le blocage à la mise en ligne.",
+            "Consulter la Search Console chaque semaine après la mise en ligne, jusqu'à ce que l'indexation se stabilise."
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "website-cost-luxembourg",
     "date": "2026-12-07",
     "minutes": 5,
