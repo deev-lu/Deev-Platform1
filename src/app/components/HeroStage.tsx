@@ -9,8 +9,7 @@ import feltesPhone from "../../assets/work/feltes-phone.webp";
  * elements that show off what DEEV stands for"). Ein echtes Kundenprojekt,
  * so gezeigt, wie wir daran arbeiten: die Desktop-Ansicht im Browserrahmen,
  * markiert wie in einem Designwerkzeug (Auswahlrahmen, Anfasser, Breite),
- * davor dieselbe Website auf dem Telefon und zwei Fakten aus der Fallstudie
- * als Etiketten. (Die Zeiger von Fabio und Sven sind seit dem 07.12.2026
+ * davor dieselbe Website auf dem Telefon. (Die Zeiger von Fabio und Sven sind seit dem 07.12.2026
  * wieder weg, Wunsch des Inhabers.)
  *
  * Alles daran ist echt: beide Aufnahmen sind die Live-Website von Bureau
@@ -76,13 +75,9 @@ export default function HeroStage({ project }: { project: Project }) {
             <b className="stage-tag stage-tag--below hidden sm:inline-flex">{h.stage.mobile} · 390</b>
           </div>
 
-          {/* Ein Fakt aus der Fallstudie. (Das zweite Etikett,
-              "mehrsprachig", stiess oben an den Browserrahmen; die Sprachen
-              stehen seit dem 18.12.2026 in der Belegleiste unter dem Hero.) */}
-          <span className="stage-chip absolute left-[-4%] bottom-[22%] hidden sm:inline-flex">
-            <span className="stage-live" aria-hidden="true" />
-            {h.stage.live}
-          </span>
+          {/* Keine Etiketten mehr auf der Buehne: "mehrsprachig" ging am
+              18.12.2026 (stiess an den Browserrahmen), "Objekte live aus
+              Apimo" am 19.12.2026 (Wunsch des Inhabers). */}
 
         </div>
 

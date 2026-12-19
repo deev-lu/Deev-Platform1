@@ -67,11 +67,11 @@ project, Bureau Immobilier Feltes (`HERO_PROJECT`), as a stage
 DEEV stands for"): the desktop view in a browser frame marked like a design
 tool (selection frame, handles, "Desktop · 1440"), the same site on a phone
 in front (`src/assets/work/feltes-phone.webp`, captured from the live site at
-390px), two facts from the case study as chips (listings live from Apimo;
-multilingual, every device); the whole stage links to the case study. (The
-founders' cursors were there for a day and removed on 7 Dec 2026 at the
-owner's request: don't bring them back; the second chip, "multilingual",
-left on 18 Dec 2026 because it hit the browser frame). Since 18 Dec 2026
+390px); the whole stage links to the case study. No labels on the stage:
+the founders' cursors were there for a day and removed on 7 Dec 2026, the
+"multilingual" chip left on 18 Dec 2026 (it hit the browser frame) and the
+"listings live from Apimo" chip on 19 Dec 2026, all at the owner's request:
+don't bring them back. Since 18 Dec 2026
 (the owner: "structure the hero better") the hero is two rows: message and
 stage side by side, then a full-width proof bar under both (`HeroProof`,
 `.hero-proof-cell`): the Google rating (only with real figures), the Made in

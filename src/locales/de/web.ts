@@ -17,7 +17,7 @@ export const web: typeof En = {
       languages: "DE · FR · EN · LU",
       languagesNote: "Websites in den Sprachen Ihrer Kunden",
     },
-    stage: { desktop: "Desktop", mobile: "Mobil", live: "Objekte live aus Apimo", lang: "Mehrsprachig, auf jedem Gerät" },
+    stage: { desktop: "Desktop", mobile: "Mobil" },
   },
 
   projects: {
