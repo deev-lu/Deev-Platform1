@@ -54,16 +54,12 @@ export default function Hero() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] items-center gap-x-14 gap-y-10">
           <div className="min-w-0">
-            <div
-              className="m-fade-up flex items-center gap-4 eyebrow-mono uppercase text-[var(--text-low)]"
-              style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}
-            >
-              <span className="h-px w-10 bg-[var(--line-strong)]" aria-hidden="true" />
-              <span>{h.eyebrow}</span>
-            </div>
+            {/* Die Zeile "Webdesign aus Luxemburg" ueber der Ueberschrift ist
+                seit dem 19.12.2026 weg (Wunsch des Inhabers); "Luxemburg"
+                steht jetzt im kurzen Text darunter. */}
             <h1
               id="hero-title"
-              className="display text-[var(--text-hi)] mt-6 mb-0"
+              className="display text-[var(--text-hi)] m-0"
               style={{ fontSize: "clamp(2.35rem, 1.1rem + 3.3vw, 4.4rem)", lineHeight: 1.04, letterSpacing: "-0.035em", maxWidth: "15ch" }}
             >
               <span className="line-mask">
