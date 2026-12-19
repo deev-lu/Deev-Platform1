@@ -26,7 +26,7 @@ export const web = {
       languages: "EN · FR · DE · LU",
       languagesNote: "websites in your customers' languages",
     },
-    stage: { desktop: "Desktop", mobile: "Mobile", live: "Listings live from Apimo", lang: "Multilingual, on every device" },
+    stage: { desktop: "Desktop", mobile: "Mobile" },
   },
 
   projects: {

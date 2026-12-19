@@ -36,6 +36,8 @@ export default function ProjectCard({
         {project.image ? (
           <img
             src={project.image}
+            srcSet={project.srcSet}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 72vw"
             alt=""
             width={1200}
             height={750}

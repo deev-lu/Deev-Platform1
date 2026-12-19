@@ -1,5 +1,5 @@
 import { Linkedin } from "lucide-react";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import MadeInLuxembourg from "./MadeInLuxembourg";
 import L from "./L";
 import MotionToggle from "./MotionToggle";

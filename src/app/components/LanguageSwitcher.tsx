@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { LOCALES, LOCALE_NAMES, LOCALE_SHORT, localeFromPath, stripLocale, withLocale, type Locale } from "../../lib/i18n";
 import { useT } from "../../lib/useT";
+import { loadLocale } from "../../locales/registry";
 
 /**
  * Language, in the site's own idiom: a mono two-letter label, a hairline
@@ -48,7 +49,13 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     setOpen(false);
-    navigate(withLocale(path, locale) + search + hash);
+    // The other language's text is its own download; fetch it first so the
+    // page never renders half switched.
+    loadLocale(locale).then(() => navigate(withLocale(path, locale) + search + hash));
+  };
+  // Start that download as soon as the visitor shows interest.
+  const prefetch = (locale: Locale) => {
+    void loadLocale(locale);
   };
 
   // On a phone the menu is already a list, so the languages are a plain row
@@ -61,6 +68,8 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
             key={l}
             href={withLocale(path, l) + search}
             onClick={(e) => go(e, l)}
+            onPointerEnter={() => prefetch(l)}
+            onFocus={() => prefetch(l)}
             aria-current={l === current ? "true" : undefined}
             lang={l}
             className={`eyebrow-mono uppercase px-3 h-9 inline-flex items-center border transition-colors duration-[var(--dur-1)] ${
@@ -86,6 +95,8 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
         ref={button}
         type="button"
         onClick={() => setOpen((o) => !o)}
+        onPointerEnter={() => LOCALES.forEach(prefetch)}
+        onFocus={() => LOCALES.forEach(prefetch)}
         aria-expanded={open}
         aria-controls="language-list"
         aria-label={`${LOCALE_SHORT[current]}, ${t.site.nav.language}`}

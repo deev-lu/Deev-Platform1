@@ -67,11 +67,11 @@ project, Bureau Immobilier Feltes (`HERO_PROJECT`), as a stage
 DEEV stands for"): the desktop view in a browser frame marked like a design
 tool (selection frame, handles, "Desktop · 1440"), the same site on a phone
 in front (`src/assets/work/feltes-phone.webp`, captured from the live site at
-390px), two facts from the case study as chips (listings live from Apimo;
-multilingual, every device); the whole stage links to the case study. (The
-founders' cursors were there for a day and removed on 7 Dec 2026 at the
-owner's request: don't bring them back; the second chip, "multilingual",
-left on 18 Dec 2026 because it hit the browser frame). Since 18 Dec 2026
+390px); the whole stage links to the case study. No labels on the stage:
+the founders' cursors were there for a day and removed on 7 Dec 2026, the
+"multilingual" chip left on 18 Dec 2026 (it hit the browser frame) and the
+"listings live from Apimo" chip on 19 Dec 2026, all at the owner's request:
+don't bring them back. Since 18 Dec 2026
 (the owner: "structure the hero better") the hero is two rows: message and
 stage side by side, then a full-width proof bar under both (`HeroProof`,
 `.hero-proof-cell`): the Google rating (only with real figures), the Made in
@@ -346,6 +346,31 @@ Mobile load was a real problem and these fixed it:
    policy has to say so again in all three languages. The orbs are
    pre-blurred radial gradients moved by transforms (no filter, no canvas),
    still below 768px.
+
+6. **Mobile speed pass (19 Dec 2026, PageSpeed mobile was 82, LCP 4.2s):**
+   - **Server and browser render the same first page.** `entry-server.tsx`
+     renders `theme="light"` like App's first render; the old "dark" made the
+     theme icon differ, React threw the prerendered page away (#418/#423) and
+     redrew it on every visit. `tests/e2e/a11y.e2e.ts` ("hydration") fails
+     on any hydration error.
+   - **One language per page.** `src/locales/registry.ts` loads only the
+     page's dictionary (chunks `locale-en|fr|de`, vite.config.ts); main.tsx
+     waits for it before hydrating, the prerender adds a modulepreload for it,
+     the language switcher loads the next one before it navigates, and
+     `useT()` suspends if one is missing. The server gets all three through
+     `provideDicts`. Main script 867 KB -> about 490 KB unpacked.
+   - **Screenshots as WebP in widths** (`<name>.640w.webp`, `.960w`, full
+     width, next to the JPEG in src/assets/work; `srcSet` in projects.ts,
+     `sizes` where they render). New screenshots need the same files (made
+     with ImageMagick: `convert x.jpg -resize 640x -quality 76 x.640w.webp`);
+     the JPEG stays for social previews. Client logos and the logo are WebP,
+     portraits 560px.
+   - **The hero on phones does not animate** (no mask rise, no fade:
+     `.hero-root` in design.css): it is painted at once. The hero screenshot
+     carries `fetchpriority="high"`, the phone mockup "low".
+   - **Loaded later:** the cookie banner (lazy), Lenis (only on mouse
+     devices), no preload of JetBrains Mono; the unused blog panel left the
+     menu, and with it the article data left the main script.
 
 ## Theme
 **Since 7 Dec 2026 the theme follows the device** (`prefers-color-scheme`,

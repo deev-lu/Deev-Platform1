@@ -16,6 +16,10 @@ import { StaticRouter } from "react-router";
 import { Writable } from "node:stream";
 import { SiteTree } from "./app/App";
 import { DICTS } from "./locales";
+import { provideDicts } from "./locales/registry";
+
+// The server renders every language from one bundle, synchronously.
+provideDicts(DICTS);
 import "./styles/index.css";
 
 export function render(url: string): Promise<string> {
@@ -38,9 +42,12 @@ export function render(url: string): Promise<string> {
 
     const stream = renderToPipeableStream(
       <StaticRouter location={url}>
-        {/* Dark is the default before the browser reads localStorage, which
-            matches the inline script in index.html. */}
-        <SiteTree theme="dark" toggleTheme={() => {}} />
+        {/* "light", exactly as App starts on the client (App.tsx): anything else
+            made the theme button's icon differ between server and browser,
+            and React then threw away the prerendered page and redrew it in
+            full on every visit (found 19 Dec 2026). The real theme is applied
+            after hydration. */}
+        <SiteTree theme="light" toggleTheme={() => {}} />
       </StaticRouter>,
       {
         onAllReady() {

@@ -1,4 +1,4 @@
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 /**
@@ -35,20 +35,27 @@ const canSmoothScroll = () =>
 export function initSmoothScroll(): () => void {
   if (!canSmoothScroll()) return () => {};
 
-  lenis = new Lenis({
-    duration: 1.05,
-    // Exponential ease-out: quick to answer the wheel, long tail to settle.
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    syncTouch: false,
-  });
-
-  let frame = requestAnimationFrame(function loop(time: number) {
-    lenis?.raf(time);
-    frame = requestAnimationFrame(loop);
+  // Loaded only where it runs (since 19 Dec 2026): a phone never downloads
+  // Lenis, which used to sit in the main script.
+  let cancelled = false;
+  let frame = 0;
+  import("lenis").then(({ default: LenisCtor }) => {
+    if (cancelled) return;
+    lenis = new LenisCtor({
+      duration: 1.05,
+      // Exponential ease-out: quick to answer the wheel, long tail to settle.
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      syncTouch: false,
+    });
+    frame = requestAnimationFrame(function loop(time: number) {
+      lenis?.raf(time);
+      frame = requestAnimationFrame(loop);
+    });
   });
 
   return () => {
+    cancelled = true;
     cancelAnimationFrame(frame);
     lenis?.destroy();
     lenis = null;

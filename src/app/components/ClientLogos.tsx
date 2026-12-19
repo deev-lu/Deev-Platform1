@@ -2,16 +2,16 @@ import { motion } from "motion/react";
 import { useT } from "../../lib/useT";
 
 // Client logos
-import feltes      from "../../assets/clients/feltes.png";
-import mellys      from "../../assets/clients/mellys.png";
-import netclean    from "../../assets/clients/netclean.png";
-import picadilly   from "../../assets/clients/picadilly.png";
-import stoffel     from "../../assets/clients/stoffel.png";
-import loredana    from "../../assets/clients/loredana-candles.png";
-import ucclervaux  from "../../assets/clients/ucclervaux.png";
-import vinoamore   from "../../assets/clients/vino-amore.png";
-import supasaya    from "../../assets/clients/supa-saya-gin.png";
-import geoplus     from "../../assets/clients/geoplus3d.png";
+import feltes      from "../../assets/clients/feltes.webp";
+import mellys      from "../../assets/clients/mellys.webp";
+import netclean    from "../../assets/clients/netclean.webp";
+import picadilly   from "../../assets/clients/picadilly.webp";
+import stoffel     from "../../assets/clients/stoffel.webp";
+import loredana    from "../../assets/clients/loredana-candles.webp";
+import ucclervaux  from "../../assets/clients/ucclervaux.webp";
+import vinoamore   from "../../assets/clients/vino-amore.webp";
+import supasaya    from "../../assets/clients/supa-saya-gin.webp";
+import geoplus     from "../../assets/clients/geoplus3d.webp";
 import mbm         from "../../assets/clients/mbm.svg";
 
 /**

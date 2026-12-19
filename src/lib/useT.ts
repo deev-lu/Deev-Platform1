@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useLocation } from "react-router";
-import { DICTS, type Dict } from "../locales";
+import type { Dict } from "../locales";
+import { getDict, loadLocale } from "../locales/registry";
 import { localeFromPath, withLocale, type Locale } from "./i18n";
 
 /**
@@ -12,8 +13,17 @@ export function useLocale(): Locale {
   return localeFromPath(useLocation().pathname);
 }
 
+/**
+ * The page's dictionary. Loaded before React starts (main.tsx) and before a
+ * language switch navigates, so it is normally there; if a route ever renders
+ * a language that has not arrived yet (the browser's back button across a
+ * language change), it suspends until it has, instead of showing keys.
+ */
 export function useT(): Dict {
-  return DICTS[useLocale()];
+  const locale = useLocale();
+  const dict = getDict(locale);
+  if (!dict) throw loadLocale(locale);
+  return dict;
 }
 
 /** ("/contact") -> "/fr/contact" while the visitor is reading French. */

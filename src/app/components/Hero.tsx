@@ -36,7 +36,7 @@ export default function Hero() {
   const project = getProject(HERO_PROJECT);
 
   return (
-    <section className="relative" aria-labelledby="hero-title">
+    <section className="hero-root relative" aria-labelledby="hero-title">
       {/* Feines Konstruktionsraster hinter dem Hero, nur im hellen Modus. */}
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       {/* Pause fuer alle Bewegung (WCAG 2.2.2), oben rechts unter der
