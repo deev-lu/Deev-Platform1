@@ -920,3 +920,12 @@ html:not(.dark) .lift-soft { box-shadow: 0 1px 2px rgba(11, 21, 48, 0.04), 0 24p
   /* The four codes are about 9.4em wide: never wider than their cell. */
   font-size: min(clamp(1.5rem, 1.1rem + 1vw, 2.125rem), 10.2cqi) !important;
 }
+
+/* Hero lead (since 19 Dec 2026): a compact block under the headline, the
+   same width as it, a step smaller, lines evened out. */
+.hero-lead {
+  max-width: 31rem;
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}

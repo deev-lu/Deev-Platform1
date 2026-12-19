@@ -70,9 +70,12 @@ export default function Hero() {
                 <span>{mark(h.title, "g-text")}</span>
               </span>
             </h1>
+            {/* Seit dem 19.12.2026 ein kompakter Block (Wunsch des Inhabers:
+                vorher zu gross und zu breit, lange Flatterzeilen): kleiner,
+                so breit wie die Ueberschrift, Zeilen gleichmaessig umbrochen. */}
             <p
-              className="m-fade-up text-[var(--text)] mt-6 mb-0"
-              style={{ maxWidth: "52ch", fontSize: "var(--t-lead)", lineHeight: 1.55, animationDelay: "0.2s" }}
+              className="hero-lead m-fade-up text-[var(--text)] mt-6 mb-0"
+              style={{ animationDelay: "0.2s" }}
             >
               {h.lead}
             </p>
