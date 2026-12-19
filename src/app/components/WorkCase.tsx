@@ -561,6 +561,8 @@ function SitePreview({
         {project.image ? (
           <img
             src={project.image}
+            srcSet={project.srcSet}
+            sizes="(min-width: 1280px) 1200px, 100vw"
             alt={`${project.title}, ${sectorOf(project, locale)}`}
             width={1200}
             height={748}

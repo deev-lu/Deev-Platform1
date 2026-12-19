@@ -7,7 +7,6 @@ import { WORK_CATEGORIES } from "../lib/workCategories";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
-import CookieBanner from "./components/CookieBanner";
 import RouteMeta from "./components/RouteMeta";
 // Eager: as a lazy route its Suspense fallback was a 200px spinner between the
 // navbar and the footer, so every case study shifted its layout by 0.52 the
@@ -51,6 +50,9 @@ const WhatsAppButton    = lazy(() => import("./components/WhatsAppButton"));
 // On a phone the WhatsApp button gives way to a contact bar along the bottom:
 // call, WhatsApp, free intro call.
 const MobileActionBar   = lazy(() => import("./components/MobileActionBar"));
+// Lazy since 19 Dec 2026: the banner appears after a pause anyway, and its
+// 26 KB no longer compete with the first paint on a phone.
+const CookieBanner      = lazy(() => import("./components/CookieBanner"));
 
 // Minimal section skeleton while lazy chunks load
 function SectionSkeleton() {
@@ -212,8 +214,8 @@ export function SiteTree({ theme, toggleTheme }: ThemeProps) {
           </Route>
         ))}
       </Routes>
-      <CookieBanner />
       <Suspense fallback={null}>
+        <CookieBanner />
         <WhatsAppButton />
         <MobileActionBar />
       </Suspense>

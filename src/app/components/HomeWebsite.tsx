@@ -122,6 +122,8 @@ function ProjectRow({ project }: { project: Project }) {
       >
         <img
           src={project.image}
+          srcSet={project.srcSet}
+          sizes="(min-width: 1024px) 56vw, 72vw"
           alt=""
           width={1200}
           height={750}

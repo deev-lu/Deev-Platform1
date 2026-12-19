@@ -44,10 +44,13 @@ export default function HeroStage({ project }: { project: Project }) {
               </div>
               <img
                 src={project.image}
+                srcSet={project.srcSet}
+                sizes="(min-width: 1024px) 46vw, 72vw"
                 alt={`${project.title}, ${sectorOf(project, locale)}`}
                 width={1440}
                 height={840}
                 loading="eager"
+                {...PRIORITY_HINT}
                 decoding="async"
                 className="block w-full h-auto"
               />
@@ -64,6 +67,7 @@ export default function HeroStage({ project }: { project: Project }) {
             <div className="rounded-[clamp(14px,2.2vw,26px)] p-[5%] bg-[#0b1530] shadow-[0_30px_60px_-20px_rgba(11,21,48,0.55)] ring-1 ring-white/10">
               <img
                 src={feltesPhone}
+                {...LOW_PRIORITY}
                 alt=""
                 width={390}
                 height={844}
@@ -112,3 +116,15 @@ export function domainOf(link?: string) {
     return null;
   }
 }
+
+/**
+ * The hero screenshot is the largest paint on a phone (Lighthouse, 19 Dec
+ * 2026), so it asks for priority. React 18 drops a camel-cased
+ * `fetchPriority` when rendering on the server, which is exactly the HTML the
+ * preload scanner reads; lower case passes through (as in HeroWork.tsx).
+ */
+const PRIORITY_HINT = { fetchpriority: "high" } as Record<string, string>;
+/** The phone view sits in front, but the screenshot behind it is the largest
+ *  paint: it goes first. On a phone the 640px screenshot is enough (`sizes`
+ *  72vw), so the first screen costs 18 KB of image instead of 31. */
+const LOW_PRIORITY = { fetchpriority: "low" } as Record<string, string>;

@@ -64,7 +64,12 @@ const ALIASES = {
 const assets = readdirSync(join(dist, "assets"));
 const shotFor = (slug) => {
   const base = ALIASES[slug] ?? slug;
-  return assets.find((f) => new RegExp(`^${base}-[A-Za-z0-9_-]+\\.(jpe?g|webp)$`).test(f));
+  // The JPEG first: social platforms read it everywhere. The WebP widths
+  // (<name>.640w.webp, since 19 Dec 2026) are for the page itself.
+  return (
+    assets.find((f) => new RegExp(`^${base}-[A-Za-z0-9_-]{8}\\.jpe?g$`).test(f)) ??
+    assets.find((f) => new RegExp(`^${base}-[A-Za-z0-9_-]{8}\\.webp$`).test(f))
+  );
 };
 
 const esc = (s) =>
@@ -198,6 +203,12 @@ for (const locale of LOCALES) {
         throw new Error(`prerender: ${label} wrong for ${locale} ${page.path} — got ${JSON.stringify(found)}`);
       }
     }
+
+    // The page's dictionary is its own chunk (src/locales/registry.ts); the
+    // browser fetches it alongside the main script instead of after it.
+    const localeChunk = assets.find((f) => new RegExp(`^locale-${locale}-[A-Za-z0-9_-]+\\.js$`).test(f));
+    if (!localeChunk) throw new Error(`prerender: no locale-${locale} chunk in dist/assets`);
+    html = html.replace("</head>", `  <link rel="modulepreload" crossorigin href="/assets/${localeChunk}">\n  </head>`);
 
     // The document's own language.
     html = html.replace(/<html\s+lang="[^"]*"/, `<html lang="${locale}"`);

@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./app/App.tsx";
 import { localeFromPath } from "./lib/i18n";
 import { captureLanding } from "./lib/leadSource";
+import { loadLocale } from "./locales/registry";
 import "./styles/index.css";
 
 /**
@@ -33,9 +34,14 @@ captureLanding();
 
 const root = document.getElementById("root")!;
 const rendered = root.dataset.ssr;
+const locale = localeFromPath(window.location.pathname);
 
-if (rendered && rendered === localeFromPath(window.location.pathname)) {
-  hydrateRoot(root, <App />);
-} else {
-  createRoot(root).render(<App />);
-}
+// Only this page's language is downloaded (locales/registry.ts); React starts
+// once it is here. The prerendered page is already on screen meanwhile.
+loadLocale(locale).then(() => {
+  if (rendered && rendered === locale) {
+    hydrateRoot(root, <App />);
+  } else {
+    createRoot(root).render(<App />);
+  }
+});

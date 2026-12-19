@@ -6,7 +6,6 @@ import L from "./L";
 import { MENU_FEATURED, PROJECTS, sectorOf } from "../../lib/projects";
 import { WORK_CATEGORIES, categoryPath, inCategory } from "../../lib/workCategories";
 import { MORE_SERVICES } from "../../lib/serviceSections";
-import { ARTICLES, formatDate } from "../../lib/news";
 import { useT, useLocale, useLocalePath } from "../../lib/useT";
 import { useReduceMotion } from "../../lib/motionPref";
 
@@ -41,7 +40,7 @@ import { useReduceMotion } from "../../lib/motionPref";
  * touch; the drawer in Navbar carries the same links as an accordion.
  */
 
-export type PanelId = "services" | "work" | "journal";
+export type PanelId = "services" | "work";
 
 export default function MegaMenu({
   open,
@@ -204,7 +203,6 @@ export default function MegaMenu({
                     >
                       {trigger.id === "services" && <MorePanel />}
                       {trigger.id === "work" && <WorkPanel />}
-                      {trigger.id === "journal" && <JournalPanel />}
                     </div>
                   </motion.div>
                 )}
@@ -363,6 +361,8 @@ function WorkPanel() {
                   {p.image && (
                     <img
                       src={p.image}
+                      srcSet={p.srcSet}
+                      sizes="320px"
                       alt={`${p.title}, ${sectorOf(p, locale)}`}
                       width={1000}
                       height={583}
@@ -389,79 +389,3 @@ function WorkPanel() {
   );
 }
 
-function JournalPanel() {
-  const t = useT();
-  const locale = useLocale();
-  const latest = ARTICLES.slice(0, 3);
-
-  return (
-    <div className="grid grid-cols-12 gap-x-10 gap-y-8">
-      <div className="col-span-3">
-        <ColumnHeading>{t.site.mega.journal.browse}</ColumnHeading>
-        <ul className="flex flex-col gap-2.5">
-          {(["websites", "funding", "engineering", "ai"] as const).map((k) => (
-            <li key={k}>
-              <L
-                to="/blog"
-                className="text-[var(--text-mid)] hover:text-[var(--text-hi)] transition-colors duration-[var(--dur-1)]"
-                style={{ fontSize: "var(--t-small)" }}
-              >
-                {t.news.topics[k]}
-              </L>
-            </li>
-          ))}
-        </ul>
-        <L
-          to="/blog"
-          className="group inline-flex items-center gap-3 text-[var(--text-hi)] font-medium mt-6"
-          style={{ fontSize: "var(--t-small)" }}
-        >
-          {t.site.mega.journal.all}
-          <ArrowUpRight
-            className="w-4 h-4 text-[var(--signal-text)] transition-transform duration-[var(--dur-1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            strokeWidth={1.5}
-          />
-        </L>
-      </div>
-
-      <div className="col-span-9">
-        <ColumnHeading>{t.site.mega.journal.latest}</ColumnHeading>
-        <ul className="grid grid-cols-3 gap-8">
-          {latest.map((a) => (
-            <li key={a.slug}>
-              <L to={`/blog/${a.slug}`} className="group block">
-                <div className="flex items-baseline gap-3 mb-3">
-                  <span
-                    className="eyebrow-mono uppercase text-[var(--signal-text)]"
-                    style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}
-                  >
-                    {t.news.topics[a.topic]}
-                  </span>
-                  <time
-                    dateTime={a.date}
-                    className="eyebrow-mono uppercase text-[var(--text-low)] tabular-nums"
-                    style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}
-                  >
-                    {formatDate(a.date, locale)}
-                  </time>
-                </div>
-                <div
-                  className="text-[var(--text-hi)] font-medium group-hover:text-[var(--signal-text)] transition-colors duration-[var(--dur-1)]"
-                  style={{ fontSize: "var(--t-small)", lineHeight: 1.4 }}
-                >
-                  {a[locale].title}
-                </div>
-                <div
-                  className="eyebrow-mono uppercase text-[var(--text-low)] mt-2"
-                  style={{ fontSize: "var(--t-label)", letterSpacing: "0.16em" }}
-                >
-                  {t.news.readingTime(a.minutes)}
-                </div>
-              </L>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}

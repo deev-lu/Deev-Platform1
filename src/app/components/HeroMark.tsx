@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import { useIsMobile } from "../../lib/useIsMobile";
 import { useReduceMotion } from "../../lib/motionPref";
 

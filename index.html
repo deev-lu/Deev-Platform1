@@ -143,7 +143,7 @@
       }
     </script>
 
-    <!-- Brand fonts: Typold Bold (display) + JetBrains Mono (labels), self-hosted -->
+    <!-- Brand font: Typold Bold (display), self-hosted -->
     <link
       rel="preload"
       href="/fonts/typold-bold.woff2"
@@ -151,13 +151,10 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="/fonts/jetbrains-mono-500.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <!-- JetBrains Mono is not preloaded since 19 Dec 2026: since the hero lost
+         its eyebrow, no mono label sits in the first screen, and on a phone
+         its 16 KB competed with the hero for the slow connection. It still
+         loads, with font-display: swap, when a label needs it. -->
     <!-- Body typography: Inter variable, self-hosted like the other two.
          It used to come from fonts.googleapis.com, which meant every visitor's
          IP reached Google before they had agreed to anything, and a

@@ -293,3 +293,24 @@ test.describe("theme", () => {
     await ctx.close();
   });
 });
+
+/* Since 19 Dec 2026: the server and the browser must render the same first
+   page. A mismatch (React #418/#423) made React throw the prerendered page
+   away and redraw it on every visit, which cost phones about a second of
+   Largest Contentful Paint. The theme button was the cause then. */
+test.describe("hydration", () => {
+  for (const path of ["/", "/de/", "/fr/contact", "/services/websites", "/work/vino-amore"]) {
+    test(`no hydration mismatch on ${path}`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("console", (m) => {
+        if (m.type() === "error" && /#418|#423|#425|hydrat/i.test(m.text())) errors.push(m.text());
+      });
+      page.on("pageerror", (e) => {
+        if (/#418|#423|#425|hydrat/i.test(String(e))) errors.push(String(e));
+      });
+      await page.goto(path, { waitUntil: "networkidle" });
+      await page.waitForTimeout(500);
+      expect(errors).toEqual([]);
+    });
+  }
+});

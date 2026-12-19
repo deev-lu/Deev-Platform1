@@ -32,6 +32,8 @@ export interface Project {
   filter: "Website" | "E-commerce" | "Web App";
   link?: string;
   image?: string;
+  /** WebP widths of the screenshot ("… 640w, … 1200w"), when they exist. */
+  srcSet?: string;
 
   /** ── Die Fallstudie. Optional, aber wenn, dann in allen drei Sprachen. ──
    *
@@ -171,19 +173,39 @@ const ALIASES: Record<string, string> = {
   "geoplus-3d": "geoplus",
 };
 
+// Since 19 Dec 2026 each screenshot also exists as WebP in two widths,
+// `<name>.640w.webp` and `<name>.<width>w.webp` (made once with ImageMagick
+// from the JPEG, which stays for social previews). The page shows the WebP
+// through srcset, so a phone loads the 640px file instead of the full JPEG.
 const byBasename: Record<string, string> = {};
+const variants: Record<string, { url: string; w: number }[]> = {};
 for (const [path, url] of Object.entries(FILES)) {
-  const base = path.split("/").pop()!.replace(/\.[a-z]+$/i, "");
-  byBasename[base] = url;
+  const file = path.split("/").pop()!;
+  const v = file.match(/^(.+)\.(\d+)w\.webp$/i);
+  if (v) {
+    (variants[v[1]] ??= []).push({ url, w: Number(v[2]) });
+    continue;
+  }
+  byBasename[file.replace(/\.[a-z]+$/i, "")] = url;
 }
 
-const imageFor = (slug: string) => byBasename[slug] ?? byBasename[ALIASES[slug]];
+const baseFor = (slug: string) => (byBasename[slug] ? slug : ALIASES[slug]);
+const imageFor = (slug: string) => {
+  const list = variants[baseFor(slug)];
+  return list?.length ? list.reduce((a, b) => (b.w > a.w ? b : a)).url : byBasename[baseFor(slug)];
+};
+const srcSetFor = (slug: string) =>
+  variants[baseFor(slug)]
+    ?.slice()
+    .sort((a, b) => a.w - b.w)
+    .map((x) => `${x.url} ${x.w}w`)
+    .join(", ");
 
 // Facts live in projects.data.json — scripts/prerender-routes.mjs reads the
 // same file to emit a document per case study, so the site and the sitemap
 // can never disagree about which projects exist.
 export const PROJECTS: Project[] = (projectData as Omit<Project, "image">[])
-  .map((p) => ({ ...p, image: imageFor(p.slug) }))
+  .map((p) => ({ ...p, image: imageFor(p.slug), srcSet: srcSetFor(p.slug) }))
   /**
    * Kuratiert, nicht chronologisch.
    *
