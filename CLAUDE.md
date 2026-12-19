@@ -55,7 +55,9 @@ Navbar (two floating glass pills: the mark + DEEV, which folds to the mark
 on scroll; Websites · Projects (panel) · More services (panel) · About,
 language, theme, phone and the main button "Request a project") →
 Hero (`Hero.tsx`: eyebrow "Web design from Luxembourg", a fixed <h1> "A
-website that turns visitors into customers.", lead, the main button, a text
+website that turns visitors into customers.", lead (since 19 Dec 2026 a
+compact block, `.hero-lead`: about the headline's width, a step smaller,
+`text-wrap: pretty`; the owner found it too large and too wide), the main button, a text
 link to #projects; on the right a large real client
 project, Bureau Immobilier Feltes (`HERO_PROJECT`), as a stage
 (`HeroStage.tsx`, since 6 Dec 2026, "real design elements that show off what
