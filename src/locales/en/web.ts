@@ -11,10 +11,8 @@
  */
 export const web = {
   hero: {
-    eyebrow: "Web design from Luxembourg",
     title: "A website that turns visitors [[into customers.]]",
-    lead:
-      "We design multilingual company websites and online shops, so your customers quickly find what they are looking for and can enquire, book or buy right away.",
+    lead: "Multilingual company websites and online shops from Luxembourg, designed and built by one team.",
     primary: "Request a project",
     secondary: "See our projects",
     previewLabel: "Client project",

@@ -2,10 +2,8 @@ import type { web as En } from "../en/web";
 
 export const web: typeof En = {
   hero: {
-    eyebrow: "Webdesign aus Luxemburg",
     title: "Eine Website, die aus Besuchern [[Kunden macht.]]",
-    lead:
-      "Wir gestalten mehrsprachige Firmenwebsites und Onlineshops. Damit Ihre Kunden schnell finden, was sie suchen, und direkt anfragen, buchen oder kaufen können.",
+    lead: "Mehrsprachige Firmenwebsites und Onlineshops aus Luxemburg, entworfen und gebaut vom selben Team.",
     primary: "Projekt anfragen",
     secondary: "Projekte ansehen",
     previewLabel: "Kundenprojekt",
